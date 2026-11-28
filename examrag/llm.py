@@ -23,7 +23,7 @@ def ask(
     api_key: Optional[str] = None,
     base_url: Optional[str] = None,
     model: Optional[str] = None,
-    timeout: int = 30,
+    timeout: Optional[int] = None,
 ) -> str:
     """把提示词发给 OpenAI 兼容接口，返回模型回复正文。
 
@@ -56,8 +56,9 @@ def ask(
         },
     )
 
+    limit = config.get_timeout() if timeout is None else timeout
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with urllib.request.urlopen(request, timeout=limit) as response:
             raw = response.read().decode("utf-8")
     except urllib.error.HTTPError as exc:
         if exc.code in (401, 403):

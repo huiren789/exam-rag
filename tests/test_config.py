@@ -38,6 +38,20 @@ class ConfigTests(unittest.TestCase):
              mock.patch("examrag.config._load_dotenv", return_value={}):
             self.assertEqual(config.resolve_material(), config.DEFAULT_MATERIAL)
 
+    def test_timeout_default_and_override(self):
+        with mock.patch.dict(os.environ, {}, clear=True), \
+             mock.patch("examrag.config._load_dotenv", return_value={}):
+            self.assertEqual(config.get_timeout(), 90)
+        with mock.patch.dict(os.environ, {"EXAMRAG_TIMEOUT": "120"}, clear=True), \
+             mock.patch("examrag.config._load_dotenv", return_value={}):
+            self.assertEqual(config.get_timeout(), 120)
+
+    def test_timeout_invalid_falls_back(self):
+        for bad in ("abc", "0", "-5"):
+            with mock.patch.dict(os.environ, {"EXAMRAG_TIMEOUT": bad}, clear=True), \
+                 mock.patch("examrag.config._load_dotenv", return_value={}):
+                self.assertEqual(config.get_timeout(), 90)
+
 
 if __name__ == "__main__":
     unittest.main()

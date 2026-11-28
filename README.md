@@ -71,7 +71,7 @@ python -m examrag --import 教材.docx --output my_draft.txt
 - 离线演示：`--dry-run` 不调用模型，只打印检索结果和提示词，不需要密钥。
 - Web 界面：一个单页演示界面，提问 / 出题 / 只看检索三个标签，展示带出处的回答；未配密钥时「只看检索」仍可用。
 - 可选 HTTP API：FastAPI 提供 `/ask`、`/exam`、`/retrieve`、`/prompt`、`/health` 五个接口，带自动生成的 Swagger 文档。
-- 零第三方依赖：核心与语义检索都用 Python 标准库；Web/API、向量检索与资料导入按需安装。95 个离线测试，CI 覆盖 Python 3.8 / 3.11 / 3.13，并含 ruff 静态检查。
+- 零第三方依赖：核心与语义检索都用 Python 标准库；Web/API、向量检索与资料导入按需安装。97 个离线测试，CI 覆盖 Python 3.8 / 3.11 / 3.13，并含 ruff 静态检查。
 
 ## 安装方法
 
@@ -212,7 +212,7 @@ AI：难度是衡量试题难易程度的指标，通常用通过率 P 表示，
 依据：【掌握·难度的定义】
 ```
 
-检索行是程序的真实输出；AI 回答是一次生成示例，实际措辞取决于所配模型。
+检索行是程序的真实输出；AI 回答是一次生成示例，实际措辞取决于所配模型。真实调用（含完整回答与出处）见 [examples/real_run.txt](examples/real_run.txt)。
 
 ### 出题
 
@@ -278,6 +278,7 @@ dry-run 的离线承诺覆盖所有检索模式：即使组合 `--vector`，也�
 | `SILICONFLOW_API_KEY` | 环境变量 → `.env` | 模型密钥，只在调用模型时需要 |
 | `EXAMRAG_BASE_URL` | 环境变量 → `.env` → 默认硅基流动地址 | 换其他 OpenAI 兼容接口 |
 | `EXAMRAG_MODEL` | 环境变量 → `.env` → `Qwen/Qwen3-8B` | 换模型 |
+| `EXAMRAG_TIMEOUT` | 环境变量 → `.env` → 90 | 模型请求超时秒数，非正整数回落 90 |
 | `EXAMRAG_MATERIAL` | 环境变量 → `.env` → `data/material.txt` | 换资料文件；相对路径按仓库根算 |
 | `EXAMRAG_VECTOR_MODEL` | 环境变量 → `.env` → `BAAI/bge-small-zh-v1.5` | 换 embedding 模型 |
 | `EXAMRAG_VECTOR_CACHE` | 环境变量 → `.env` → `.cache/vectors.json` | 换向量缓存位置；相对路径按仓库根算 |
@@ -302,7 +303,7 @@ examrag/
   static/        演示页 HTML
   ingest.py      可选：PDF / Word / TXT 资料导入（需 .[import]）
 data/material.txt   内置资料，112 个带标签块 + 6 行章节标题（不参与检索）
-tests/              95 个离线测试（API 测试在缺依赖时自动跳过）
+tests/              97 个离线测试（API 测试在缺依赖时自动跳过）
 examples/           示例输出，含 api_examples.txt 与 eval_cases.json
 docs/adr/           架构决策记录
 tool.py             旧入口
@@ -314,7 +315,7 @@ tool.py             旧入口
 python -m unittest discover -s tests -v
 ```
 
-95 个测试，不需要密钥，也不需要联网。71 个核心测试在任何环境都跑（向量测试用注入桩，不下载模型）；6 个导入测试用 TXT 走通、不需要 pypdf / python-docx；18 个 API / Web 测试在装了 `fastapi`/`httpx` 时才运行，缺依赖会自动跳过。GitHub Actions 在 push（main 分支）和 pull request 时分三组运行：核心测试覆盖 Python 3.8 / 3.11 / 3.13，API 测试覆盖 3.11 / 3.13，另有 ruff 静态检查。
+97 个测试，不需要密钥，也不需要联网。73 个核心测试在任何环境都跑（向量测试用注入桩，不下载模型）；6 个导入测试用 TXT 走通、不需要 pypdf / python-docx；18 个 API / Web 测试在装了 `fastapi`/`httpx` 时才运行，缺依赖会自动跳过。GitHub Actions 在 push（main 分支）和 pull request 时分三组运行：核心测试覆盖 Python 3.8 / 3.11 / 3.13，API 测试覆盖 3.11 / 3.13，另有 ruff 静态检查。
 
 资料块在 `models.py` 里解析成 `Chunk` 对象，标签和掌握等级全链路只读字段，不再重复正则。词面、TF-IDF 与 embedding 三种检索器遵守同一个函数契约，策略层通过 `retrieve_fn` 注入检索器，所以查询改写、重难点汇总和并列概念拆分对三种模式都生效。三种检索器的分数口径不同，命中阈值分别设定，避免误触发查询改写。
 
@@ -329,7 +330,7 @@ python -m unittest discover -s tests -v
 - 资料要按格式手工整理，目前不能直接导入 PDF 或 Word。
 - 不支持追问上下文，每个问题都独立检索。
 - HTTP API 默认只监听 127.0.0.1，没有鉴权；要对外暴露需自行加认证和限流。
-- 回答质量取决于所配的模型；调用链已用桩函数与本地模拟服务测过，但没有用真实密钥调用商业服务。
+- 回答质量取决于所配的模型。调用链已用桩函数与本地模拟服务测过，并于 2026-11-29 用真实密钥调用硅基流动验证过三类用法（提问 / 出题 / 重难点），输出见 `examples/real_run.txt`；密钥未写入仓库。默认模型 Qwen3-8B 在本次环境 30 秒会超时，已把默认超时放宽到 90 秒（可用 `EXAMRAG_TIMEOUT` 覆盖）。
 - 资料如果来自不可信来源，可能存在提示词注入风险，不要把密钥放进资料文件。
 
 ## Roadmap
