@@ -34,6 +34,8 @@ Changelog = "https://github.com/huiren789/exam-rag/releases"
 [project.optional-dependencies]
 api = ["fastapi>=0.100", "uvicorn>=0.20", "httpx>=0.24"]
 vector = ["sentence-transformers>=2.2"]
+# 资料导入为可选项：只在使用 --import 时需要，核心 CLI 仍零依赖。
+import = ["pypdf>=3.0", "python-docx>=1.0"]
 
 [project.scripts]
 examrag = "examrag.cli:main"

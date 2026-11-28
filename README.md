@@ -47,6 +47,16 @@ python -m examrag -q "你的问题" --material my.txt    # 换资料
 
 也可以设 `EXAMRAG_MATERIAL=my.txt`，不必每次带参数。换资料后，检索、溯源、分层出题和 Web 界面照常用，不用改代码。资料格式细则见 [资料范围](#资料范围)。
 
+从教材 PDF / Word 导入（可选依赖）：
+
+```bash
+pip install -e ".[import]"          # pypdf + python-docx，核心仍零依赖
+python -m examrag --import 教材.pdf  # 也可用 .docx / .txt
+python -m examrag --import 教材.docx --output my_draft.txt
+```
+
+导入**只生成草稿、不直接进检索**：已有【标签】的块原样保留，没有标签的段落一律标 `【了解·待标注】`。标签决定出题权重，必须按课本学习目标人工核定等级与知识点名称后再并入 `data/material.txt`；扫描版 PDF 需先 OCR。
+
 ## 主要功能
 
 - 本地检索：按两字词出现次数匹配，标题命中加权，目录和小结类块降权。
@@ -61,7 +71,7 @@ python -m examrag -q "你的问题" --material my.txt    # 换资料
 - 离线演示：`--dry-run` 不调用模型，只打印检索结果和提示词，不需要密钥。
 - Web 界面：一个单页演示界面，提问 / 出题 / 只看检索三个标签，展示带出处的回答；未配密钥时「只看检索」仍可用。
 - 可选 HTTP API：FastAPI 提供 `/ask`、`/exam`、`/retrieve`、`/prompt`、`/health` 五个接口，带自动生成的 Swagger 文档。
-- 零第三方依赖：核心与语义检索都用 Python 标准库；Web/API 与向量检索按需安装。89 个离线测试，CI 覆盖 Python 3.8 / 3.11 / 3.13，并含 ruff 静态检查。
+- 零第三方依赖：核心与语义检索都用 Python 标准库；Web/API、向量检索与资料导入按需安装。95 个离线测试，CI 覆盖 Python 3.8 / 3.11 / 3.13，并含 ruff 静态检查。
 
 ## 安装方法
 
@@ -130,6 +140,8 @@ python -m examrag.evaluate --mode lexical      # 跑检索评测
 | `--topic` | 查询某主题的知识点或重难点 |
 | `--top-k N` | 检索几块资料，默认 3；重难点汇总会适当放宽 |
 | `--material PATH` | 指定资料文件 |
+| `--import PATH` | 把 PDF / Word / TXT 提取成资料草稿（需 `.[import]`）；标签须人工核定 |
+| `--output PATH` | 配合 `--import` 指定草稿输出路径 |
 | `--dry-run` | 只显示检索结果和提示词，不联网（含 `--vector` 组合，向量改用离线桩） |
 | `--semantic` | 用 TF-IDF 语义检索挑块（默认词面匹配），离线零依赖 |
 | `--vector` | 用 embedding 向量检索（需安装 `.[vector]` 并下载模型） |
@@ -288,8 +300,9 @@ examrag/
   api.py         可选的 FastAPI HTTP 接口
   web.py         Web 演示界面入口
   static/        演示页 HTML
+  ingest.py      可选：PDF / Word / TXT 资料导入（需 .[import]）
 data/material.txt   内置资料，112 个带标签块 + 6 行章节标题（不参与检索）
-tests/              89 个离线测试（API 测试在缺依赖时自动跳过）
+tests/              95 个离线测试（API 测试在缺依赖时自动跳过）
 examples/           示例输出，含 api_examples.txt 与 eval_cases.json
 docs/adr/           架构决策记录
 tool.py             旧入口
@@ -301,7 +314,7 @@ tool.py             旧入口
 python -m unittest discover -s tests -v
 ```
 
-89 个测试，不需要密钥，也不需要联网。核心 71 个在任何环境都跑（向量测试用注入桩，不下载模型）；18 个 API / Web 测试在装了 `fastapi`/`httpx` 时才运行，缺依赖会自动跳过。GitHub Actions 在 push（main 分支）和 pull request 时分三组运行：核心测试覆盖 Python 3.8 / 3.11 / 3.13，API 测试覆盖 3.11 / 3.13，另有 ruff 静态检查。
+95 个测试，不需要密钥，也不需要联网。71 个核心测试在任何环境都跑（向量测试用注入桩，不下载模型）；6 个导入测试用 TXT 走通、不需要 pypdf / python-docx；18 个 API / Web 测试在装了 `fastapi`/`httpx` 时才运行，缺依赖会自动跳过。GitHub Actions 在 push（main 分支）和 pull request 时分三组运行：核心测试覆盖 Python 3.8 / 3.11 / 3.13，API 测试覆盖 3.11 / 3.13，另有 ruff 静态检查。
 
 资料块在 `models.py` 里解析成 `Chunk` 对象，标签和掌握等级全链路只读字段，不再重复正则。词面、TF-IDF 与 embedding 三种检索器遵守同一个函数契约，策略层通过 `retrieve_fn` 注入检索器，所以查询改写、重难点汇总和并列概念拆分对三种模式都生效。三种检索器的分数口径不同，命中阈值分别设定，避免误触发查询改写。
 
@@ -328,7 +341,7 @@ python -m unittest discover -s tests -v
 - [x] 结构重构：Chunk 领域模型、统一检索器契约、语义模式复用完整策略链
 - [x] 可选 embedding 向量检索与向量缓存
 - [x] 逐句依据定位与检索评测集
-- [ ] 导入 PDF / Word 资料
+- [x] 导入 PDF / Word 资料（生成待核定草稿，非自动标注；2026-11-29）
 
 ## 架构决策
 

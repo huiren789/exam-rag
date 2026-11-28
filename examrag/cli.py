@@ -3,7 +3,7 @@
 import argparse
 from typing import Callable, List, Sequence
 
-from . import config, service, vector
+from . import config, ingest as ingest_mod, service, vector
 from .llm import ExamRAGError, ask as default_ask
 from .models import Chunk
 from .retrieval import tags_of
@@ -42,6 +42,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--vector", action="store_true",
         help="用 embedding 向量检索（真实模式需先 pip install -e '.[vector]'，首次会下载模型；"
              "配合 --dry-run 时改用离线向量桩，无需安装依赖）",
+    )
+    parser.add_argument(
+        "--import", metavar="文件", dest="import_path",
+        help="把 PDF / Word / TXT 教材提取成资料草稿（需 pip install -e '.[import]'）；"
+             "标签一律标「待标注」，须按学习目标人工核定后再并入资料库",
+    )
+    parser.add_argument(
+        "--output", metavar="路径", help="配合 --import 指定草稿输出路径，默认与源文件同目录",
     )
     parser.add_argument("--version", action="version", version="ExamRAG " + config.VERSION)
     return parser
@@ -146,6 +154,19 @@ def main(argv: List[str] = None) -> int:
     if args.top_k < 1:
         print("错误：--top-k 必须大于等于 1。")
         return 1
+
+    if args.import_path:
+        try:
+            from pathlib import Path
+            target = ingest_mod.ingest(Path(args.import_path),
+                                       Path(args.output) if args.output else None)
+        except ExamRAGError as exc:
+            print("错误：" + str(exc))
+            return 1
+        print("草稿已生成：" + str(target))
+        print("提示：标签一律为「了解·待标注」，请按课本学习目标核定等级与知识点名称，"
+              "确认后再并入资料库。草稿不会自动进入检索。")
+        return 0
 
     ask_fn: AskFn = _dry_run_ask if args.dry_run else default_ask
     # dry-run 的铁律是绝不联网：向量模式也改用离线向量桩，
