@@ -10,12 +10,15 @@
 
 | 材料 | 证明什么 | 公开链接 |
 | --- | --- | --- |
-| **作品集首页**（本页） | 60 秒速览：定位、成品、最稀缺的证据 | [https://workbuddy.link/p/8G0HiXctEmJpAWPAE8CCr8](https://workbuddy.link/p/8G0HiXctEmJpAWPAE8CCr8) |
-| **PRD 产品需求文档** | 问题、非目标、功能优先级、验收标准、风险边界 | [https://workbuddy.link/p/sQrlrOUjRiTUTLeBrtpfwW](https://workbuddy.link/p/sQrlrOUjRiTUTLeBrtpfwW) |
-| **四维评测报告** | 24 题离线 + 6 题抽检，数字带样本量，失败记录公开 | [https://workbuddy.link/p/XIPS5h26vBJ8ZND0mopQAx](https://workbuddy.link/p/XIPS5h26vBJ8ZND0mopQAx) |
-| **用户调研证据** | 家教经历里提炼的诊断方法，及如何迁移成产品判断 | [https://workbuddy.link/p/EgmU9TD4urwfmKRQYUyCGt](https://workbuddy.link/p/EgmU9TD4urwfmKRQYUyCGt) |
+| **作品集首页**（本页） | 60 秒速览：定位、成品、最稀缺的证据 | [打开首页](https://huiren789.github.io/exam-rag/) |
+| **PRD 产品需求文档** | 问题、非目标、功能优先级、验收标准、风险边界 | [打开 PRD](https://huiren789.github.io/exam-rag/prd.html) |
+| **四维评测报告** | 24 题离线 + 6 题抽检，数字带样本量，失败记录公开 | [打开评测报告](https://huiren789.github.io/exam-rag/eval-report.html) |
+| **用户调研证据** | 家教经历里提炼的诊断方法，及如何迁移成产品判断 | [打开用户调研](https://huiren789.github.io/exam-rag/user-research.html) |
+| **竞品分析** | 五维框架对照同类产品，核心差异点与可迁移性 | [打开竞品分析](https://huiren789.github.io/exam-rag/competitor-analysis.html) |
+| **可交互原型** | 三页高保真原型，能提问、看依据、看拒答 | [打开原型](https://huiren789.github.io/exam-rag/prototype/) |
+| **60 秒 Demo 视频** | 真实操作录屏，带字幕与背景音乐 | [打开视频](https://huiren789.github.io/exam-rag/assets/demo-walkthrough.webm) |
 
-> 这四份均已发布为免登录公开链接，可直接转发给招聘方；本页下方链接指向 GitHub 仓库的源码与原始证据存档。
+> 以上均为独立公开网页（GitHub Pages），无需登录、不依赖任何第三方平台，可直接转发给招聘方；本页下方链接指向 GitHub 仓库的源码与原始证据存档。
 
 ---
 
@@ -23,7 +26,7 @@
 
 **一句话定位**：课程复习时，每个答案都能翻回教材原文核对。
 
-**在线演示（免密钥、免登录）**：[打开 Demo](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R) · [三页界面原型](https://examrag-prototype.app.workbuddy.host/?sharecode=RV44J2ZAG6) · [▶ 60 秒 Demo 视频（真实操作录屏）](assets/demo-walkthrough.webm)
+**在线演示（免密钥、免登录）**：[打开 Demo](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R) · [三页界面原型](https://huiren789.github.io/exam-rag/prototype/) · [▶ 60 秒 Demo 视频（真实操作录屏）](https://huiren789.github.io/exam-rag/assets/demo-walkthrough.webm)
 
 **评测报告摘要**——这是全套材料里最稀缺的一件：不是「我做了个 PRD」，而是**我用具体样本集验证了产品判断，并把失败记录一起公开**：
 
@@ -66,7 +69,7 @@
 | --- | --- | --- |
 | 1 | [`examples/user_research.md`](examples/user_research.md) | **用户理解**：我从家教经历里提炼出「先诊断真问题、再按优先级给最小可验证方案」的方法，以及它如何迁移成产品判断 |
 | 2 | [`examples/competitor_analysis.md`](examples/competitor_analysis.md) | **产品判断**：我对照过同类产品的取舍，知道自己的差异点在哪、能不能迁移到别的业务 |
-| 3 | [`prototype/index.html`](prototype/index.html) · [在线预览](https://examrag-prototype.app.workbuddy.host/?sharecode=RV44J2ZAG6) | **方案表达**：三页可交互高保真原型，能输入、能看到出处、能看到拒答 |
+| 3 | [`prototype/index.html`](prototype/index.html) · [在线预览](https://huiren789.github.io/exam-rag/prototype/) | **方案表达**：三页可交互高保真原型，能输入、能看到出处、能看到拒答 |
 | 4 | [`examples/eval_report.md`](examples/eval_report.md) | **数据意识**：用具体样本集上的具体指标验证取舍，公开失败记录与口径边界 |
 | 5 | [`PRD.md`](PRD.md) | **推进能力**：把问题、非目标、功能优先级、验收标准、风险边界写成可评审的完整文档 |
 

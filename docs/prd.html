@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ExamRAG 作品集：PRD。检索溯源 + 无依据拒答的 AI 应用产品，公开 PRD、评测与失败记录。">
+<title>PRD · ExamRAG 作品集</title>
+<style>
+:root{--accent:#2563eb;--accent-dark:#1d4ed8;--ink:#1e293b;--muted:#64748b;
+--line:#e2e8f0;--bg:#f8fafc;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+header.topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);
+backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;
+justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+nav a{font-size:13px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:#eff6ff;color:var(--accent)}
+nav a.active{background:var(--accent);color:#fff}
+main{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:40px 48px;
+box-shadow:0 4px 24px rgba(15,23,42,.05)}
+h1{font-size:30px;line-height:1.35;margin:0 0 20px;padding-bottom:16px;border-bottom:3px solid var(--accent)}
+h2{font-size:22px;margin:36px 0 16px;padding-left:12px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:28px 0 12px}
+p{margin:12px 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+blockquote{margin:16px 0;padding:12px 20px;background:#f1f5f9;border-left:4px solid #94a3b8;
+border-radius:0 8px 8px 0;color:#475569}
+blockquote p{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#f8fafc;font-weight:600}
+tr:nth-child(even) td{background:#fcfdfe}
+code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:13px;
+font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+ul,ol{padding-left:24px}
+li{margin:6px 0}
+hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40px}
+@media(max-width:720px){.paper{padding:24px 18px}h1{font-size:24px}main{margin-top:20px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">ExamRAG <span>· 作品集</span></a>
+<nav><a href="index.html">首页</a><a href="prd.html" class="active">PRD</a><a href="eval-report.html">评测报告</a><a href="user-research.html">用户调研</a><a href="competitor-analysis.html">竞品分析</a><a href="prototype/index.html">可交互原型</a></nav>
+</div></header>
+<main><article class="paper"><h1>ExamRAG 产品需求文档（PRD）</h1>
+<p><strong>文档版本</strong> v1.0 · <strong>日期</strong> 2026-11-29 · <strong>对应产品版本</strong> v0.8.0 · <strong>状态</strong> MVP 已交付
+<strong>配套原型</strong> <a href="prototype/index.html">免登录在线预览</a>（源文件 <a href="prototype/index.html"><code>prototype/index.html</code></a>，三页高保真界面，可点击切换、可输入提问）</p>
+<blockquote>
+<p><strong>版本口径</strong>：GitHub 最新 release 为 <strong>v0.8.0</strong>（<a href="https://github.com/huiren789/exam-rag/releases/tag/v0.8.0">发布说明</a>），与简历、README 及本文档一致，均为 <strong>v0.8.0 / 24 题四维评测 / 107 测试</strong>；旧 9 题口径只作历史基线。</p>
+<p>本文所有数字来自 <a href="eval-report.html"><code>examples/eval_report.md</code></a> 与 <a href="index.html"><code>PORTFOLIO.md</code></a>。所有指标都是自制小样本上的回归检查，<strong>不是成功率预测</strong>，不写「准确率 XX%」。不同样本集与口径不可相减或直接比较。</p>
+</blockquote>
+<hr>
+<h2>1. 产品概述</h2>
+<p><strong>一句话定位</strong>：课程复习时，每个答案都能翻回教材原文核对。</p>
+<p><strong>背景</strong>：备考时直接问大模型，答案读着通顺，却不知道是不是教材原话；翻教材核对，又要从头找是哪一段。这两件事在复习高峰期反复发生，且「答案看起来对」比「答错」更危险——它会让人以为自己已经掌握了。</p>
+<p><strong>产品判断</strong>：把「找资料」和「生成答案」拆开。检索在本地跑、结果看得见，只把选中的少数片段交给模型；模型被限定只依据这些片段作答，资料里没有就明确拒答。这样幻觉不再是靠模型自觉，而是靠流程约束。</p>
+<p><strong>目标用户</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>用户</th>
+<th>典型状态</th>
+<th>核心诉求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>备考大学生（第一用户）</td>
+<td>期末周、教材厚、时间碎</td>
+<td>快速得到答案，且能当场核对出处</td>
+</tr>
+<tr>
+<td>课程助教 / 学习者</td>
+<td>需要确认表述是否来自教材</td>
+<td>逐句定位原文，避免以讹传讹</td>
+</tr>
+<tr>
+<td>招聘方（作品集读者）</td>
+<td>看项目判断产品思维</td>
+<td>看到痛点、取舍、验证数据，而不只是功能列表</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>2. 问题定义</h2>
+<h3>2.1 要解决的三个痛点</h3>
+<ol>
+<li><strong>答案无出处</strong>：通用大模型回答流畅但不标来源，用户无法判断对错。</li>
+<li><strong>核对成本高</strong>：手工翻教材定位原句，耗时且容易漏看相邻条件。</li>
+<li><strong>不知道「不知道」</strong>：资料里没有的内容，模型倾向于编一个听起来合理的答案。</li>
+</ol>
+<h3>2.2 产品目标</h3>
+<ul>
+<li>让每个结论都能定位到教材原文片段，并支持从答案句点到原文句。</li>
+<li>让资料覆盖不了的问题得到明确拒答，而不是编造。</li>
+<li>让检索策略的差异可被观察、可被比较，而不是拍脑袋选一个。</li>
+</ul>
+<h3>2.3 非目标（明确不做）</h3>
+<ul>
+<li>不做通用聊天机器人——只回答内置语料覆盖范围内的课程问题。</li>
+<li>不训练模型——只调用现成云端模型，本地零模型依赖。</li>
+<li>不做自动判分——出题功能只生成题目与答案依据，不评价学生作答。</li>
+<li>当前版本不支持多轮上下文；PDF 导入只生成待人工核定的草稿，不自动进检索。</li>
+</ul>
+<hr>
+<h2>3. 用户场景</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>用户动作</th>
+<th>产品响应</th>
+<th>价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日常复习</td>
+<td>输入「难度的定义是什么」</td>
+<td>给两行要点 + 依据标签，可展开完整答案</td>
+<td>先看到结论，再用原文确认</td>
+</tr>
+<tr>
+<td>核对可疑答案</td>
+<td>点回答里的某句话</td>
+<td>右侧原文对应句高亮</td>
+<td>不用来回翻书</td>
+</tr>
+<tr>
+<td>验证资料边界</td>
+<td>问「期末报名截止日期」</td>
+<td>明确回答「资料中未提及」</td>
+<td>及时知道要换渠道找答案</td>
+</tr>
+<tr>
+<td>主动自测</td>
+<td>选章节生成 5 道题</td>
+<td>出题 + 答案附出处</td>
+<td>从「看答案」转为「检验自己」</td>
+</tr>
+<tr>
+<td>选型对比</td>
+<td>开「对比两档检索」</td>
+<td>词面与 TF-IDF 结果并排</td>
+<td>看见策略差异，而非听结论</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4. 功能需求</h2>
+<blockquote>
+<p><strong>优先级说明</strong>：P0 = 产品成立必须有；P1 = 影响体验与可展示性；P2 = 规划中，当前未实现。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>功能</th>
+<th>优先级</th>
+<th>状态</th>
+<th>用户视角的验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>提问与作答</td>
+<td>P0</td>
+<td>已实现</td>
+<td>输入问题后得到答案；答案只依据检索到的资料</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>三档检索切换</td>
+<td>P0</td>
+<td>已实现</td>
+<td>词面 / TF-IDF / 向量三档可选，走同一套检索契约</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>逐句溯源</td>
+<td>P0</td>
+<td>已实现</td>
+<td>答案带依据块标签；依据句可点击并高亮对应原文</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>未提及拒答</td>
+<td>P0</td>
+<td>已实现</td>
+<td>资料覆盖不了时输出「资料中未提及」，不编造</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>重难点出题</td>
+<td>P0</td>
+<td>已实现</td>
+<td>选章节生成题目，答案同样附出处</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>双档检索对比</td>
+<td>P1</td>
+<td>已实现</td>
+<td>同一问题并排显示词面与 TF-IDF 的结果</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>提问历史</td>
+<td>P1</td>
+<td>已实现</td>
+<td>最近问题以 chip 展示，点击可回填</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>界面主题切换</td>
+<td>P1</td>
+<td>已实现</td>
+<td>深浅主题切换，首帧不闪</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>API 鉴权与限流</td>
+<td>P1</td>
+<td>已实现</td>
+<td>令牌鉴权 + IP 限流，防止接口被滥用</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>多维评测与原始记录</td>
+<td>P0</td>
+<td>已实现</td>
+<td>24 题四维评测集 + 逐条输出公开可复现</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>多轮上下文</td>
+<td>P2</td>
+<td>未实现</td>
+<td>追问「它有什么条件」时能承接上文</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>导入自动进检索</td>
+<td>P2</td>
+<td>未实现</td>
+<td>导入的 PDF 经人工核定后可一键加入语料</td>
+</tr>
+<tr>
+<td>F13</td>
+<td>多课程切换</td>
+<td>P2</td>
+<td>未实现</td>
+<td>不换代码即可切换语料与课程名</td>
+</tr>
+</tbody>
+</table>
+<h3>4.1 核心链路（从提问到答案）</h3>
+<pre><code>用户问题
+  → 本地检索（三档其一）挑出最相关的少量资料块
+  → 把这些块拼成上下文，交给云端模型
+  → 模型按约束作答：只依据资料、末尾标出处、缺失就拒答
+  → 前端渲染答案 + 依据标签 + 依据句
+  → 点击依据句 → 高亮对应原文（双向）
+</code></pre>
+<p><strong>设计取舍</strong>：检索与判定逻辑留在本地，模型只负责表达。这样即使换模型，溯源和拒答的链路仍可离线测试——107 个测试正是靠依赖注入的桩函数跑通的，不需要密钥。</p>
+<hr>
+<h2>5. 界面设计</h2>
+<p>原型为三页高保真界面，统一设计语言：<strong>暖白底、近黑字、单一青绿强调色、极淡点阵背景</strong>；答案只显示两行 + 「查看完整答案」，避免文字墙。原型已进一步做成<strong>可交互版本</strong>：输入框可编辑、回车或箭头触发提问，提问后走「加载中 → 结果 / 拒答」三段状态；答案卡上方有词面 / TF-IDF / 向量 / 对比四档切换，对比模式并排显示两列命中句与命中数；资料外问题触发灰底拒答卡。本机 <code>localhost:8000</code> 服务可用时优先取真实接口，否则用预置数据并在卡片上标「演示数据」。以上交互均为原型演示，不冒充真实运行结果。</p>
+<table>
+<thead>
+<tr>
+<th>页面</th>
+<th>核心内容</th>
+<th>设计意图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首页</td>
+<td>大标题 + 可编辑提问框 + 三张能力卡（逐句溯源 / 三档检索 / 未提及拒答）</td>
+<td>3 秒内说清产品是什么，并能直接发起提问</td>
+</tr>
+<tr>
+<td>提问页</td>
+<td>提问框 + 三段状态 + 回答卡（两行答案 + 依据标签）+ 四档切换 + 拒答引导</td>
+<td>让「有出处」「会拒答」「策略有差异」一眼可见且可操作</td>
+</tr>
+<tr>
+<td>溯源页</td>
+<td>左右分栏：回答句 ↔ 原文句，点击联动高亮并滚动定位</td>
+<td>把最核心的差异化能力做成可感知的交互</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键交互</strong>：页面顶部可切换三页；首页输入问题后跳到提问页并自动提问；提问页空状态引导、骨架屏、结果 / 拒答两路渲染、四档切换与对比双列；出处 chip 点击跳溯源页并高亮对应句；溯源页左侧句子点击后右侧对应句高亮并滚动定位。</p>
+<hr>
+<h2>6. 非功能需求</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>要求</th>
+<th>当前实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>依赖</td>
+<td>核心检索零第三方依赖</td>
+<td>词面 / TF-IDF 用 Python 标准库；向量模式为可选</td>
+</tr>
+<tr>
+<td>隐私</td>
+<td>不上传整本教材</td>
+<td>只把检索到的少数片段交给模型</td>
+</tr>
+<tr>
+<td>可测试</td>
+<td>全链路可离线验证</td>
+<td>107 个离线测试 + 依赖注入桩函数</td>
+</tr>
+<tr>
+<td>可用性</td>
+<td>服务状态可见、错误不静默</td>
+<td>状态栏显示资料块数 / 模型 / 云端可用性</td>
+</tr>
+<tr>
+<td>部署</td>
+<td>免密钥可体验</td>
+<td>在线 Demo 走云端免密钥模型通道</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>7. 成功指标与验证</h2>
+<h3>7.1 评测口径（三套，不可混用）</h3>
+<table>
+<thead>
+<tr>
+<th>口径</th>
+<th style="text-align: right;">样本</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v2 四维离线逻辑回归</td>
+<td style="text-align: right;">24 题（命中 10 / 拒答 6 / 溯源 4 / 出题 4）</td>
+<td>主口径：评「检索 → 拒答判定 → 依据标注契约」链路</td>
+</tr>
+<tr>
+<td>v2 四维真实抽检</td>
+<td style="text-align: right;">6 题（命中 2 / 拒答 1 / 溯源 1 / 出题 2）</td>
+<td>验证真实模型是否遵守拒答与依据格式</td>
+</tr>
+<tr>
+<td>v1 历史检索基线</td>
+<td style="text-align: right;">9 题</td>
+<td>复现旧指标，不与 v2 直接比较</td>
+</tr>
+</tbody>
+</table>
+<h3>7.2 结果摘要（均带样本量）</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>24 题离线（n）</th>
+<th>6 题真实抽检（n）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hit@1</td>
+<td>0.900（10）</td>
+<td>1.000（2）</td>
+</tr>
+<tr>
+<td>hit@3</td>
+<td>1.000（10）</td>
+<td>1.000（2）</td>
+</tr>
+<tr>
+<td>MRR</td>
+<td>0.933（10）</td>
+<td>1.000（2）</td>
+</tr>
+<tr>
+<td>拒答准确率</td>
+<td>1.000（6）</td>
+<td>1.000（1）</td>
+</tr>
+<tr>
+<td>误拒率</td>
+<td>0.000（18）</td>
+<td>0.000（5）</td>
+</tr>
+<tr>
+<td>依据块正确率</td>
+<td>1.000（4）</td>
+<td>1.000（1）</td>
+</tr>
+<tr>
+<td>依据句可回溯率</td>
+<td>1.000（4）</td>
+<td>1.000（1）</td>
+</tr>
+<tr>
+<td>出题等级达标率</td>
+<td>1.000（4）</td>
+<td>1.000（2）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：离线 24 题覆盖全、口径稳定，作为回归基线；真实抽检 6 题只说明模型在抽样问题上遵守规则，<strong>拒答只测了 1 题，不能据此宣称能力可靠</strong>。</p>
+<h3>7.3 防「自己命题自己打分」的四条约束</h3>
+<ol>
+<li>标注先于生成，只看教材；评测集随报告公开。</li>
+<li>不用模型给模型打分，生成质量只用真实输出 + 小规模人工抽检。</li>
+<li>原始输出逐条留存，失败用例不删。</li>
+<li>所有数字带样本量，不外推到真实考试场景。</li>
+</ol>
+<h3>7.4 已知失败与处理</h3>
+<p>24 题真实批量调用尝试两次（512 / 256 token，90 / 180 秒超时），两次都在中途遇到服务商 180 秒超时，脚本整批失败退出，<strong>没有留下半截结果冒充成功</strong>。最终改用 6 题真实抽检提供生成层证据，24 题负责系统链路覆盖。详见 <code>examples/eval_report.md</code> 第 3 节。</p>
+<hr>
+<h2>8. 迭代规划</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>内容</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v0.1–v0.7</td>
+<td>三档检索、溯源、拒答、出题、API、107 测试、4 篇 ADR</td>
+<td>已完成</td>
+</tr>
+<tr>
+<td>v0.8.0</td>
+<td>24 题四维评测、真实抽检、招聘方叙事、三页高保真原型</td>
+<td>已完成</td>
+</tr>
+<tr>
+<td>v0.9（下一版）</td>
+<td>多轮上下文追问；导入草稿人工核定后一键入检索</td>
+<td>规划中</td>
+</tr>
+<tr>
+<td>v1.0（远期）</td>
+<td>多课程切换；更大规模真实模型评测；用户试用反馈闭环</td>
+<td>规划中</td>
+</tr>
+</tbody>
+</table>
+<p><strong>排序理由</strong>：先补「问完还能追问」这个最自然的复习动作，再补导入闭环；多课程会牵动提示词与语料配置，放在验证充分之后。</p>
+<hr>
+<h2>9. 风险与边界</h2>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>说明</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语料版权</td>
+<td>内置教材为用户逐页拍摄的真实资料</td>
+<td>不上传原始照片，只保留结构化文本；对外提供移除声明</td>
+</tr>
+<tr>
+<td>模型额度</td>
+<td>真实评测依赖第三方 API 代金券</td>
+<td>探针验证后才跑；失败即切离线分支，不额外付费、不反复重试</td>
+</tr>
+<tr>
+<td>生成质量证据有限</td>
+<td>真实抽检仅 6 题，拒答仅 1 题</td>
+<td>报告显式标注样本量，不宣称能力可靠</td>
+</tr>
+<tr>
+<td>检索能力边界</td>
+<td>TF-IDF 是字符 bigram，非同义词级语义；向量模式需额外依赖</td>
+<td>默认词面并如实说明，不包装成「语义检索」</td>
+</tr>
+<tr>
+<td>语料完整性</td>
+<td>教材第三章缺正文</td>
+<td>如实标注缺失，相关题目在评测中避免依赖该章</td>
+</tr>
+<tr>
+<td>界面原型与真实 Demo 差异</td>
+<td>原型为可交互的高保真界面，真实 Demo 为数据驱动页面；原型优先探测本机 <code>localhost:8000</code>，多数情况下走预置数据</td>
+<td>预置数据卡片明确标注「演示数据」，不冒充真实运行结果</td>
+</tr>
+<tr>
+<td>外部用户验证不足</td>
+<td>目前用户只有作者本人（第一用户），缺第三方试用证据</td>
+<td><code>examples/user_feedback.md</code> 保留真实反馈采集模板与处理表；未收到真实反馈前不写任何第三方结论</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>附录：交付物索引</h2>
+<table>
+<thead>
+<tr>
+<th>交付物</th>
+<th>路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三页高保真可交互原型</td>
+<td><code>prototype/index.html</code></td>
+</tr>
+<tr>
+<td>原型截图</td>
+<td><code>assets/proto_home.png</code>、<code>proto_ask.png</code>、<code>proto_trace.png</code></td>
+</tr>
+<tr>
+<td>外部试用反馈（待真实填写）</td>
+<td><code>examples/user_feedback.md</code></td>
+</tr>
+<tr>
+<td>作品集入口（简历 / 面试）</td>
+<td><code>PORTFOLIO.md</code></td>
+</tr>
+<tr>
+<td>评测报告与原始输出</td>
+<td><code>examples/eval_report.md</code>、<code>examples/eval_run_offline.txt</code>、<code>examples/eval_run_real.txt</code></td>
+</tr>
+<tr>
+<td>评测集</td>
+<td><code>examples/eval_cases.json</code>、<code>eval_cases_real6.json</code>、<code>eval_cases_legacy9.json</code></td>
+</tr>
+<tr>
+<td>迭代记录</td>
+<td><code>examples/iteration_log.md</code>、<code>CHANGELOG.md</code></td>
+</tr>
+<tr>
+<td>技术决策记录</td>
+<td><code>docs/adr/</code>（4 篇）</td>
+</tr>
+<tr>
+<td>测试</td>
+<td><code>tests/</code>（107 个离线测试）</td>
+</tr>
+</tbody>
+</table></article></main>
+<footer>独立公开网页 · 源码与原始证据见 <a href="https://github.com/huiren789/exam-rag">GitHub 仓库</a> · 页面由仓库 Markdown 生成</footer>
+</body>
+</html>

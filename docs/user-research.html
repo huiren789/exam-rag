@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ExamRAG 作品集：用户调研。检索溯源 + 无依据拒答的 AI 应用产品，公开 PRD、评测与失败记录。">
+<title>用户调研 · ExamRAG 作品集</title>
+<style>
+:root{--accent:#2563eb;--accent-dark:#1d4ed8;--ink:#1e293b;--muted:#64748b;
+--line:#e2e8f0;--bg:#f8fafc;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+header.topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);
+backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;
+justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+nav a{font-size:13px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:#eff6ff;color:var(--accent)}
+nav a.active{background:var(--accent);color:#fff}
+main{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:40px 48px;
+box-shadow:0 4px 24px rgba(15,23,42,.05)}
+h1{font-size:30px;line-height:1.35;margin:0 0 20px;padding-bottom:16px;border-bottom:3px solid var(--accent)}
+h2{font-size:22px;margin:36px 0 16px;padding-left:12px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:28px 0 12px}
+p{margin:12px 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+blockquote{margin:16px 0;padding:12px 20px;background:#f1f5f9;border-left:4px solid #94a3b8;
+border-radius:0 8px 8px 0;color:#475569}
+blockquote p{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#f8fafc;font-weight:600}
+tr:nth-child(even) td{background:#fcfdfe}
+code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:13px;
+font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+ul,ol{padding-left:24px}
+li{margin:6px 0}
+hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40px}
+@media(max-width:720px){.paper{padding:24px 18px}h1{font-size:24px}main{margin-top:20px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">ExamRAG <span>· 作品集</span></a>
+<nav><a href="index.html">首页</a><a href="prd.html">PRD</a><a href="eval-report.html">评测报告</a><a href="user-research.html" class="active">用户调研</a><a href="competitor-analysis.html">竞品分析</a><a href="prototype/index.html">可交互原型</a></nav>
+</div></header>
+<main><article class="paper"><h1>用户理解证据：从一对一家教中提炼的诊断方法</h1>
+<blockquote>
+<p><strong>这是什么</strong>：作品集五件交付物之一，补上能力矩阵里「用户理解」这一格的证据。
+<strong>给谁看</strong>：产品经理实习生岗位的招聘方与面试官；也供本人在面试时复述方法来源。
+<strong>材料性质</strong>：<strong>事后回顾整理，非当时记录。</strong> 本地没有任何当时的访谈稿、聊天记录或讲义存档；以下内容全部来自 2026-11-29 本人对 2026 年 7 月末一段家教经历的口述回忆。学生以「甲／乙」代称，不使用真名；不做量化统计，不补造原话。</p>
+</blockquote>
+<hr>
+<h2>1. 访谈提纲（事后整理，非当时逐字提问）</h2>
+<p>当时没有正式访谈提纲。以下是按回忆的提问顺序还原的六个问题，用于说明「我会怎么问」：</p>
+<ol>
+<li>你现在觉得自己哪一科最没底？具体是哪一块不会？（对应学生第一句：「成绩差，但也不知道具体哪里差，好像都不会。」）</li>
+<li>如果只挑一个最想先解决的部分，你挑哪个？为什么？</li>
+<li>这个概念你能用自己的话讲一遍吗？（用来区分「看不懂概念」和「会做但说不清」）</li>
+<li>这道题你能先做一道我看看吗？做的时候卡在哪一步？（诊断动作，不是提问技巧）</li>
+<li>你之前自己试着补过吗？用的是什么材料，补了多久，感觉有没有用？</li>
+<li>如果补上了，你打算怎么知道它真的补上了？</li>
+</ol>
+<blockquote>
+<p>说明：第 4、6 问是这次回忆中最关键的两问——它们把「用户说不清自己哪里不会」转成「可观察的行为 + 可验证的结果」。</p>
+</blockquote>
+<hr>
+<h2>2. 真实卡点记录</h2>
+<h3>学生甲</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时间与科目</td>
+<td>2026 年 7 月末，初二，地理与物理</td>
+</tr>
+<tr>
+<td>怎么找到的</td>
+<td>我在网上发了很多帖子，也在校门口发过自制打印单子，学生由此联系到我</td>
+</tr>
+<tr>
+<td>第一句诉求</td>
+<td>「成绩差，但也不知道具体哪里差，好像都不会。」</td>
+</tr>
+<tr>
+<td>我最初的判断</td>
+<td>觉得问题在基础：基础题多、题目不难，先把基础分拿到，提分快，也更容易建立信心</td>
+</tr>
+<tr>
+<td>诊断动作</td>
+<td>先让他做一份题，收上来分析，确定到底哪几个知识点不会</td>
+</tr>
+<tr>
+<td>实测卡点</td>
+<td>基础不牢固；看不懂概念，也看不懂题。问原理也不懂</td>
+</tr>
+<tr>
+<td>重复出现</td>
+<td>回忆中「基础不牢」在同一批学生身上多次出现，不是个别现象</td>
+</tr>
+</tbody>
+</table>
+<h3>学生乙／丙</h3>
+<p>回忆里没有留下可区分的个体细节，不能拆成独立案例。可确认的只有一条：<strong>同样的卡点（基础不牢）在几个学生身上重复出现</strong>。此处如实合并记录，不补造人物、分数或对话。</p>
+<hr>
+<h2>3. 需求分层：表面诉求 vs 底层问题</h2>
+<blockquote>
+<p>本节是我的分析，不是学生原话；可追溯到第 2 块的记录。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>内容</th>
+<th>证据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表面诉求</td>
+<td>「不知道怎么提分」——学生能感觉到结果差，但说不出差在哪</td>
+<td>学生甲第一句</td>
+</tr>
+<tr>
+<td>中间层</td>
+<td>基础题失分、概念看不懂——可被一份题测出来</td>
+<td>诊断动作后的实测</td>
+</tr>
+<tr>
+<td>底层问题</td>
+<td>没有静下心学基础，也不知道学哪些基础更高效；于是想发奋时挑一个知识点学，很久看不到反馈，反而打击心态</td>
+<td>事后对「为什么学生说不清哪里差」的归因</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键发现</strong>：学生说「我什么都不知道」，准确的描述其实是「我知道结果不好，但缺少一套把结果拆成可定位问题的方法」。他要的不是更多资料，而是<strong>先定位、再排序、再验证</strong>。</p>
+<hr>
+<h2>4. 怎么调整，以及怎么验证</h2>
+<p><strong>调整动作</strong>（只用回忆中确认的）：</p>
+<ol>
+<li>按历年题目里出现率的重要程度，把基础知识点分门别类；必考的先讲。</li>
+<li>基础知识点之后延展的内容，先不让他做——控制范围，避免一次铺太多。</li>
+<li>讲原理。十分基础的题目，讲完原理他当场就知道怎么做。</li>
+<li>遇到钻牛角尖、暂时理解不了的，耐心说明「这个我们后面再学，<strong>你听我讲完就知道</strong>」，而不是急着反问施压。</li>
+</ol>
+<p><strong>验证动作</strong>（两步，均无量化数据，不补造）：</p>
+<ul>
+<li>第一步：教完后让他做同类题，观察做题结果——回忆是「效果已经好了很多」。</li>
+<li>第二步：高频知识点教完后，从历年真题里挑基础部分让他做。他做完觉得很简单，还怀疑我是不是故意出了很简单的题；我告诉他每一道都是真题之后，他获得了巨大的成就感。</li>
+</ul>
+<blockquote>
+<p>没做正式的前后测，也没有保留分数记录。这一步的局限性如实标明：<strong>「有效」是基于做题表现与当事人反馈的定性判断，不是量化结论。</strong></p>
+</blockquote>
+<hr>
+<h2>5. 迁移桥梁：从家教到 ExamRAG</h2>
+<blockquote>
+<p>必须写清楚，否则会被追问：<strong>家教是初二地理物理，ExamRAG 是大学《教育测量与评价》，两者场景不同。这不是「我做家教所以做了 ExamRAG」，而是家教里形成的工作方法迁移成了后来的产品判断。</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>家教里的方法</th>
+<th>ExamRAG 里的产品判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>先让他做一份题，定位到底哪几个知识点不会</td>
+<td>先检索定位依据，再生成答案——用户问「答案是什么」，真问题是「答案凭什么可信」</td>
+</tr>
+<tr>
+<td>按历年出现率排序，必考先讲，延展内容先不做</td>
+<td>优先给出有依据、能逐句核对的答案，宁可少给也不堆砌</td>
+</tr>
+<tr>
+<td>从历年真题里挑基础题验证，让学生看到「原来没那么难」</td>
+<td>用具体样本集上的具体指标验证，不写「准确率 XX%」</td>
+</tr>
+<tr>
+<td>资料里没有的，不硬讲；说明「这个后面再学」</td>
+<td>资料里没有的，明确回复「资料中未提及」，不生成看似合理的答案</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：我在家教里发现，用户说不清自己哪里不会，需要先诊断再排序；这个判断迁移到 AI 产品上，就是「答案必须能被翻回原文核对，核不到就明说」。</p>
+<hr>
+<h2>6. 已知边界</h2>
+<ul>
+<li>材料是事后回顾，不是当时数据；无访谈稿、无聊天记录、无前后测分数。</li>
+<li>学生乙／丙未拆成独立案例，因为回忆里没有可区分的个体细节。</li>
+<li>只有定性观察，没有量化效果数据。</li>
+<li>除本人外的第三方产品试用反馈，目前仍为空——见 <code>examples/user_feedback.md</code> 的采集模板。</li>
+</ul></article></main>
+<footer>独立公开网页 · 源码与原始证据见 <a href="https://github.com/huiren789/exam-rag">GitHub 仓库</a> · 页面由仓库 Markdown 生成</footer>
+</body>
+</html>

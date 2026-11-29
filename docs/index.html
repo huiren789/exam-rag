@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ExamRAG 作品集：作品集首页。检索溯源 + 无依据拒答的 AI 应用产品，公开 PRD、评测与失败记录。">
+<title>作品集首页 · ExamRAG 作品集</title>
+<style>
+:root{--accent:#2563eb;--accent-dark:#1d4ed8;--ink:#1e293b;--muted:#64748b;
+--line:#e2e8f0;--bg:#f8fafc;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+header.topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);
+backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;
+justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+nav a{font-size:13px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:#eff6ff;color:var(--accent)}
+nav a.active{background:var(--accent);color:#fff}
+main{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:40px 48px;
+box-shadow:0 4px 24px rgba(15,23,42,.05)}
+h1{font-size:30px;line-height:1.35;margin:0 0 20px;padding-bottom:16px;border-bottom:3px solid var(--accent)}
+h2{font-size:22px;margin:36px 0 16px;padding-left:12px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:28px 0 12px}
+p{margin:12px 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+blockquote{margin:16px 0;padding:12px 20px;background:#f1f5f9;border-left:4px solid #94a3b8;
+border-radius:0 8px 8px 0;color:#475569}
+blockquote p{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#f8fafc;font-weight:600}
+tr:nth-child(even) td{background:#fcfdfe}
+code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:13px;
+font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+ul,ol{padding-left:24px}
+li{margin:6px 0}
+hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40px}
+@media(max-width:720px){.paper{padding:24px 18px}h1{font-size:24px}main{margin-top:20px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">ExamRAG <span>· 作品集</span></a>
+<nav><a href="index.html" class="active">首页</a><a href="prd.html">PRD</a><a href="eval-report.html">评测报告</a><a href="user-research.html">用户调研</a><a href="competitor-analysis.html">竞品分析</a><a href="prototype/index.html">可交互原型</a></nav>
+</div></header>
+<main><article class="paper"><h1>ExamRAG · 作品集首页（招聘方 60 秒速览）</h1>
+<blockquote>
+<p><strong>这是什么</strong>：一个从真实问题出发、独立从头做到尾的 AI 应用产品，以及它被验证的全过程。
+<strong>给谁看</strong>：产品经理实习生岗位的招聘方与面试官——先结论，再证据，最后限制。
+<strong>我的定位</strong>：<strong>做成过 AI 应用产品的通用产品候选人。</strong> 本作品集不自我限定任何行业方向。</p>
+</blockquote>
+<hr>
+<h2>免登录投递入口（点开即读，无需注册登录）</h2>
+<table>
+<thead>
+<tr>
+<th>材料</th>
+<th>证明什么</th>
+<th>公开链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>作品集首页</strong>（本页）</td>
+<td>60 秒速览：定位、成品、最稀缺的证据</td>
+<td><a href="https://huiren789.github.io/exam-rag/">打开首页</a></td>
+</tr>
+<tr>
+<td><strong>PRD 产品需求文档</strong></td>
+<td>问题、非目标、功能优先级、验收标准、风险边界</td>
+<td><a href="https://huiren789.github.io/exam-rag/prd.html">打开 PRD</a></td>
+</tr>
+<tr>
+<td><strong>四维评测报告</strong></td>
+<td>24 题离线 + 6 题抽检，数字带样本量，失败记录公开</td>
+<td><a href="https://huiren789.github.io/exam-rag/eval-report.html">打开评测报告</a></td>
+</tr>
+<tr>
+<td><strong>用户调研证据</strong></td>
+<td>家教经历里提炼的诊断方法，及如何迁移成产品判断</td>
+<td><a href="https://huiren789.github.io/exam-rag/user-research.html">打开用户调研</a></td>
+</tr>
+<tr>
+<td><strong>竞品分析</strong></td>
+<td>五维框架对照同类产品，核心差异点与可迁移性</td>
+<td><a href="https://huiren789.github.io/exam-rag/competitor-analysis.html">打开竞品分析</a></td>
+</tr>
+<tr>
+<td><strong>可交互原型</strong></td>
+<td>三页高保真原型，能提问、看依据、看拒答</td>
+<td><a href="https://huiren789.github.io/exam-rag/prototype/">打开原型</a></td>
+</tr>
+<tr>
+<td><strong>60 秒 Demo 视频</strong></td>
+<td>真实操作录屏，带字幕与背景音乐</td>
+<td><a href="https://huiren789.github.io/exam-rag/assets/demo-walkthrough.webm">打开视频</a></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>以上均为独立公开网页（GitHub Pages），无需登录、不依赖任何第三方平台，可直接转发给招聘方；本页下方链接指向 GitHub 仓库的源码与原始证据存档。</p>
+</blockquote>
+<hr>
+<h2>第一屏：一句话、能点开的成品、最稀缺的证据</h2>
+<p><strong>一句话定位</strong>：课程复习时，每个答案都能翻回教材原文核对。</p>
+<p><strong>在线演示（免密钥、免登录）</strong>：<a href="https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R">打开 Demo</a> · <a href="https://huiren789.github.io/exam-rag/prototype/">三页界面原型</a> · <a href="https://huiren789.github.io/exam-rag/assets/demo-walkthrough.webm">▶ 60 秒 Demo 视频（真实操作录屏）</a></p>
+<p><strong>评测报告摘要</strong>——这是全套材料里最稀缺的一件：不是「我做了个 PRD」，而是<strong>我用具体样本集验证了产品判断，并把失败记录一起公开</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>24 题离线逻辑回归（主口径）</th>
+<th>6 题真实抽检</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>命中 hit@1</td>
+<td>0.900（10）</td>
+<td>1.000（2）</td>
+</tr>
+<tr>
+<td>命中 hit@3</td>
+<td>1.000（10）</td>
+<td>1.000（2）</td>
+</tr>
+<tr>
+<td>MRR</td>
+<td>0.933（10）</td>
+<td>1.000（2）</td>
+</tr>
+<tr>
+<td>拒答准确率</td>
+<td>1.000（6）</td>
+<td>1.000（1）</td>
+</tr>
+<tr>
+<td>误拒率</td>
+<td>0.000（18）</td>
+<td>0.000（5）</td>
+</tr>
+<tr>
+<td>依据块正确率</td>
+<td>1.000（4）</td>
+<td>1.000（1）</td>
+</tr>
+<tr>
+<td>依据句可回溯率</td>
+<td>1.000（4）</td>
+<td>1.000（1）</td>
+</tr>
+<tr>
+<td>出题等级达标率</td>
+<td>1.000（4）</td>
+<td>1.000（2）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>样本量与短板必须一起看</strong>：真实抽检只有 6 题、其中拒答仅 1 题，<strong>不能据此宣称能力可靠</strong>；24 题真实批量曾两次遇到服务商 180 秒超时，脚本按设计整批失败退出，没有留下半截结果冒充成功。原始输出逐条公开于 <a href="eval-report.html"><code>examples/eval_report.md</code></a>。</p>
+<blockquote>
+<p><strong>能力声明</strong>：这套「检索溯源 + 无依据拒答」的设计，可迁移到任何需要 AI 答案可核查的场景。</p>
+</blockquote>
+<hr>
+<h2>一条叙事：从用户洞察到可评审的成品</h2>
+<p><strong>用户洞察</strong> → 我在一对一家教里发现，学生说不清自己哪里不会；先让他做题定位，才发现真问题是基础断层。详见 <a href="user-research.html"><code>examples/user_research.md</code></a>。</p>
+<p><strong>痛点</strong> → 把这个方法挪到 AI 应用上，真问题变成：答案很顺，但没法确认它说的是不是原文。</p>
+<p><strong>产品判断</strong> → 检索在本地跑、结果看得见；只把选中的少数片段交给模型；模型被限定只依据这些片段作答，资料没有就明确说「资料中未提及」。</p>
+<p><strong>功能定义</strong> → 三档检索（词面 / TF-IDF / 向量）走同一契约；答案逐句高亮翻回原文；资料外问题走拒答；三页高保真原型可点可问。详见 <a href="prd.html"><code>PRD.md</code></a>、<a href="prototype/index.html"><code>prototype/index.html</code></a>。</p>
+<p><strong>评测验证</strong> → 24 题四维评测集 + 6 题真实抽检，标注先于生成、不用模型给模型打分、失败用例不删、所有数字带样本量。详见 <a href="eval-report.html"><code>examples/eval_report.md</code></a>。</p>
+<p><strong>竞品坐标</strong> → 与 NotebookLM、秘塔文档层、通用大模型对照，核心差异在溯源粒度；结论是「让 AI 答案可核查」是通用质量问题，不是某个行业特有。详见 <a href="competitor-analysis.html"><code>examples/competitor_analysis.md</code></a>。</p>
+<hr>
+<h2>五件交付物：每件证明什么</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>交付物</th>
+<th>证明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="user-research.html"><code>examples/user_research.md</code></a></td>
+<td><strong>用户理解</strong>：我从家教经历里提炼出「先诊断真问题、再按优先级给最小可验证方案」的方法，以及它如何迁移成产品判断</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="competitor-analysis.html"><code>examples/competitor_analysis.md</code></a></td>
+<td><strong>产品判断</strong>：我对照过同类产品的取舍，知道自己的差异点在哪、能不能迁移到别的业务</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="prototype/index.html"><code>prototype/index.html</code></a> · <a href="https://huiren789.github.io/exam-rag/prototype/">在线预览</a></td>
+<td><strong>方案表达</strong>：三页可交互高保真原型，能输入、能看到出处、能看到拒答</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="eval-report.html"><code>examples/eval_report.md</code></a></td>
+<td><strong>数据意识</strong>：用具体样本集上的具体指标验证取舍，公开失败记录与口径边界</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="prd.html"><code>PRD.md</code></a></td>
+<td><strong>推进能力</strong>：把问题、非目标、功能优先级、验收标准、风险边界写成可评审的完整文档</td>
+</tr>
+</tbody>
+</table>
+<p><strong>支撑事实</strong>：GitHub 最新 release 为 <strong>v0.8.0</strong>（<a href="https://github.com/huiren789/exam-rag/releases/tag/v0.8.0">发布说明</a>）；112 个带标签资料块 + 6 行章节标题；107 个离线测试全绿（<a href="https://github.com/huiren789/exam-rag/tree/main/tests"><code>tests/</code></a> · <a href="https://github.com/huiren789/exam-rag/blob/main/.github/workflows/tests.yml">CI</a>，<code>python -m unittest discover -s tests -q</code>）；4 轮迭代日志见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/iteration_log.md"><code>examples/iteration_log.md</code></a>。</p>
+<hr>
+<h2>30 秒怎么体验在线 Demo</h2>
+<p>不想自己点，先看 <a href="assets/demo-walkthrough.webm">60 秒 Demo 视频</a>（真实操作录屏，带字幕与背景音乐）。想自己上手，打开 <a href="https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R">在线演示</a>，不用注册、不用填 API Key。按这个顺序点，30 秒看到三个核心决策：</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>点哪里</th>
+<th>你会看到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>预设问题「试一试：看命中与溯源」</td>
+<td>答案 + 依据标签 + 依据句，点依据句高亮原文</td>
+</tr>
+<tr>
+<td>2</td>
+<td>预设问题「试一试：看拒答」</td>
+<td>明确回答「资料中未提及」，而不是编一个听起来合理的答案</td>
+</tr>
+<tr>
+<td>3</td>
+<td>「对比两档检索」按钮</td>
+<td>同一问题在词面与 TF-IDF 下结果不同，可当场核对</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>已知边界（问到就大方说）</h2>
+<ol>
+<li><strong>原型未接真实接口，默认演示数据</strong>：原型优先探测本机 <code>http://localhost:8000</code> 的真实接口，服务不可用时用预置数据并明确标「演示数据」；跨域部署形态下接口不可达，卡片上不会冒充真实运行结果。本地同源启动才能走真实接口。</li>
+<li><strong>样本量小、口径不可混用</strong>：24 题离线逻辑回归与 6 题真实抽检是两套口径、不可相减；9 题历史基线更旧，同样不可比；不写「准确率 XX%」，不外推为真实成功率。</li>
+<li><strong>检索不是真语义</strong>：默认词面匹配；TF-IDF 是字符 bigram，不是同义词级语义；向量模式需额外依赖与模型下载。</li>
+<li><strong>拒答是流程约束，不是独立分类器</strong>：靠提示词限定 + 评测集中的拒答统计；不支持多轮上下文，PDF 导入只生成待人工核定的草稿，教材第三章缺正文。</li>
+<li><strong>无商业用户、外部反馈为空</strong>：内置语料来自作者逐页拍摄整理的《教育测量与评价》，只保留结构化文本、不含原书扫描图；外部用户目前只有作者本人，<a href="https://github.com/huiren789/exam-rag/blob/main/examples/user_feedback.md"><code>examples/user_feedback.md</code></a> 为真实反馈预留了采集模板，未收集前不写第三方结论。</li>
+<li><strong>用户调研材料为事后回顾整理</strong>：家教经历没有当时的访谈稿或分数记录，素材来自事后口述回忆，已如实标注，不补造数据。</li>
+<li><strong>Demo 视频是真实操作录屏，无剪辑拼接</strong>：画面由浏览器真实点击与输入录成（60 秒），字幕为录制时叠加的说明；背景音乐为 Mixkit 曲库流行曲「Feeling Happy」（Ahjay Stelino），依 <a href="https://mixkit.co/license/modal/musicFree/">Stock Music Free License</a> 使用——可商用、无需署名，音乐经降音量与低通处理以免盖过画面。视频走的是演示数据，不冒充真实接口运行结果。</li>
+</ol>
+<hr>
+<h2>附：简历三行与 60 秒故事</h2>
+<p><strong>简历三行</strong></p>
+<ol>
+<li>独立设计并交付 ExamRAG：把「大模型会胡编」变成「每句话可核对」的 AI 应用产品，核心零依赖、离线可跑、三档检索可切换。</li>
+<li>用 24 题分层评测集（命中 / 拒答 / 溯源 / 出题）替代拍脑袋调参，公开迭代日志与失败记录，把产品判断建立在可复现数据上。</li>
+<li>以用户洞察驱动产品判断，用 PRD / 竞品分析 / 原型 / 评测报告 / 在线 Demo 完成面向招聘方的产品表达。</li>
+</ol>
+<p><strong>面试 60 秒故事</strong></p>
+<p>我在做一对一家教时发现一个方法：学生说不清自己哪里不会，先让他做一套题，才定位到真问题是基础断层；随后按考点出现频率排序，先讲必考的，再用真题验证。后来我把这个方法挪到 AI 应用上——备考时大模型回答很顺，但我没法确认它说的是不是教材原话。所以我做了 ExamRAG：把检索放在本地，答案只依据检索到的教材段落，末尾标出依据块，资料里没有就明确说未提及。关键是我没凭感觉调提示词：我建了 24 题评测集覆盖命中、拒答、溯源和出题，每轮改动都跑一遍并留日志；真实批量两次超时我也如实记下来，改用 6 题抽检提供生成层证据。过程中我也做了取舍：TF-IDF 用的是字符 bigram 不是真语义；教材第三章没有正文就标注缺失；PDF 导入只出待核定草稿。这个项目让我确认，我喜欢的是「定义真问题—用数据验证取舍—把结论讲清楚」这条链。</p></article></main>
+<footer>独立公开网页 · 源码与原始证据见 <a href="https://github.com/huiren789/exam-rag">GitHub 仓库</a> · 页面由仓库 Markdown 生成</footer>
+</body>
+</html>

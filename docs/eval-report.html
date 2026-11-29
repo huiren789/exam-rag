@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ExamRAG 作品集：评测报告。检索溯源 + 无依据拒答的 AI 应用产品，公开 PRD、评测与失败记录。">
+<title>评测报告 · ExamRAG 作品集</title>
+<style>
+:root{--accent:#2563eb;--accent-dark:#1d4ed8;--ink:#1e293b;--muted:#64748b;
+--line:#e2e8f0;--bg:#f8fafc;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+header.topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);
+backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;
+justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+nav a{font-size:13px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:#eff6ff;color:var(--accent)}
+nav a.active{background:var(--accent);color:#fff}
+main{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:40px 48px;
+box-shadow:0 4px 24px rgba(15,23,42,.05)}
+h1{font-size:30px;line-height:1.35;margin:0 0 20px;padding-bottom:16px;border-bottom:3px solid var(--accent)}
+h2{font-size:22px;margin:36px 0 16px;padding-left:12px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:28px 0 12px}
+p{margin:12px 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+blockquote{margin:16px 0;padding:12px 20px;background:#f1f5f9;border-left:4px solid #94a3b8;
+border-radius:0 8px 8px 0;color:#475569}
+blockquote p{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#f8fafc;font-weight:600}
+tr:nth-child(even) td{background:#fcfdfe}
+code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:13px;
+font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+ul,ol{padding-left:24px}
+li{margin:6px 0}
+hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40px}
+@media(max-width:720px){.paper{padding:24px 18px}h1{font-size:24px}main{margin-top:20px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">ExamRAG <span>· 作品集</span></a>
+<nav><a href="index.html">首页</a><a href="prd.html">PRD</a><a href="eval-report.html" class="active">评测报告</a><a href="user-research.html">用户调研</a><a href="competitor-analysis.html">竞品分析</a><a href="prototype/index.html">可交互原型</a></nav>
+</div></header>
+<main><article class="paper"><h1>ExamRAG 四维评测报告（v0.8.0）</h1>
+<p>日期：2026-11-29 · 语料：<code>data/material.txt</code>（SHA256 <code>7020628720e6a34a87fcbd50c7bae9c0d7fa8266f83d962817907b48c51123b0</code>）</p>
+<blockquote>
+<p><strong>口径先行</strong>：所有指标都是自制小样本上的回归检查，<strong>不是成功率预测</strong>，不对外称“准确率 XX%”。不同样本集/口径不可跨版本相减或直接比较。标注时只看教材，不参考模型输出；不用同一个模型当裁判；原始输出逐条公开，失败用例不删。</p>
+</blockquote>
+<h2>1. 三套口径总览</h2>
+<table>
+<thead>
+<tr>
+<th>口径</th>
+<th style="text-align: right;">样本</th>
+<th>用途</th>
+<th>回答来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v2 四维离线逻辑回归</td>
+<td style="text-align: right;">24 题（命中 10 / 拒答 6 / 溯源 4 / 出题 4）</td>
+<td>主口径：评“检索 → 拒答判定 → 依据标注契约”链路</td>
+<td>确定性桩 <code>examrag/evalgen.py</code>，不调用模型、不评语言质量</td>
+</tr>
+<tr>
+<td>v2 四维真实抽检</td>
+<td style="text-align: right;">6 题（命中 2 / 拒答 1 / 溯源 1 / 出题 2）</td>
+<td>定量抽检：验证真实模型回答是否遵守拒答与依据格式</td>
+<td>硅基流动 <code>Qwen/Qwen3-8B</code>，<code>max_tokens=128</code>，超时 180 秒</td>
+</tr>
+<tr>
+<td>v1 历史检索基线</td>
+<td style="text-align: right;">9 题</td>
+<td>复现 CHANGELOG 与 <code>eval_baseline.md</code> 的旧指标</td>
+<td>只评检索排序，不调用模型</td>
+</tr>
+</tbody>
+</table>
+<h2>2. v2 四维结果</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>24 题离线（n）</th>
+<th>6 题真实抽检（n）</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hit@1</td>
+<td>0.900（10）</td>
+<td>1.000（2）</td>
+<td>首位命中应命中块的比例</td>
+</tr>
+<tr>
+<td>hit@3</td>
+<td>1.000（10）</td>
+<td>1.000（2）</td>
+<td>前三块命中的比例</td>
+</tr>
+<tr>
+<td>MRR</td>
+<td>0.933（10）</td>
+<td>1.000（2）</td>
+<td>命中排名倒数均值</td>
+</tr>
+<tr>
+<td>拒答准确率</td>
+<td>1.000（6）</td>
+<td>1.000（1）</td>
+<td>应拒答题中输出“资料中未提及”的比例</td>
+</tr>
+<tr>
+<td>误拒率</td>
+<td>0.000（18）</td>
+<td>0.000（5）</td>
+<td>不应拒答题中错误拒答的比例</td>
+</tr>
+<tr>
+<td>依据块正确率</td>
+<td>1.000（4）</td>
+<td>1.000（1）</td>
+<td>答案标注的依据块标签是否属于检索命中块</td>
+</tr>
+<tr>
+<td>依据句可回溯率</td>
+<td>1.000（4）</td>
+<td>1.000（1）</td>
+<td>依据句中能否找到标注的证据关键词</td>
+</tr>
+<tr>
+<td>出题等级达标率</td>
+<td>1.000（4）</td>
+<td>1.000（2）</td>
+<td>出题检索块的掌握等级是否达标</td>
+</tr>
+</tbody>
+</table>
+<p><strong>怎么看这张表</strong>：离线 24 题覆盖全、口径稳定，可以作为回归基线；真实抽检 6 题只能说明模型在抽样问题上遵守了规则，<strong>拒答只测了 1 题，不能据此宣称拒答能力可靠</strong>。两组数字不要相减。</p>
+<h2>3. 批量调用不稳定（如实记录）</h2>
+<ul>
+<li>24 题真实批量评测尝试过两次（分别 <code>max_tokens=512</code> 与 <code>256</code>，超时 90 / 180 秒），两次都在中途遇到服务商 180 秒超时，脚本按设计整批失败退出，<strong>没有留下半截结果冒充成功</strong>。</li>
+<li>因此正式报告不采用这两次失败运行；改用 6 题真实抽检提供生成层证据，24 题负责系统链路覆盖。</li>
+<li>这不是模型“答错”，是调用链超时；没有反复重试，也没有额外付费。代金券探针确认为 HTTP 200 可用。</li>
+</ul>
+<h2>4. v1 历史检索基线（9 题，<code>eval_cases_legacy9.json</code>）</h2>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th style="text-align: right;">hit@1</th>
+<th style="text-align: right;">hit@3</th>
+<th style="text-align: right;">MRR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>词面（默认）</td>
+<td style="text-align: right;">0.889</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.926</td>
+</tr>
+<tr>
+<td>TF-IDF（字符 bigram）</td>
+<td style="text-align: right;">0.556</td>
+<td style="text-align: right;">0.889</td>
+<td style="text-align: right;">0.685</td>
+</tr>
+</tbody>
+</table>
+<p>2026-11-29 补齐第七章区分度资料块后重算；更早口径为词面 0.778 / 0.889 / 0.815、TF-IDF 0.556 / 1.000 / 0.741，不可直接比较。详见 <code>eval_baseline.md</code> 与 <code>CHANGELOG.md</code>。</p>
+<h2>5. 防“自己命题自己打分”的四条约束</h2>
+<ol>
+<li>标注先于生成，只看教材；评测集随报告公开（<code>eval_cases.json</code>、<code>eval_cases_real6.json</code>）。</li>
+<li>不做 LLM-as-judge；生成质量只用真实输出 + 小规模人工抽检，不用模型给模型打分。</li>
+<li>原始输出逐条留存：<code>eval_run_offline.txt</code>（24 题）、<code>eval_run_real.txt</code>（6 题），失败用例不删。</li>
+<li>所有数字带样本量；不写“准确率 95%”，不外推到真实考试场景。</li>
+</ol>
+<h2>6. 复现命令</h2>
+<pre><code class="language-bash"># 24 题离线逻辑回归
+python -m examrag.evaluate --mode lexical --extended --ask offline --log examples/eval_run_offline.txt
+
+# 6 题真实抽检（需要 SILICONFLOW_API_KEY）
+python -m examrag.evaluate --cases examples/eval_cases_real6.json --mode lexical --extended \
+  --ask real --max-tokens 128 --log examples/eval_run_real.txt
+
+# 9 题历史检索基线
+python -m examrag.evaluate --cases examples/eval_cases_legacy9.json --mode lexical
+</code></pre>
+<p>评测脚本本身零依赖；真实抽检会联网调用模型。批量评测若遇到服务商超时，请缩小 <code>--cases</code> 子集，不要通过反复重试堆结果。</p></article></main>
+<footer>独立公开网页 · 源码与原始证据见 <a href="https://github.com/huiren789/exam-rag">GitHub 仓库</a> · 页面由仓库 Markdown 生成</footer>
+</body>
+</html>

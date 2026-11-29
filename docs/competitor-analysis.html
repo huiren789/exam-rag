@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ExamRAG 作品集：竞品分析。检索溯源 + 无依据拒答的 AI 应用产品，公开 PRD、评测与失败记录。">
+<title>竞品分析 · ExamRAG 作品集</title>
+<style>
+:root{--accent:#2563eb;--accent-dark:#1d4ed8;--ink:#1e293b;--muted:#64748b;
+--line:#e2e8f0;--bg:#f8fafc;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+header.topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);
+backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;
+justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+nav a{font-size:13px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:#eff6ff;color:var(--accent)}
+nav a.active{background:var(--accent);color:#fff}
+main{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:40px 48px;
+box-shadow:0 4px 24px rgba(15,23,42,.05)}
+h1{font-size:30px;line-height:1.35;margin:0 0 20px;padding-bottom:16px;border-bottom:3px solid var(--accent)}
+h2{font-size:22px;margin:36px 0 16px;padding-left:12px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:28px 0 12px}
+p{margin:12px 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+blockquote{margin:16px 0;padding:12px 20px;background:#f1f5f9;border-left:4px solid #94a3b8;
+border-radius:0 8px 8px 0;color:#475569}
+blockquote p{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#f8fafc;font-weight:600}
+tr:nth-child(even) td{background:#fcfdfe}
+code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:13px;
+font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+ul,ol{padding-left:24px}
+li{margin:6px 0}
+hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40px}
+@media(max-width:720px){.paper{padding:24px 18px}h1{font-size:24px}main{margin-top:20px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">ExamRAG <span>· 作品集</span></a>
+<nav><a href="index.html">首页</a><a href="prd.html">PRD</a><a href="eval-report.html">评测报告</a><a href="user-research.html">用户调研</a><a href="competitor-analysis.html" class="active">竞品分析</a><a href="prototype/index.html">可交互原型</a></nav>
+</div></header>
+<main><article class="paper"><h1>竞品分析：AI 答案怎么让人信</h1>
+<blockquote>
+<p><strong>这是什么</strong>：作品集五件交付物之一，用五维框架对照三家同类产品，说明我在「AI 答案可核查」上的产品判断。
+<strong>给谁看</strong>：产品经理实习生岗位的招聘方与面试官——目的是证明产品判断力与能力可迁移性，<strong>不是证明我懂某个行业</strong>。
+<strong>证据分级</strong>：官网 / 官方帮助中心原文＝L1；公开用户评论＝L3，只作补充观察，<strong>不用于给竞品功能下定义</strong>，不对用户群体规模做任何统计性表述。访问日期均为 2026-11-29。
+<strong>试用状态</strong>：三家均为<strong>未亲自试用</strong>（NotebookLM 需 Google 账号登录；另两家未逐一登录试用）。功能描述只引用官方公开原文，不冒充试用体验。</p>
+</blockquote>
+<hr>
+<h2>1. 五维对比表</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>NotebookLM</th>
+<th>秘塔 AI 搜索（文档/文库层）</th>
+<th>通用大模型（Kimi 作反面对照）</th>
+<th>ExamRAG（本产品，已有事实）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定位与用户</td>
+<td>「AI 赋能的研究助理，旨在帮助您提炼想法、整理思路」；需 Google 账号登录（L1）</td>
+<td>官网专题页展示「知识库」「深度研究」「先想后搜」「快思考/长思考」等模式；<strong>未找到官方对该层的明确定位表述</strong>（L1 部分）</td>
+<td>官网主张「以新一代大模型能力为基座，赋能深度研究、一键建站、智能制表及 PPT 自主编辑」（L1）；定位是通用助手，非专用问答产品</td>
+<td>课程资料问答：答案只依据内置语料，逐句可核对（已有事实）</td>
+</tr>
+<tr>
+<td>语料来源</td>
+<td>用户上传 PDF、网站、YouTube、音频、Google 文档、幻灯片（L1）</td>
+<td>官网专题页出现「选中的知识库文件将用于专题提问时的内容检索」；<strong>未找到官方完整说明</strong>（L1 部分）</td>
+<td>官网未就「答案依据什么语料」给出可核查的官方说明；<strong>未找到</strong>（L1 缺口）</td>
+<td>作者逐页拍摄整理的《教育测量与评价》，只保留结构化文本、不含扫描图；检索在本地跑（已有事实）</td>
+</tr>
+<tr>
+<td>溯源粒度</td>
+<td>引用为「直接从来源中提取的原话、文本和图片」；悬停看完整引述、点击跳到上下文查看（L1）。<strong>官方未明说是页码还是段落级，此处不替它断言</strong></td>
+<td><strong>未找到官方对溯源粒度的明确说明</strong>；不引用第三方课程的「精准对应文件」描述代替官方口径</td>
+<td><strong>未找到官方对逐句溯源的说明</strong>——这正是反面对照点</td>
+<td>逐句高亮到教材原句；点依据句高亮对应原文（已有事实）</td>
+</tr>
+<tr>
+<td>无依据处理</td>
+<td>「仅依据来源中的数据做出回答」；创造性请求会答「无法回答此问题」；来源含安全标记时也可能拒绝（L1）</td>
+<td><strong>未找到官方明确说明</strong></td>
+<td><strong>未找到官方明确说明</strong></td>
+<td>资料里没有就明确回复「资料中未提及」，不生成看似合理的答案（已有事实）</td>
+</tr>
+<tr>
+<td>验证机制</td>
+<td>文内引用、悬停看引文、点击跳上下文；保存为笔记时保留可点击内嵌引用（L1）</td>
+<td><strong>未找到官方明确说明</strong></td>
+<td><strong>未找到官方明确说明</strong></td>
+<td>24 题四维评测 + 6 题真实抽检，原始输出逐条公开、失败用例不删（已有事实）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>来源清单（L1）</strong>
+- NotebookLM 概览：https://support.google.com/notebooklm/answer/16164461?hl=zh-Hans
+- NotebookLM 对话功能：https://support.google.com/notebooklm/answer/16179559?hl=zh-cn
+- 秘塔 AI 搜索专题页：https://metaso.cn/subject/8547516269457154048?noLeftMenu=true
+- Kimi 官网：https://www.moonshot.cn/</p>
+<blockquote>
+<p><strong>留白说明</strong>：秘塔与 Kimi 在多个维度上没找到官方原文。按硬约束宁可留白，也不用第三方转述或搜索营销页冒充官方口径。这是本分析的局限，不是「它们没有这个功能」。</p>
+</blockquote>
+<hr>
+<h2>2. 每家一句判断（这是分析推断，与上面的事实分开）</h2>
+<ul>
+<li><strong>NotebookLM</strong>：它选择「把来源做成可引用的研究笔记」，因为它的用户是做研究、要整理思路的人；我选择「把答案逐句锚回教材原句 + 明确拒答」，因为我的用户是在有限资料里复习、需要确认每句话能不能核对的人。</li>
+<li><strong>秘塔</strong>：它选择「在搜索结果上做深度整合与多模式研究」，因为它的用户要广域信息搜集；我选择「只用一份封闭语料作答」，因为封闭语料才能做到逐句可回溯——<strong>不是我做得更多，而是我把边界收得更窄，换来可核查性</strong>。</li>
+<li><strong>通用大模型（Kimi）</strong>：它选择「通用能力覆盖尽可能多的任务」，因为它的用户面是所有场景；我选择「只回答语料覆盖范围内的问题，其余明确拒绝」，因为通用助手的强项恰好是「答案很顺但没法确认出处」这个问题的来源。</li>
+</ul>
+<hr>
+<h2>3. 核心差异点：溯源粒度</h2>
+<table>
+<thead>
+<tr>
+<th>产品</th>
+<th>能点到哪一层</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>秘塔</td>
+<td>官网未明确说明，此处<strong>不断言</strong></td>
+<td>L1 缺口</td>
+</tr>
+<tr>
+<td>NotebookLM</td>
+<td>到引用内容，可悬停看完整引述、点击跳上下文；官方未明说页码/段落级</td>
+<td>L1 原文</td>
+</tr>
+<tr>
+<td>ExamRAG</td>
+<td>到教材<strong>原句逐句高亮</strong>，点依据句直接高亮对应原文</td>
+<td>已有事实</td>
+</tr>
+</tbody>
+</table>
+<p><strong>我的判断</strong>：溯源粒度不是「越细越好」，而是「越细越能验证答案」。一份答案如果能被逐句翻回原文，用户就不需要信任模型，只需要信任自己的眼睛——这把「AI 可不可信」从信任问题变成了核查问题。</p>
+<hr>
+<h2>4. 能力可迁移性（最重要的一节）</h2>
+<p><strong>「检索溯源 + 无依据拒答」不是某个行业的功能，而是所有 AI 应用的质量问题。</strong> 把语料从教材换成别的封闭资料，同一套设计原样成立：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>换成什么语料</th>
+<th>用户的问题</th>
+<th>同一套设计怎么生效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客服问答</td>
+<td>产品手册、售后政策</td>
+<td>「这个情况能退款吗」</td>
+<td>答案锚回政策条款，手册没写的明确说「未提及」</td>
+</tr>
+<tr>
+<td>电商商品问答</td>
+<td>商品详情页、规格参数</td>
+<td>「这个尺寸适合我吗」</td>
+<td>答案锚回参数原文，参数没写的不要编</td>
+</tr>
+<tr>
+<td>法律/医疗资料核查</td>
+<td>法规条文、指南原文</td>
+<td>「这条规定适用吗」</td>
+<td>逐句可回溯；资料没覆盖的明确拒答，不给看似合理的解读</td>
+</tr>
+<tr>
+<td>企业内部知识库</td>
+<td>内部制度、流程文档</td>
+<td>「这个流程谁审批」</td>
+<td>答案锚回制度条款，制度没写的说未提及</td>
+</tr>
+</tbody>
+</table>
+<p><strong>能力声明</strong>：这套设计能平移到任何需要「AI 答案可核查」的场景。我做的是一种<strong>产品判断</strong>，不是一个行业的功能。</p>
+<hr>
+<h2>5. 公开用户评论（L3，只作补充观察）</h2>
+<p>采集范围只限「AI 答案可核查 / 溯源 / 文档问答」这一个方向。</p>
+<ul>
+<li><strong>未采集到可引用的公开评论。</strong> 本次检索到的页面多为官网营销页与第三方培训课程页，没有拿到带平台、时间、可核验链接的真实用户评论。</li>
+<li>按硬约束：不编造评论、不对用户群体规模做任何统计性表述、不用第三方转述冒充用户原话。</li>
+<li><a href="https://github.com/huiren789/exam-rag/blob/main/examples/user_feedback.md"><code>examples/user_feedback.md</code></a> 是本项目自己的真实反馈采集模板，目前同样为空——不写第三方结论。</li>
+</ul>
+<hr>
+<h2>6. 已知边界</h2>
+<ul>
+<li>三家均<strong>未亲自试用</strong>，功能描述只来自官网/帮助中心原文（L1）。</li>
+<li>秘塔文档层和 Kimi 在多个维度上<strong>未找到官方明确说明</strong>，表中如实留白；留白不等于对方没有该功能。</li>
+<li>NotebookLM 官方未说明引用的具体粒度（页码/段落/句），本报告不替它断言。</li>
+<li>公开用户评论未采集到，本分析没有 L3 证据支撑。</li>
+<li>本报告不做功能清单式的「谁更强」排名，只做取舍判断与可迁移性分析。</li>
+</ul></article></main>
+<footer>独立公开网页 · 源码与原始证据见 <a href="https://github.com/huiren789/exam-rag">GitHub 仓库</a> · 页面由仓库 Markdown 生成</footer>
+</body>
+</html>
