@@ -6,6 +6,19 @@
 
 ---
 
+## 免登录投递入口（点开即读，无需注册登录）
+
+| 材料 | 证明什么 | 公开链接 |
+| --- | --- | --- |
+| **作品集首页**（本页） | 60 秒速览：定位、成品、最稀缺的证据 | [https://workbuddy.link/p/8G0HiXctEmJpAWPAE8CCr8](https://workbuddy.link/p/8G0HiXctEmJpAWPAE8CCr8) |
+| **PRD 产品需求文档** | 问题、非目标、功能优先级、验收标准、风险边界 | [https://workbuddy.link/p/sQrlrOUjRiTUTLeBrtpfwW](https://workbuddy.link/p/sQrlrOUjRiTUTLeBrtpfwW) |
+| **四维评测报告** | 24 题离线 + 6 题抽检，数字带样本量，失败记录公开 | [https://workbuddy.link/p/XIPS5h26vBJ8ZND0mopQAx](https://workbuddy.link/p/XIPS5h26vBJ8ZND0mopQAx) |
+| **用户调研证据** | 家教经历里提炼的诊断方法，及如何迁移成产品判断 | [https://workbuddy.link/p/EgmU9TD4urwfmKRQYUyCGt](https://workbuddy.link/p/EgmU9TD4urwfmKRQYUyCGt) |
+
+> 这四份均已发布为免登录公开链接，可直接转发给招聘方；本页下方链接指向 GitHub 仓库的源码与原始证据存档。
+
+---
+
 ## 第一屏：一句话、能点开的成品、最稀缺的证据
 
 **一句话定位**：课程复习时，每个答案都能翻回教材原文核对。
