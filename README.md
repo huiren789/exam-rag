@@ -6,6 +6,7 @@
 [![在线演示](https://img.shields.io/badge/demo-live-green)](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R)
 [![评测报告](https://img.shields.io/badge/评测报告-eval-blue)](examples/eval_report.md)
 [![PRD](https://img.shields.io/badge/PRD-产品文档-teal)](PRD.md)
+[![作品集入口](https://img.shields.io/badge/作品集-60秒速览-teal)](PORTFOLIO.md)
 
 <div align="center">
 
@@ -18,6 +19,7 @@
 [在线演示（免密钥）](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R) ·
 [解决什么问题](#解决什么问题) ·
 [30 秒换成你的课程](#30-秒换成你的课程) ·
+[作品集入口](PORTFOLIO.md) ·
 [评测报告](examples/eval_report.md) ·
 [PRD](PRD.md) ·
 [界面原型](prototype/index.html)
@@ -33,7 +35,7 @@
 - **可玩**：[在线演示（免密钥）](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R) — 提问 / 出题 / 只看检索三个标签，逐句依据联动高亮；预设问题可以直接玩出命中、拒答与模式差异。
 - **可证**：[24 题评测集](examples/eval_cases.json) + [逐条运行记录](examples/eval_run_real.txt)：覆盖命中、拒答、溯源、出题，词面与 TF-IDF 两档同口径对比；指标带样本量与口径，不外推为成功率。
 - **可追**：[迭代日志](examples/iteration_log.md) — 4 轮改动都有 commit 与前后指标，反推的起因不冒充原始用户反馈。
-- **可评审**：[PRD](PRD.md) 把用户场景、功能优先级、验收标准、指标口径与风险写成一份完整产品文档；[三页高保真原型](prototype/index.html) 可直接点击切换。
+- **可评审**：[作品集入口](PORTFOLIO.md) 一页速览；[PRD](PRD.md) 把用户场景、功能优先级、验收标准、指标口径与风险写成完整产品文档；[三页高保真原型](prototype/index.html) 可点击切换、可输入提问。
 - **可复用**：核心零第三方依赖，Python 3.8+ 直接跑；已知限制（TF-IDF 非语义、第三章缺正文等）如实写在 README 里。
 
 > 资料说明：内置文本为学习用途整理的知识点，**不含原书扫描图**；若权利人提出异议将立即移除。
@@ -46,7 +48,9 @@ ExamRAG 把找资料放在本地：检索离线跑，结果看得见，只把选
 
 ## 给招聘方：这是产品项目，不是算法 Demo
 
-- **用户与场景**：作者是教育技术专业学生，内置语料来自一页页拍摄整理的《教育测量与评价》教材，第一手痛点驱动功能取舍。
+> **版本口径**：GitHub 最新 release 为 v0.7.0；v0.8.0 改动已合入 `main`、尚未发 release 标签。本仓库 README / PRD / 简历统一按 **v0.8.0 / 24 题四维评测 / 107 测试** 表述，旧 9 题口径只作历史基线保留。
+
+- **用户与场景**：作者是教育技术专业学生，内置语料来自一页页拍摄整理的《教育测量与评价》教材，第一手痛点驱动功能取舍。外部试用反馈的采集模板见 [`examples/user_feedback.md`](examples/user_feedback.md)，未收到真实反馈前不写第三方结论。
 - **产品决策**：选择「本地检索 + 逐句依据 + 明确拒答」而不是「接个大模型就完事」，因为备考用户要的是能核对，不是更流畅的措辞。
 - **数据习惯**：用可复现评测集替代拍脑袋调参；每条限制都公开，不粉饰；失败用例不删。
 
@@ -348,7 +352,10 @@ examrag/
   ingest.py      可选：PDF / Word / TXT 资料导入（需 .[import]）
 data/material.txt   内置资料，112 个带标签块 + 6 行章节标题（不参与检索）
 tests/              107 个离线测试（API 测试在缺依赖时自动跳过）
-examples/           示例输出，含 api_examples.txt 与 eval_cases.json
+examples/           示例输出、评测集与逐条运行记录（eval_report.md / eval_run_*.txt）
+prototype/          三页高保真可交互原型（独立静态页，零外部资源）
+PORTFOLIO.md        作品集入口：60 秒速览、证据索引与已知限制
+PRD.md              产品需求文档（v1.0，对应产品 v0.8.0）
 docs/adr/           架构决策记录
 tool.py             旧入口
 ```

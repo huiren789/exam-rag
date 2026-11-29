@@ -24,6 +24,12 @@
 - 旧命令 `python -m examrag.evaluate --mode lexical|semantic` 的输出字段与口径保持不变；新四维指标只追加字段。
 - 107 个离线测试、CI 三版本矩阵与 ruff 检查保持通过。
 
+### 作品集口径补齐（同日）
+- `PRD.md`、`README.md`、`PORTFOLIO.md` 统一版本口径：GitHub 最新 release 为 v0.7.0，v0.8.0 改动已合入 main、尚未发 release 标签；对外数字统一为 24 题四维评测 / 107 测试，9 题仅作历史基线。
+- `PORTFOLIO.md` 重写为一页纸入口：产品是什么 → 30 秒体验 Demo → 三页原型看哪页 → 原始数据在哪 → 已知限制三条。
+- `examples/user_feedback.md` 新增：外部试用采集脚本与反馈处理表模板，明确未收集真实反馈前不写第三方结论。
+- `README.md` 加作品集入口徽章与链接；`prototype/index.html` 顶部加「体验真实 Demo」跳转入口。
+
 ## [0.7.0] - 2026-11-29
 
 本版补齐资料、打通导入与真实调用，并把 API 从「本地可用」推到「可对外暴露」。

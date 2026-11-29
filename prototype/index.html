@@ -39,6 +39,10 @@
   .nav-link:hover{background:var(--surface-2);color:var(--ink)}
   .nav-link.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm);font-weight:500}
   .nav-right{display:flex;align-items:center;gap:8px}
+  .demo-link{padding:7px 12px;border-radius:7px;font-size:12px;color:var(--brand);
+             border:1px solid var(--line);background:var(--surface);
+             transition:background .15s,color .15s}
+  .demo-link:hover{background:var(--surface-2)}
   .icon-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;
             background:var(--surface);color:var(--ink-2);display:flex;align-items:center;
             justify-content:center;transition:background .15s,color .15s}
@@ -241,6 +245,7 @@
       <a class="nav-link" data-go="trace">溯源</a>
     </div>
     <div class="nav-right">
+      <a class="demo-link" href="https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R" target="_blank" rel="noopener" title="打真实 Demo（免密钥）">体验真实 Demo ↗</a>
       <button class="icon-btn" title="切换主题">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
           <path d="M20 12.6A8.6 8.6 0 0 1 11.4 4a7.2 7.2 0 1 0 8.6 8.6z"/>
