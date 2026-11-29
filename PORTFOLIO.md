@@ -2,7 +2,7 @@
 
 > 面向 AI 产品经理 / 产品运营岗位。**先结论，再证据，最后限制**。所有数字以 [`examples/eval_report.md`](examples/eval_report.md) 为准，全部带样本量、不外推为成功率。
 >
-> **版本口径**：GitHub 最新 release 为 **v0.7.0**；v0.8.0 改动已合入 `main`、尚未发 release 标签。本文与 PRD 统一按 **v0.8.0 / 24 题四维评测 / 107 测试** 表述。
+> **版本口径**：GitHub 最新 release 为 **v0.8.0**（[发布说明](https://github.com/huiren789/exam-rag/releases/tag/v0.8.0)），与本文、PRD、简历一致，均为 **v0.8.0 / 24 题四维评测 / 107 测试**。
 
 ---
 
@@ -32,7 +32,7 @@
 
 ## 3. 三页原型看哪页
 
-[`prototype/index.html`](prototype/index.html) 是**可点击切换、可输入提问**的高保真原型，不是静态图。
+**[界面原型 · 免登录在线预览](https://examrag-prototype.app.workbuddy.host/?sharecode=RV44J2ZAG6)**（源文件 [`prototype/index.html`](prototype/index.html)）是**可点击切换、可输入提问**的高保真原型，不是静态图；招聘方点开即看，无需登录。
 
 | 页面 | 重点看什么 | 对应截图 |
 | --- | --- | --- |

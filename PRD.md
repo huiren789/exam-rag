@@ -1,9 +1,9 @@
 # ExamRAG 产品需求文档（PRD）
 
 **文档版本** v1.0 · **日期** 2026-11-29 · **对应产品版本** v0.8.0 · **状态** MVP 已交付
-**配套原型** [`prototype/index.html`](prototype/index.html)（三页高保真界面，可点击切换、可输入提问）
+**配套原型** [免登录在线预览](https://examrag-prototype.app.workbuddy.host/?sharecode=RV44J2ZAG6)（源文件 [`prototype/index.html`](prototype/index.html)，三页高保真界面，可点击切换、可输入提问）
 
-> **版本口径**：GitHub 最新 release 为 **v0.7.0**；v0.8.0 的改动已合入 `main` 分支，尚未创建 release 标签。简历、README 与本文档统一按 **v0.8.0 / 24 题四维评测 / 107 测试** 表述，面试官对照 release 时以此为准。
+> **版本口径**：GitHub 最新 release 为 **v0.8.0**（[发布说明](https://github.com/huiren789/exam-rag/releases/tag/v0.8.0)），与简历、README 及本文档一致，均为 **v0.8.0 / 24 题四维评测 / 107 测试**；旧 9 题口径只作历史基线。
 
 > 本文所有数字来自 [`examples/eval_report.md`](examples/eval_report.md) 与 [`PORTFOLIO.md`](PORTFOLIO.md)。所有指标都是自制小样本上的回归检查，**不是成功率预测**，不写「准确率 XX%」。不同样本集与口径不可相减或直接比较。
 

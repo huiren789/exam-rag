@@ -29,6 +29,8 @@
 - `PORTFOLIO.md` 重写为一页纸入口：产品是什么 → 30 秒体验 Demo → 三页原型看哪页 → 原始数据在哪 → 已知限制三条。
 - `examples/user_feedback.md` 新增：外部试用采集脚本与反馈处理表模板，明确未收集真实反馈前不写第三方结论。
 - `README.md` 加作品集入口徽章与链接；`prototype/index.html` 顶部加「体验真实 Demo」跳转入口。
+- 同日补发 **GitHub Release v0.8.0**（tag `v0.8.0`），README / PRD / PORTFOLIO / 简历的版本口径统一改为「最新 release v0.8.0」。
+- 三页高保真原型发布为**免登录在线预览**，README / PRD / PORTFOLIO 均加入公开链接；原型内「体验真实 Demo」仍指向原有免密钥在线 Demo。
 
 ## [0.7.0] - 2026-11-29
 
