@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 from typing import Dict, Optional
 
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 
 # 模型请求超时（秒）。实测 Qwen3-8B 在硅基流动上思考时间可能超过 30 秒，
 # 默认放宽到 90；可用 EXAMRAG_TIMEOUT 覆盖。
