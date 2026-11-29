@@ -10,8 +10,11 @@
 """
 
 from typing import Any, Callable, Dict, List, Optional
+import hmac
 import importlib.util
 import os
+import threading
+import time
 
 from . import config, service
 from .llm import ExamRAGError, ask as default_ask
@@ -42,6 +45,7 @@ def create_app(
     参数注入让测试可以传入固定资料与模型桩，无需联网或真实密钥。
     """
     FastAPI, HTTPException, BaseModel = _require_fastapi()
+    from fastapi.responses import JSONResponse
 
     class AskBody(BaseModel):
         question: str
@@ -78,6 +82,49 @@ def create_app(
         description="有据可依的课程复习工具：本地检索 + 可溯源回答。/docs 可交互调试。",
         version=config.VERSION,
     )
+
+    # 对外暴露时的可选防护：令牌鉴权 + 每 IP 固定窗口限流。
+    # 两项默认都不启用，本地开发与公开演示页零配置可用；只有显式设置
+    # EXAMRAG_API_TOKEN / EXAMRAG_RATE_LIMIT 才生效。
+    api_token = config.get_api_token()
+    rate_limit = config.get_rate_limit()
+    _hits: Dict[str, List[float]] = {}
+    _hits_lock = threading.Lock()
+    PROTECTED_PATHS = ("/ask", "/exam", "/retrieve", "/prompt")
+
+    @app.middleware("http")
+    async def _guard(request: Any, call_next: Callable[..., Any]) -> Any:
+        # /health、/docs、静态页不设防，便于监控与演示。
+        if request.url.path not in PROTECTED_PATHS:
+            return await call_next(request)
+
+        if api_token:
+            auth = request.headers.get("authorization", "")
+            supplied = request.headers.get("x-api-key", "")
+            if auth.startswith("Bearer "):
+                supplied = auth[len("Bearer "):].strip()
+            # 常量时间比较，避免通过响应耗时逐字符猜令牌；错误响应不回显令牌。
+            if not hmac.compare_digest(supplied, api_token):
+                return JSONResponse(
+                    status_code=401,
+                    content={
+                        "detail": "缺少或错误的 API 令牌；请用 Authorization: Bearer 或 X-API-Key 提供。"
+                    },
+                )
+
+        if rate_limit:
+            client = request.client.host if request.client else "unknown"
+            now = time.monotonic()
+            with _hits_lock:
+                recent = [t for t in _hits.get(client, []) if now - t < 60.0]
+                if len(recent) >= rate_limit:
+                    return JSONResponse(
+                        status_code=429,
+                        content={"detail": "请求过于频繁，请稍后再试。"},
+                    )
+                recent.append(now)
+                _hits[client] = recent
+        return await call_next(request)
 
     def _chunks(override: Optional[str]) -> List[Chunk]:
         if chunks is not None and not override:
@@ -127,6 +174,9 @@ def create_app(
             "material_error": material_error,
             "model": config.get_model(),
             "api_key_configured": bool(config.get_api_key()),
+            # 只报告开关与阈值，不回传令牌本身。
+            "auth_enabled": bool(api_token),
+            "rate_limit_per_minute": rate_limit,
             "vector_available": importlib.util.find_spec("sentence_transformers") is not None,
         }
 

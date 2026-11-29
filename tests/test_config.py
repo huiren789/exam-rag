@@ -52,6 +52,17 @@ class ConfigTests(unittest.TestCase):
                  mock.patch("examrag.config._load_dotenv", return_value={}):
                 self.assertEqual(config.get_timeout(), 90)
 
+    def test_api_token_default_empty(self):
+        with mock.patch.dict(os.environ, {}, clear=True), \
+             mock.patch("examrag.config._load_dotenv", return_value={}):
+            self.assertEqual(config.get_api_token(), "")
+
+    def test_rate_limit_invalid_falls_back_to_unlimited(self):
+        for bad in ("abc", "0", "-5"):
+            with mock.patch.dict(os.environ, {"EXAMRAG_RATE_LIMIT": bad}, clear=True), \
+                 mock.patch("examrag.config._load_dotenv", return_value={}):
+                self.assertEqual(config.get_rate_limit(), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -134,6 +134,33 @@ def get_api_key() -> str:
     return _load_dotenv().get("SILICONFLOW_API_KEY", "").strip()
 
 
+def get_api_token() -> str:
+    """对外暴露 API 时的访问令牌；空串表示不启用鉴权（本地与公开演示默认）。
+
+    令牌只从环境变量或 .env 读取，不经过 HTTP 请求，也不写进仓库。
+    """
+    return (
+        os.environ.get("EXAMRAG_API_TOKEN", "").strip()
+        or _load_dotenv().get("EXAMRAG_API_TOKEN", "").strip()
+    )
+
+
+def get_rate_limit() -> int:
+    """每个客户端 IP 每分钟允许的业务请求数；0 表示不限流。
+
+    非正整数或无法解析的值一律回落到 0（不限流），不让配置笔误挡住服务。
+    """
+    raw = (
+        os.environ.get("EXAMRAG_RATE_LIMIT", "").strip()
+        or _load_dotenv().get("EXAMRAG_RATE_LIMIT", "").strip()
+    )
+    try:
+        value = int(raw) if raw else 0
+    except ValueError:
+        return 0
+    return value if value > 0 else 0
+
+
 def get_base_url() -> str:
     """OpenAI 兼容接口地址，可用 EXAMRAG_BASE_URL 覆盖。"""
     return (

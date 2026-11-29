@@ -70,8 +70,8 @@ python -m examrag --import 教材.docx --output my_draft.txt
 - 并列概念拆分：问「信度和难度」时，拆成两段分别检索再合并结果。
 - 离线演示：`--dry-run` 不调用模型，只打印检索结果和提示词，不需要密钥。
 - Web 界面：一个单页演示界面，提问 / 出题 / 只看检索三个标签，展示带出处的回答；未配密钥时「只看检索」仍可用。
-- 可选 HTTP API：FastAPI 提供 `/ask`、`/exam`、`/retrieve`、`/prompt`、`/health` 五个接口，带自动生成的 Swagger 文档。
-- 零第三方依赖：核心与语义检索都用 Python 标准库；Web/API、向量检索与资料导入按需安装。97 个离线测试，CI 覆盖 Python 3.8 / 3.11 / 3.13，并含 ruff 静态检查。
+- 可选 HTTP API：FastAPI 提供 `/ask`、`/exam`、`/retrieve`、`/prompt`、`/health` 五个接口，带自动生成的 Swagger 文档；对外暴露时可开启令牌鉴权与每 IP 限流。
+- 零第三方依赖：核心与语义检索都用 Python 标准库；Web/API、向量检索与资料导入按需安装。107 个离线测试，CI 覆盖 Python 3.8 / 3.11 / 3.13，并含 ruff 静态检查。
 
 ## 安装方法
 
@@ -194,7 +194,9 @@ curl -X POST http://127.0.0.1:8000/retrieve \
 
 `/ask` 的请求体是 `{"question": "...", "top_k": 3}`，响应含 `answer`、`sources`（依据块标签）和 `note`（查询改写提示）；`/exam` 的请求体是 `{"topic": "...", "top_k": 3}`，响应额外含 `levels`（检索块的掌握等级）。三个接口都接受可选的 `"semantic": true`（TF-IDF）或 `"vector": true`（embedding）来切换检索器，两者同时开启时以向量为准；响应里的 `evidence` 字段给出逐句依据。`/health` 的 `vector_available` 表示服务端是否装了向量依赖。缺密钥、资料路径错误、`top_k < 1` 都会返回 400 和中文说明。
 
-密钥只从环境变量或 `.env` 读取，不经过 HTTP 请求，也不会出现在响应里。四个接口的完整请求/响应示例（含真实输出与错误响应）见 `examples/api_examples.txt`。
+**对外暴露前**：默认不启用鉴权，方便本地开发与公开演示页零配置访问。部署到公网时请设置 `EXAMRAG_API_TOKEN`，此后四个业务接口都要求 `Authorization: Bearer <令牌>`（或 `X-API-Key: <令牌>`）；`/health` 与 `/docs` 保持公开，便于监控和调试。设 `EXAMRAG_RATE_LIMIT=N` 可限制每个 IP 每分钟最多 N 次业务请求，非法值视为不限流。
+
+模型密钥与访问令牌都只从环境变量或 `.env` 读取，不经过 HTTP 请求，也不会出现在响应里。四个接口的完整请求/响应示例（含真实输出与错误响应）见 `examples/api_examples.txt`。
 
 ## 输入 / 输出案例
 
@@ -279,6 +281,8 @@ dry-run 的离线承诺覆盖所有检索模式：即使组合 `--vector`，也�
 | `EXAMRAG_BASE_URL` | 环境变量 → `.env` → 默认硅基流动地址 | 换其他 OpenAI 兼容接口 |
 | `EXAMRAG_MODEL` | 环境变量 → `.env` → `Qwen/Qwen3-8B` | 换模型 |
 | `EXAMRAG_TIMEOUT` | 环境变量 → `.env` → 90 | 模型请求超时秒数，非正整数回落 90 |
+| `EXAMRAG_API_TOKEN` | 环境变量 → `.env` → 空 | 对外暴露时的访问令牌；空表示不启用鉴权 |
+| `EXAMRAG_RATE_LIMIT` | 环境变量 → `.env` → 0 | 每 IP 每分钟业务请求上限；0 或非正整数表示不限流 |
 | `EXAMRAG_MATERIAL` | 环境变量 → `.env` → `data/material.txt` | 换资料文件；相对路径按仓库根算 |
 | `EXAMRAG_VECTOR_MODEL` | 环境变量 → `.env` → `BAAI/bge-small-zh-v1.5` | 换 embedding 模型 |
 | `EXAMRAG_VECTOR_CACHE` | 环境变量 → `.env` → `.cache/vectors.json` | 换向量缓存位置；相对路径按仓库根算 |
@@ -303,7 +307,7 @@ examrag/
   static/        演示页 HTML
   ingest.py      可选：PDF / Word / TXT 资料导入（需 .[import]）
 data/material.txt   内置资料，112 个带标签块 + 6 行章节标题（不参与检索）
-tests/              97 个离线测试（API 测试在缺依赖时自动跳过）
+tests/              107 个离线测试（API 测试在缺依赖时自动跳过）
 examples/           示例输出，含 api_examples.txt 与 eval_cases.json
 docs/adr/           架构决策记录
 tool.py             旧入口
@@ -315,7 +319,7 @@ tool.py             旧入口
 python -m unittest discover -s tests -v
 ```
 
-97 个测试，不需要密钥，也不需要联网。73 个核心测试在任何环境都跑（向量测试用注入桩，不下载模型）；6 个导入测试用 TXT 走通、不需要 pypdf / python-docx；18 个 API / Web 测试在装了 `fastapi`/`httpx` 时才运行，缺依赖会自动跳过。GitHub Actions 在 push（main 分支）和 pull request 时分三组运行：核心测试覆盖 Python 3.8 / 3.11 / 3.13，API 测试覆盖 3.11 / 3.13，另有 ruff 静态检查。
+107 个测试，不需要密钥，也不需要联网。75 个核心测试在任何环境都跑（向量测试用注入桩，不下载模型）；6 个导入测试用 TXT 走通、不需要 pypdf / python-docx；26 个 API / Web 测试在装了 `fastapi`/`httpx` 时才运行，缺依赖会自动跳过（其中 8 个覆盖令牌鉴权与 IP 限流）。GitHub Actions 在 push（main 分支）和 pull request 时分三组运行：核心测试覆盖 Python 3.8 / 3.11 / 3.13，API 测试覆盖 3.11 / 3.13，另有 ruff 静态检查。
 
 资料块在 `models.py` 里解析成 `Chunk` 对象，标签和掌握等级全链路只读字段，不再重复正则。词面、TF-IDF 与 embedding 三种检索器遵守同一个函数契约，策略层通过 `retrieve_fn` 注入检索器，所以查询改写、重难点汇总和并列概念拆分对三种模式都生效。三种检索器的分数口径不同，命中阈值分别设定，避免误触发查询改写。
 
@@ -327,9 +331,9 @@ python -m unittest discover -s tests -v
 
 - 默认检索是词面匹配；TF-IDF 缓解措辞差异，embedding 才有同义词级的语义召回，但需要额外依赖和模型下载。
 - 依据句按中文标点启发式切分，极长句或跨句表述的定位不一定准确。
-- 资料要按格式手工整理，目前不能直接导入 PDF 或 Word。
+- 从 PDF / Word 导入只生成待核定草稿，标签和知识点名称仍需按课本学习目标人工核定；扫描版 PDF 需要先 OCR。
 - 不支持追问上下文，每个问题都独立检索。
-- HTTP API 默认只监听 127.0.0.1，没有鉴权；要对外暴露需自行加认证和限流。
+- HTTP API 默认只监听 127.0.0.1、不启用鉴权；对外暴露须自行设置 `EXAMRAG_API_TOKEN`（建议同时设 `EXAMRAG_RATE_LIMIT`），否则任何人都能调用 `/ask` 等接口。限流是进程内按单 IP 固定窗口统计，多实例部署需改用网关或共享存储。
 - 回答质量取决于所配的模型。调用链已用桩函数与本地模拟服务测过，并于 2026-11-29 用真实密钥调用硅基流动验证过三类用法（提问 / 出题 / 重难点），输出见 `examples/real_run.txt`；密钥未写入仓库。默认模型 Qwen3-8B 在本次环境 30 秒会超时，已把默认超时放宽到 90 秒（可用 `EXAMRAG_TIMEOUT` 覆盖）。
 - 资料如果来自不可信来源，可能存在提示词注入风险，不要把密钥放进资料文件。
 
