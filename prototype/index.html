@@ -246,11 +246,6 @@
     </div>
     <div class="nav-right">
       <a class="demo-link" href="https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R" target="_blank" rel="noopener" title="打真实 Demo（免密钥）">体验真实 Demo ↗</a>
-      <button class="icon-btn" title="切换主题">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-          <path d="M20 12.6A8.6 8.6 0 0 1 11.4 4a7.2 7.2 0 1 0 8.6 8.6z"/>
-        </svg>
-      </button>
     </div>
   </div>
 </nav>
@@ -340,7 +335,7 @@
         <button class="mode-btn on" data-mode="lexical" role="tab" aria-selected="true">词面</button>
         <button class="mode-btn" data-mode="tfidf" role="tab" aria-selected="false">TF-IDF</button>
         <button class="mode-btn" data-mode="vector" role="tab" aria-selected="false">向量</button>
-        <button class="mode-btn" data-mode="compare" role="tab" aria-selected="false">对比</button>
+        <button class="mode-btn" data-mode="compare" role="tab" aria-selected="false">对比模式</button>
       </div>
 
       <div id="answer-area" aria-live="polite"></div>
@@ -414,7 +409,12 @@
     window.scrollTo(0,0);
   }
   document.querySelectorAll('[data-go]').forEach(el=>{
-    el.addEventListener('click',e=>{e.stopPropagation();go(el.dataset.go)});
+    el.addEventListener('click',e=>{
+      e.stopPropagation();
+      go(el.dataset.go);
+      // 从导航点进提问页＝一次新的提问，回到空状态；首页提问跳页不走这里，不会被重置
+      if(el.dataset.go==='ask') renderEmpty();
+    });
   });
 
   /* ---------- 溯源联动（保留 + 自动滚动 + chip 定位） ---------- */
@@ -442,21 +442,29 @@
       {tag:'了解·难度与区分度',sentence:'P 值越大，表示试题越简单；P 值越小，表示试题越难。'}
     ]
   };
+  var DEMO_VECTOR = {
+    answer:'难度是测验题或量表项目测量结果的难易程度；它与区分度关系密切：试题难度较高或较低时，区分度较低，难度适中时区分度才较高。',
+    sources:['掌握·难度的定义','理解·项目区分度与难度的关系'],
+    evidence:[
+      {tag:'掌握·难度的定义',sentence:'难度是测验题或量表项目测量结果的难易程度，是评价试题质量的重要指标。'},
+      {tag:'理解·项目区分度与难度的关系',sentence:'试题难度较高或较低时，都会造成项目区分度较低；难度值适中时，区分度才较高。'}
+    ]
+  };
   var DEMO_COMPARE = {
     lexical:{count:3,lines:[
-      {text:'难度是测验题或量表项目测量结果的难易程度',src:'掌握·难度的定义',id:'s1'},
-      {text:'难度通常用通过率来表示，记为 P',src:'理解·难度计算',id:'s2'},
-      {text:'P 值越大，表示试题越简单',src:'了解·难度与区分度',id:'s3'}
+      {text:'难度是测验题或量表项目测量结果的难易程度',src:'掌握·难度的定义'},
+      {text:'难度通常用通过率来表示，记为 P',src:'理解·难度计算'},
+      {text:'P 值越大，表示试题越简单',src:'了解·难度与区分度'}
     ]},
     tfidf:{count:2,lines:[
-      {text:'难度是评价试题质量的重要指标',src:'掌握·难度的定义',id:'s1'},
-      {text:'P 值越小，表示试题越难',src:'了解·难度与区分度',id:'s3'}
+      {text:'难度是评价试题质量的重要指标',src:'掌握·难度的定义'},
+      {text:'P 值越小，表示试题越难',src:'了解·难度与区分度'}
     ]}
   };
 
-  var MODE_LABEL = {lexical:'词面',tfidf:'TF-IDF',vector:'向量',compare:'对比'};
+  var MODE_LABEL = {lexical:'词面',tfidf:'TF-IDF',vector:'向量',compare:'对比模式'};
   // 用请求序号取代 busy 锁：新提问会覆盖旧请求，不会因探测窗口吞掉用户输入
-  var state = {mode:'lexical', question:'', seq:0};
+  var state = {mode:'lexical', question:'', seq:0, currentEvidence:[]};
 
   function esc(s){
     return String(s==null?'':s).replace(/[&<>"']/g,function(c){
@@ -470,6 +478,13 @@
 
   /* ---------- 四种渲染状态 ---------- */
   function renderEmpty(){
+    // 空状态等于一次全新的提问，检索模式必须复位，否则会沿用上次的对比/向量档
+    state.mode = 'lexical';
+    document.querySelectorAll('.mode-btn').forEach(function(x){
+      var on = x.dataset.mode === 'lexical';
+      x.classList.toggle('on',on);
+      x.setAttribute('aria-selected',on?'true':'false');
+    });
     area().innerHTML =
       '<div class="empty-card">'+
         '<div class="empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+
@@ -500,12 +515,12 @@
   }
 
   function renderAnswer(data, mode, demo){
+    state.currentEvidence = (data.evidence||[]).slice(0,3);
     var chips = (data.sources||[]).map(function(s,i){
-      var id = 's'+((i%3)+1);
-      return '<button class="chip" type="button" data-trace="'+id+'">'+esc(s)+'</button>';
+      return '<button class="chip" type="button" data-trace="e'+i+'">'+esc(s)+'</button>';
     }).join('');
-    var ev = (data.evidence||[]).slice(0,3).map(function(e,i){
-      return '<div class="cmp-line" data-trace="s'+((i%3)+1)+'">'+esc(e.sentence||e)+
+    var ev = state.currentEvidence.map(function(e,i){
+      return '<div class="cmp-line" data-trace="e'+i+'">'+esc(e.sentence||e)+
              '<span class="src">'+esc(e.tag||('依据 '+(i+1)))+' · 点此核对原文</span></div>';
     }).join('');
     var badge = demo ? '<span class="tag-demo">演示数据</span>' : '<span class="tag-soft">真实接口</span>';
@@ -534,37 +549,56 @@
           '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>'+
         '<div><div class="q">'+esc(question)+'</div>'+
           '<div class="a">资料中未提及——建议换渠道查询。</div>'+
-          '<div class="why">这是产品有意为之的拒答，不是故障：内置资料覆盖不到这个问题，所以不生成看似合理的答案。'+badge+'</div>'+
+          '<div class="why">这是产品有意为之的拒答，不是故障：内置资料覆盖不到这个问题，所以不生成看似合理的答案。'+(demo?'演示态按预置问题触发；真实接口按实际检索结果判断。':'')+badge+'</div>'+
         '</div>'+
       '</div>';
   }
 
   function renderCompare(demo){
+    state.currentEvidence = [];
+    var offset = 0;
     function col(key,title){
       var d = DEMO_COMPARE[key];
-      var lines = d.lines.map(function(l){
-        return '<div class="cmp-line" data-trace="'+l.id+'">'+esc(l.text)+
+      var lines = d.lines.map(function(l,i){
+        var idx = offset + i;
+        state.currentEvidence.push({tag:l.src, sentence:l.text});
+        return '<div class="cmp-line" data-trace="e'+idx+'">'+esc(l.text)+
                '<span class="src">'+esc(l.src)+' · 点此核对</span></div>';
       }).join('');
+      offset += d.lines.length;
       return '<div class="cmp-col"><div class="cmp-head"><span class="t">'+title+'</span>'+
              '<span class="n">命中 '+d.count+' 处</span></div>'+lines+'</div>';
     }
+    var cols = col('lexical','词面') + col('tfidf','TF-IDF');
     area().innerHTML =
       '<div class="cmp-banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+
         '<path d="M12 3v12M8 11l4 4 4-4"/><path d="M5 21h14"/></svg>'+
-        '三档结果不同，点出处可核对'+(demo?' · 演示数据':'')+'</div>'+
-      '<div class="cmp-grid">'+col('lexical','词面')+col('tfidf','TF-IDF')+'</div>'+
-      '<div class="ask-hint" style="margin-top:14px">词面按字面重合命中 3 处，TF-IDF 按词频权重命中 2 处；向量模式需额外依赖，此处不模拟。</div>';
+        '词面与 TF-IDF 结果不同，点出处可核对'+(demo?' · 演示数据':'')+'</div>'+
+      '<div class="cmp-grid">'+cols+'</div>'+
+      '<div class="ask-hint" style="margin-top:14px">词面按字面重合命中 3 处，TF-IDF 按词频权重命中 2 处；均为演示数据，不代表真实检索指标。</div>';
     bindTrace();
   }
 
   function bindTrace(){
     area().querySelectorAll('[data-trace]').forEach(function(el){
-      el.addEventListener('click',function(){
-        go('trace');
-        highlightSource(el.dataset.trace);
-      });
+      el.addEventListener('click',function(){ openTrace(el.dataset.trace); });
     });
+  }
+
+  function openTrace(id){
+    go('trace');
+    var idx = /^e\d+$/.test(id) ? parseInt(id.slice(1),10) : -1;
+    var ev = idx >= 0 ? state.currentEvidence[idx] : null;
+    if(!ev || !ev.sentence){ highlightSource(id); return; }
+    var left = document.querySelector('#page-trace .trace-grid .panel:first-child .panel-body');
+    var right = document.getElementById('source-panel');
+    if(!left || !right){ highlightSource(id); return; }
+    var tid = 't'+idx;
+    var sentence = esc(ev.sentence);
+    var tag = esc(ev.tag||'依据');
+    left.innerHTML = '<div class="line hit" data-link="'+tid+'">'+sentence+'<span class="mk">↗ 原文</span></div>';
+    right.innerHTML = '<span class="src-tag">'+tag+'</span><div class="line hit" id="'+tid+'">'+sentence+'</div>';
+    highlightSource(tid);
   }
 
   /* ---------- 真实接口探测（不可用则回退预置数据） ---------- */
@@ -630,7 +664,8 @@
             }, mode, false);
           }
         } else {
-          renderAnswer(DEMO_HIT, mode, true);
+          // 向量档用独立的预置结果，均为教材原文句子，明确标演示数据
+          renderAnswer(mode==='vector' ? DEMO_VECTOR : DEMO_HIT, mode, true);
         }
       });
     }, wait);
