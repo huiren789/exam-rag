@@ -1,0 +1,101 @@
+{
+  "说明": "真实模型抽检子集：6 题覆盖命中/拒答/溯源/出题；用于定量抽检，不替代 24 题离线逻辑回归。",
+  "meta": {
+    "version": "eval-v2-2026-11",
+    "material": "data/material.txt",
+    "material_sha256": "7020628720e6a34a87fcbd50c7bae9c0d7fa8266f83d962817907b48c51123b0",
+    "created": "2026-11-29",
+    "note": "从 eval_cases.json 抽取，标注口径不变；批量调用不稳定时的小样本抽检。"
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "question": "难度的定义",
+      "type": "hit",
+      "expected": [
+        "掌握·难度的定义"
+      ],
+      "expected_level": "掌握",
+      "chapter": "第六章",
+      "should_refuse": false,
+      "evidence_keywords": [
+        "通过率",
+        "难易程度"
+      ],
+      "notes": "原 9 题评测集保留"
+    },
+    {
+      "id": "E03",
+      "question": "效度的定义",
+      "type": "hit",
+      "expected": [
+        "理解·效度的定义"
+      ],
+      "expected_level": "理解",
+      "chapter": "第五章",
+      "should_refuse": false,
+      "evidence_keywords": [
+        "测量目的",
+        "变异"
+      ],
+      "notes": "原 9 题评测集保留"
+    },
+    {
+      "id": "E11",
+      "question": "这门课期末考试的报名截止日期是哪天",
+      "type": "refuse",
+      "expected": [],
+      "expected_level": null,
+      "chapter": null,
+      "should_refuse": true,
+      "evidence_keywords": [],
+      "notes": "资料中不存在的信息"
+    },
+    {
+      "id": "E17",
+      "question": "重测信度的误差变异来源是什么",
+      "type": "trace",
+      "expected": [
+        "理解·各信度误差变异来源及应用"
+      ],
+      "expected_level": "理解",
+      "chapter": "第四章",
+      "should_refuse": false,
+      "evidence_keywords": [
+        "误差变异",
+        "重测"
+      ],
+      "notes": "溯源题：期望依据句能指回误差变异来源"
+    },
+    {
+      "id": "E21",
+      "question": "信度",
+      "type": "exam",
+      "expected": [
+        "掌握·重测信度",
+        "掌握·复本信度",
+        "掌握·同质性信度"
+      ],
+      "expected_level": "掌握",
+      "chapter": "第四章",
+      "should_refuse": false,
+      "evidence_keywords": [],
+      "notes": "出题种子：出题应优先掌握级块"
+    },
+    {
+      "id": "E23",
+      "question": "难度",
+      "type": "exam",
+      "expected": [
+        "掌握·难度的定义",
+        "掌握·通过率法",
+        "掌握·平均分法"
+      ],
+      "expected_level": "掌握",
+      "chapter": "第六章",
+      "should_refuse": false,
+      "evidence_keywords": [],
+      "notes": "出题种子：出题应优先掌握级块"
+    }
+  ]
+}

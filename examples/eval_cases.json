@@ -1,14 +1,39 @@
 {
-  "说明": "人工标注的检索评测集：question 为提问，expected 为应命中的资料块标签（任一命中即算对）。历史样本，不代表资料之外的新事实。",
+  "说明": "v2 四维评测集：question 为提问，expected 为应命中的资料块标签（任一命中即算对）。标注时仅依据教材，不参考模型输出。历史小样本，不代表资料之外的新事实。",
+  "meta": {
+    "version": "eval-v2-2026-11",
+    "material": "data/material.txt",
+    "material_sha256": "7020628720e6a34a87fcbd50c7bae9c0d7fa8266f83d962817907b48c51123b0",
+    "created": "2026-11-29",
+    "note": "人工标注，标注时仅依据教材，不参考模型输出；新字段用 .get() 读取，保留 expected 以兼容旧评测命令。"
+  },
   "cases": [
-    {"question": "难度的定义", "expected": ["掌握·难度的定义"]},
-    {"question": "信度的定义", "expected": ["理解·信度的定义"]},
-    {"question": "效度的定义", "expected": ["理解·效度的定义"]},
-    {"question": "重测信度的局限", "expected": ["掌握·重测信度的局限与适用"]},
-    {"question": "什么是内容效度", "expected": ["掌握·内容效度"]},
-    {"question": "信度和效度的区别", "expected": ["理解·效度与信度的关系"]},
-    {"question": "常模参照测验是什么意思", "expected": ["了解·常模参照测验"]},
-    {"question": "区分度怎么计算", "expected": ["掌握·区分度计算方法的选择", "掌握·主观性试题区分度的计算", "掌握·客观性试题区分度的计算"]},
-    {"question": "测验的难度会影响什么", "expected": ["掌握·难度值的科学校正", "掌握·难度值范围及分布"]}
+    {"id": "E01", "question": "难度的定义", "type": "hit", "expected": ["掌握·难度的定义"], "expected_level": "掌握", "chapter": "第六章", "should_refuse": false, "evidence_keywords": ["通过率", "难易程度"], "notes": "原 9 题评测集保留"},
+    {"id": "E02", "question": "信度的定义", "type": "hit", "expected": ["理解·信度的定义"], "expected_level": "理解", "chapter": "第四章", "should_refuse": false, "evidence_keywords": ["真分数", "方差"], "notes": "原 9 题评测集保留"},
+    {"id": "E03", "question": "效度的定义", "type": "hit", "expected": ["理解·效度的定义"], "expected_level": "理解", "chapter": "第五章", "should_refuse": false, "evidence_keywords": ["测量目的", "变异"], "notes": "原 9 题评测集保留"},
+    {"id": "E04", "question": "重测信度的局限", "type": "hit", "expected": ["掌握·重测信度的局限与适用"], "expected_level": "掌握", "chapter": "第四章", "should_refuse": false, "evidence_keywords": ["局限", "适用"], "notes": "原 9 题评测集保留"},
+    {"id": "E05", "question": "什么是内容效度", "type": "hit", "expected": ["掌握·内容效度"], "expected_level": "掌握", "chapter": "第五章", "should_refuse": false, "evidence_keywords": ["内容效度", "代表性"], "notes": "原 9 题评测集保留"},
+    {"id": "E06", "question": "信度和效度的区别", "type": "hit", "expected": ["理解·效度与信度的关系"], "expected_level": "理解", "chapter": "第五章", "should_refuse": false, "evidence_keywords": ["信度", "效度"], "notes": "原 9 题评测集保留；并列概念拆分"},
+    {"id": "E07", "question": "常模参照测验是什么意思", "type": "hit", "expected": ["了解·常模参照测验"], "expected_level": "了解", "chapter": "第一章", "should_refuse": false, "evidence_keywords": ["常模", "参照"], "notes": "原 9 题评测集保留"},
+    {"id": "E08", "question": "区分度怎么计算", "type": "hit", "expected": ["掌握·区分度计算方法的选择", "掌握·主观性试题区分度的计算", "掌握·客观性试题区分度的计算"], "expected_level": "掌握", "chapter": "第七章", "should_refuse": false, "evidence_keywords": ["区分度", "计算"], "notes": "原 9 题评测集保留；2026-11-29 修正期望并补齐资料"},
+    {"id": "E09", "question": "测验的难度会影响什么", "type": "hit", "expected": ["掌握·难度值的科学校正", "掌握·难度值范围及分布"], "expected_level": "掌握", "chapter": "第六章", "should_refuse": false, "evidence_keywords": ["难度值", "分布"], "notes": "原 9 题评测集保留"},
+    {"id": "E10", "question": "克隆巴赫α系数怎么计算", "type": "hit", "expected": ["掌握·克隆巴赫α系数"], "expected_level": "掌握", "chapter": "第四章", "should_refuse": false, "evidence_keywords": ["克隆巴赫", "方差"], "notes": "v2 新增命中题"},
+
+    {"id": "E11", "question": "这门课期末考试的报名截止日期是哪天", "type": "refuse", "expected": [], "expected_level": null, "chapter": null, "should_refuse": true, "evidence_keywords": [], "notes": "资料中不存在的信息"},
+    {"id": "E12", "question": "授课教师的办公电话是多少", "type": "refuse", "expected": [], "expected_level": null, "chapter": null, "should_refuse": true, "evidence_keywords": [], "notes": "资料中不存在的信息"},
+    {"id": "E13", "question": "这本教材的 ISBN 号是多少", "type": "refuse", "expected": [], "expected_level": null, "chapter": null, "should_refuse": true, "evidence_keywords": [], "notes": "资料中不存在的信息"},
+    {"id": "E14", "question": "2027 年考研国家线是多少", "type": "refuse", "expected": [], "expected_level": null, "chapter": null, "should_refuse": true, "evidence_keywords": [], "notes": "资料之外的外部事实"},
+    {"id": "E15", "question": "校园卡补办地点在哪里", "type": "refuse", "expected": [], "expected_level": null, "chapter": null, "should_refuse": true, "evidence_keywords": [], "notes": "与课程资料完全无关"},
+    {"id": "E16", "question": "本课程的上课教室在几号楼", "type": "refuse", "expected": [], "expected_level": null, "chapter": null, "should_refuse": true, "evidence_keywords": [], "notes": "资料中不存在的信息"},
+
+    {"id": "E17", "question": "重测信度的误差变异来源是什么", "type": "trace", "expected": ["理解·各信度误差变异来源及应用"], "expected_level": "理解", "chapter": "第四章", "should_refuse": false, "evidence_keywords": ["误差变异", "重测"], "notes": "溯源题：期望依据句能指回误差变异来源"},
+    {"id": "E18", "question": "克隆巴赫α系数的公式是什么", "type": "trace", "expected": ["掌握·克隆巴赫α系数"], "expected_level": "掌握", "chapter": "第四章", "should_refuse": false, "evidence_keywords": ["克隆巴赫", "公式"], "notes": "溯源题：期望依据句包含公式"},
+    {"id": "E19", "question": "项目区分度的定义是什么", "type": "trace", "expected": ["了解·项目区分度的定义"], "expected_level": "了解", "chapter": "第七章", "should_refuse": false, "evidence_keywords": ["项目区分度", "区分"], "notes": "溯源题：第七章新增块"},
+    {"id": "E20", "question": "目标参照测验是什么意思", "type": "trace", "expected": ["了解·目标参照测验"], "expected_level": "了解", "chapter": "第一章", "should_refuse": false, "evidence_keywords": ["目标参照", "测验"], "notes": "溯源题"},
+
+    {"id": "E21", "question": "信度", "type": "exam", "expected": ["掌握·重测信度", "掌握·复本信度", "掌握·同质性信度"], "expected_level": "掌握", "chapter": "第四章", "should_refuse": false, "evidence_keywords": [], "notes": "出题种子：出题应优先掌握级块"},
+    {"id": "E22", "question": "效度", "type": "exam", "expected": ["掌握·内容效度", "掌握·效标关联效度", "掌握·构想效度"], "expected_level": "掌握", "chapter": "第五章", "should_refuse": false, "evidence_keywords": [], "notes": "出题种子：出题应优先掌握级块"},
+    {"id": "E23", "question": "难度", "type": "exam", "expected": ["掌握·难度的定义", "掌握·通过率法", "掌握·平均分法"], "expected_level": "掌握", "chapter": "第六章", "should_refuse": false, "evidence_keywords": [], "notes": "出题种子：出题应优先掌握级块"},
+    {"id": "E24", "question": "项目区分度", "type": "exam", "expected": ["掌握·区分度计算方法的选择", "掌握·分组计算法", "掌握·积差相关法"], "expected_level": "掌握", "chapter": "第七章", "should_refuse": false, "evidence_keywords": [], "notes": "出题种子：出题应优先掌握级块"}
   ]
 }

@@ -1,4 +1,4 @@
-ExamRAG HTTP API 调用示例（v0.5.1）
+ExamRAG HTTP API 调用示例（v0.8.0）
 
 启动服务：
     pip install -e ".[api]"
@@ -13,15 +13,17 @@ ExamRAG HTTP API 调用示例（v0.5.1）
 请求：
     curl http://127.0.0.1:8000/health
 
-响应（真实输出，api_key_configured 取决于本机配置）：
+响应（按当前接口字段整理，api_key_configured 取决于本机配置）：
 {
   "status": "ok",
-  "version": "0.5.1",
-  "chunks_available": 99,
+  "version": "0.8.0",
+  "chunks_available": 112,
   "material": "material.txt",
   "material_error": null,
   "model": "Qwen/Qwen3-8B",
   "api_key_configured": false,
+  "auth_enabled": false,
+  "rate_limit_per_minute": 0,
   "vector_available": false
 }
 说明：只回传资料文件名，不回传本机绝对路径；不回传密钥本身。vector_available 表示服务端是否安装向量依赖。

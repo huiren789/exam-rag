@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from . import config, retrieval, semantic, service, vector
+from . import config, evalgen, retrieval, semantic, service, vector
 from .llm import ExamRAGError
 from .models import Chunk
 
@@ -98,9 +98,49 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--top-k", type=int, default=3)
     parser.add_argument("--cases", help="自定义评测集 JSON 路径")
     parser.add_argument("--json", action="store_true", help="输出 JSON 而非表格")
+    parser.add_argument("--extended", action="store_true", help="跑四维评测（命中/拒答/溯源/出题）")
+    parser.add_argument("--ask", choices=["real", "offline"], default="offline",
+                        help="四维评测的回答来源：real 调模型，offline 用确定性桩（默认）")
+    parser.add_argument("--max-tokens", type=int, default=512,
+                        help="real 分支每次回答的 token 上限（默认 512）")
+    parser.add_argument("--log", help="四维评测逐条原始记录输出路径")
     args = parser.parse_args(argv)
 
     try:
+        if args.extended:
+            from .llm import ask as real_ask
+            ask_fn = (
+                (lambda prompt: real_ask(prompt, max_tokens=args.max_tokens))
+                if args.ask == "real" else None
+            )
+            summary, details = evalgen.run_extended(
+                args.mode, args.cases, top_k=args.top_k, ask_fn=ask_fn
+            )
+            if args.log:
+                evalgen.write_run_log(
+                    args.log, details, summary,
+                    "真实模型（max_tokens=%d）" % args.max_tokens if ask_fn else "离线确定性桩",
+                )
+            if args.json:
+                print(json.dumps({"summary": summary, "details": details}, ensure_ascii=False, indent=2))
+                return 0
+            counts = summary["counts"]
+            print("四维评测 %s ｜ 用例 %d（命中 %d / 拒答 %d / 溯源 %d / 出题 %d）｜ 回答来源 %s" % (
+                summary["mode"], summary["cases"], counts["hit"], counts["refuse"],
+                counts["trace"], counts["exam"], args.ask
+            ))
+            print("命中 hit@1 %.3f ｜ hit@3 %.3f ｜ MRR %.3f" % (
+                summary["hit@1"], summary["hit@3"], summary["mrr"]
+            ))
+            print("拒答准确率 %.3f ｜ 误拒率 %.3f" % (
+                summary["refusal_accuracy"], summary["false_refusal_rate"]
+            ))
+            print("依据块正确率 %.3f ｜ 依据句可回溯率 %.3f ｜ 出题等级达标率 %.3f" % (
+                summary["evidence_tag_rate"], summary["evidence_sentence_rate"],
+                summary["exam_level_rate"]
+            ))
+            print("说明：自制小样本，口径固定，不能外推为真实成功率。")
+            return 0
         summary, details = run(args.mode, args.cases, top_k=args.top_k)
     except ExamRAGError as exc:
         print("错误：" + str(exc))

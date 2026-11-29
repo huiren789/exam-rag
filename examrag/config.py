@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 from typing import Dict, Optional
 
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 
 # 模型请求超时（秒）。实测 Qwen3-8B 在硅基流动上思考时间可能超过 30 秒，
 # 默认放宽到 90；可用 EXAMRAG_TIMEOUT 覆盖。
@@ -27,6 +27,19 @@ def get_timeout() -> int:
         value = DEFAULT_TIMEOUT
     return value if value > 0 else DEFAULT_TIMEOUT
 
+
+def get_max_tokens() -> Optional[int]:
+    """可选的回答 token 上限；未配置时返回 None，保持历史 payload 不变。"""
+    raw = (
+        os.environ.get("EXAMRAG_MAX_TOKENS", "").strip()
+        or _load_dotenv().get("EXAMRAG_MAX_TOKENS", "").strip()
+    )
+    try:
+        value = int(raw) if raw else 0
+    except ValueError:
+        return None
+    return value if value > 0 else None
+
 # 仓库根目录：无论从哪个工作目录启动，都能找到内置资料。
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -35,8 +48,10 @@ DEFAULT_MODEL = "Qwen/Qwen3-8B"
 DEFAULT_MATERIAL = ROOT / "data" / "material.txt"
 
 # 角色提示词：只影响回答风格，铁律是"只依据资料、不编造"。
+# 模块级常量保留为通用串（无课程名）；具体课程由 EXAMRAG_COURSE_NAME 注入，
+# 使 README「换资料即可用于任何课程」与系统提示词保持一致。
 SYSTEM_PROMPT = (
-    "你是一位《教育测量与评价》课程的辅导老师，讲解经验丰富。"
+    "你是一位课程辅导老师，讲解经验丰富。"
     "回答问题时遵循以下规则："
     "1.先给一句话结论，再展开解释，必要时引用资料中的例子；"
     "2.专业术语首次出现时用一句话通俗解释；"
@@ -44,6 +59,25 @@ SYSTEM_PROMPT = (
     "4.回答末尾注明依据了哪块资料（如：依据【掌握·难度的定义】）；"
     "5.使用简体中文，语气友好但简洁，不堆砌客套话。"
 )
+
+
+def get_course_name() -> str:
+    """课程名：环境变量 → .env → 空串（空串表示使用通用提示词）。"""
+    return (
+        os.environ.get("EXAMRAG_COURSE_NAME", "").strip()
+        or _load_dotenv().get("EXAMRAG_COURSE_NAME", "").strip()
+    )
+
+
+def get_system_prompt() -> str:
+    """带课程名的系统提示词；未配置课程名时返回通用默认串。"""
+    course = get_course_name()
+    if not course:
+        return SYSTEM_PROMPT
+    return SYSTEM_PROMPT.replace(
+        "你是一位课程辅导老师", "你是一位《%s》课程的辅导老师" % course, 1
+    )
+
 
 # 问题里的客套词，检索前先去掉，免得干扰匹配。
 FILLERS = [

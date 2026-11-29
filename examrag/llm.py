@@ -24,6 +24,7 @@ def ask(
     base_url: Optional[str] = None,
     model: Optional[str] = None,
     timeout: Optional[int] = None,
+    max_tokens: Optional[int] = None,
 ) -> str:
     """把提示词发给 OpenAI 兼容接口，返回模型回复正文。
 
@@ -43,10 +44,15 @@ def ask(
     payload = {
         "model": model_name,
         "messages": [
-            {"role": "system", "content": config.SYSTEM_PROMPT},
+            {"role": "system", "content": config.get_system_prompt()},
             {"role": "user", "content": prompt},
         ],
     }
+    # 显式上限优先；未传时可用 EXAMRAG_MAX_TOKENS 全局配置。两者都没有时
+    # payload 与历史行为完全一致。
+    effective_max = max_tokens if max_tokens is not None else config.get_max_tokens()
+    if effective_max is not None:
+        payload["max_tokens"] = effective_max
     request = urllib.request.Request(
         endpoint,
         data=json.dumps(payload).encode("utf-8"),
