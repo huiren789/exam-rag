@@ -10,7 +10,7 @@
 
 **一句话定位**：课程复习时，每个答案都能翻回教材原文核对。
 
-**在线演示（免密钥、免登录）**：[打开 Demo](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R) · [三页界面原型](https://examrag-prototype.app.workbuddy.host/?sharecode=RV44J2ZAG6)
+**在线演示（免密钥、免登录）**：[打开 Demo](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R) · [三页界面原型](https://examrag-prototype.app.workbuddy.host/?sharecode=RV44J2ZAG6) · [▶ 60 秒 Demo 视频（真实操作录屏）](assets/demo-walkthrough.webm)
 
 **评测报告摘要**——这是全套材料里最稀缺的一件：不是「我做了个 PRD」，而是**我用具体样本集验证了产品判断，并把失败记录一起公开**：
 
@@ -63,7 +63,7 @@
 
 ## 30 秒怎么体验在线 Demo
 
-打开 [在线演示](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R)，不用注册、不用填 API Key。按这个顺序点，30 秒看到三个核心决策：
+不想自己点，先看 [60 秒 Demo 视频](assets/demo-walkthrough.webm)（真实操作录屏，带字幕与背景音乐）。想自己上手，打开 [在线演示](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R)，不用注册、不用填 API Key。按这个顺序点，30 秒看到三个核心决策：
 
 | 步骤 | 点哪里 | 你会看到什么 |
 | --- | --- | --- |
@@ -81,6 +81,7 @@
 4. **拒答是流程约束，不是独立分类器**：靠提示词限定 + 评测集中的拒答统计；不支持多轮上下文，PDF 导入只生成待人工核定的草稿，教材第三章缺正文。
 5. **无商业用户、外部反馈为空**：内置语料来自作者逐页拍摄整理的《教育测量与评价》，只保留结构化文本、不含原书扫描图；外部用户目前只有作者本人，[`examples/user_feedback.md`](examples/user_feedback.md) 为真实反馈预留了采集模板，未收集前不写第三方结论。
 6. **用户调研材料为事后回顾整理**：家教经历没有当时的访谈稿或分数记录，素材来自事后口述回忆，已如实标注，不补造数据。
+7. **Demo 视频是真实操作录屏，无剪辑拼接**：画面由浏览器真实点击与输入录成（60 秒），字幕为录制时叠加的说明、背景音乐为自行合成的无版权音轨；视频走的是演示数据，不冒充真实接口运行结果。
 
 ---
 

@@ -16,6 +16,8 @@
 
 答案能翻回原文核对，检索只在本地跑，资料还能换成你自己的课。
 
+[▶ 60 秒 Demo 视频（真实操作录屏）](assets/demo-walkthrough.webm) — 提问 → 看依据 → 跳原文 → 拒答，一条走完
+
 [在线演示（免密钥）](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R) ·
 [解决什么问题](#解决什么问题) ·
 [30 秒换成你的课程](#30-秒换成你的课程) ·
@@ -32,6 +34,7 @@
 
 **为什么值得看 30 秒**
 
+- **可看**：[60 秒 Demo 视频](assets/demo-walkthrough.webm) — 真实浏览器操作录屏（带字幕与背景音乐），走完「提问 → 看依据 → 点出处跳原文 → 无依据拒答」，无剪辑拼接、无编造画面。
 - **可玩**：[在线演示（免密钥）](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R) — 提问 / 出题 / 只看检索三个标签，逐句依据联动高亮；预设问题可以直接玩出命中、拒答与模式差异。
 - **可证**：[24 题评测集](examples/eval_cases.json) + [逐条运行记录](examples/eval_run_real.txt)：覆盖命中、拒答、溯源、出题，词面与 TF-IDF 两档同口径对比；指标带样本量与口径，不外推为成功率。
 - **可追**：[迭代日志](examples/iteration_log.md) — 4 轮改动都有 commit 与前后指标，反推的起因不冒充原始用户反馈。
