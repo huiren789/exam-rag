@@ -194,7 +194,6 @@
 | --- | --- |
 | 三页高保真可交互原型 | `prototype/index.html` |
 | 原型截图 | `assets/proto_home.png`、`proto_ask.png`、`proto_trace.png` |
-| 作品集入口（一页速览） | `PORTFOLIO.md` |
 | 外部试用反馈（待真实填写） | `examples/user_feedback.md` |
 | 作品集入口（简历 / 面试） | `PORTFOLIO.md` |
 | 评测报告与原始输出 | `examples/eval_report.md`、`examples/eval_run_offline.txt`、`examples/eval_run_real.txt` |
