@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ExamRAG 工具能力证据：Figma 三页高保真可交互演示、Xmind 三层功能结构脑图，均映射真实开源项目能力。">
+<meta name="description" content="ExamRAG 工具能力证据：Figma 三页高保真可交互演示、组件同步实测、设计决策说明、Xmind 三层功能结构脑图与源文件下载。">
 <title>工具能力证据 · ExamRAG 作品集</title>
 <style>
 :root{--accent:#2563eb;--accent-dark:#1d4ed8;--ink:#1e293b;--muted:#64748b;
---line:#e2e8f0;--bg:#f8fafc;--card:#fff}
+--line:#e2e8f0;--bg:#f8fafc;--card:#fff;--green:#159a63;--amber:#b45309}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
@@ -50,6 +50,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 .phone .note{font-size:12px;color:var(--muted);padding:10px 4px 2px}
 .mm{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;margin:20px 0}
 .mm img{width:100%;display:block;border-radius:6px}
+.proof{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;margin:20px 0}
+.proof img{width:100%;display:block;border-radius:6px}
 .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:600}
 .pill.a{background:#e7f5ee;color:#1c8a5a}
 .pill.b{background:#fdeeee;color:#d94343}
@@ -57,21 +59,54 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 .caveat{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px 18px;margin:18px 0}
 .caveat h3{margin:0 0 8px;font-size:16px;color:#92400e}
 .caveat ul{margin:0;padding-left:20px;font-size:14px;color:#78350f}
-@media(max-width:720px){.paper{padding:24px 18px}h1{font-size:24px}main{margin-top:20px}.pages{grid-template-columns:1fr}}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}
+.skill{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;display:flex;gap:10px;align-items:flex-start}
+.skill .tick{flex:0 0 22px;height:22px;border-radius:50%;background:var(--green);color:#fff;
+font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.skill .txt{font-size:14px}
+.skill .txt b{display:block;color:var(--ink)}
+.skill .txt small{color:var(--muted);font-size:12px}
+.decisions{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.dec{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:16px 18px;background:#fff}
+.dec .q{font-weight:700;font-size:15px;margin-bottom:6px}
+.dec .a{font-size:13.5px;color:#475569}
+.dec .a b{color:var(--accent-dark)}
+.dl{border:1px dashed #93c5fd;background:#f5f9ff;border-radius:12px;padding:16px 20px;margin:20px 0}
+.dl h3{margin:0 0 8px;font-size:16px;color:var(--accent-dark)}
+.dl ul{margin:0;padding-left:20px;font-size:14px}
+.dl .hint{font-size:12px;color:var(--muted);margin-top:8px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0}
+.steps li{counter-increment:s;position:relative;padding:12px 12px 12px 48px;border-bottom:1px dashed var(--line);font-size:14px}
+.steps li:before{content:counter(s);position:absolute;left:8px;top:12px;width:26px;height:26px;
+background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.steps li:last-child{border-bottom:none}
+@media(max-width:720px){.paper{padding:24px 18px}h1{font-size:24px}main{margin-top:20px}
+.pages,.skills,.decisions{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="index.html">ExamRAG <span>· 作品集</span></a>
-<nav><a href="index.html">首页</a><a href="prd.html">PRD</a><a href="eval-report.html">评测报告</a><a href="user-research.html">用户调研</a><a href="competitor-analysis.html">竞品分析</a><a href="prototype/index.html">可交互原型</a><a href="design-tools.html" class="active">工具能力</a></nav>
+<nav><a href="index.html">首页</a><a href="prd.html">PRD</a><a href="eval-report.html">评测报告</a><a href="user-research.html">用户调研</a><a href="competitor-analysis.html">竞品分析</a><a href="design-tools.html" class="active">工具能力</a><a href="prototype/index.html">可交互原型</a></nav>
 </div></header>
 <main><article class="paper">
 
 <h1>工具能力证据 · Figma 交互演示 + Xmind 功能脑图</h1>
 <blockquote>
 <p><strong>这一页证明什么</strong>：我用 Figma 和 Xmind 把 ExamRAG 这个真实项目"表达"出来——不是画几张好看的图，而是把项目里真实存在的检索、溯源、拒答能力，做成可点击的设计稿和三层功能结构脑图。</p>
-<p><strong>一句话</strong>：界面里的每个能力都能对回项目里真实实现的代码，不是编出来的 demo。</p>
+<p><strong>为什么叫"熟练之上"</strong>：下面每一条能力都不是口头声明——有画布实测数据、有可核验源文件、有设计决策说明。你可以按<a href="#verify">核验清单</a>逐条验。</p>
 </blockquote>
+
+<h2 id="overview">〇、能力速览：7 条标准，逐条有证据</h2>
+<div class="skills">
+<div class="skill"><span class="tick">✓</span><span class="txt"><b>三页高保真</b><small>390×844 手机端，中文渲染正常 → 见下方三页真图</small></span></div>
+<div class="skill"><span class="tick">✓</span><span class="txt"><b>Auto Layout</b><small>列表/卡片/按钮内部自适应 → 见能力表</small></span></div>
+<div class="skill"><span class="tick">✓</span><span class="txt"><b>6 条原型跳转</b><small>资料内/外 OR 分支闭环 → 见跳转表</small></span></div>
+<div class="skill"><span class="tick">✓</span><span class="txt"><b>真组件 + 全同步</b><small>改母版一次两页一起变 → 见实测证据图</small></span></div>
+<div class="skill"><span class="tick">✓</span><span class="txt"><b>变体集</b><small>检索方式三选一，属性名明确 → 见组件结构</small></span></div>
+<div class="skill"><span class="tick">✓</span><span class="txt"><b>Xmind 三层结构</b><small>24 节点含中心，源文件可下载核验 → 见第二节</small></span></div>
+<div class="skill"><span class="tick">✓</span><span class="txt"><b>设计决策可讲清</b><small>4 条决策逐条能答 → 见"设计判断"</small></span></div>
+</div>
 
 <h2>一、Figma：三页高保真可交互演示</h2>
 <p>三页界面按真实使用场景设计：<strong>提问 → 结果（溯源 / 拒答二选一）→ 返回重问</strong>。全部在 Figma 画布内搭建，尺寸 390 × 844（手机端）。</p>
@@ -88,8 +123,15 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <div class="note">"资料中未提及"明确拒答 + 实现方式说明 + 三条建议；底部返回。</div></div>
 </div>
 
+<h3>设计判断：4 个"为什么"，面试被问就直接答</h3>
+<div class="decisions">
+<div class="dec"><div class="q">为什么做三页，不做一页长图</div><div class="a">因为这是三个<b>不同的用户状态</b>——想问（输入态）、拿到答案（结果态）、系统答不了（兜底态）。一页长图讲不清状态切换，三页能演示完整流程。</div></div>
+<div class="dec"><div class="q">为什么这样配色</div><div class="a">颜色<b>按语义分工</b>：蓝色=品牌与主按钮，绿色=可信答案，琥珀=注意但未阻断，红色=明确停止。同一种颜色在整套稿子里永远是同一个意思。</div></div>
+<div class="dec"><div class="q">为什么用 Auto Layout</div><div class="a">问题列表、建议条数将来一定会增减。绝对定位改一条就要手动挪全部；Auto Layout 让容器自己撑开，<b>内容增减不挤压、不留空白</b>。</div></div>
+<div class="dec"><div class="q">为什么跳转是 OR 不是 AND</div><div class="a">真实产品里，资料有答案就溯源、没有就拒答，这是<b>二选一</b>。把"看完答案再看拒答"串成一条线是错的——所以第 1 页三个问题卡就是岔路口。</div></div>
+</div>
+
 <h3>交互结构：OR 分支，不是串联流程</h3>
-<p>真实产品里，资料有答案就溯源、没答案就拒答——这是<strong>二选一</strong>，不是"看完答案再去看拒答"。所以第 1 页的三个问题卡就是岔路口：</p>
 <table>
 <thead><tr><th>点哪里</th><th>跳到哪一页</th><th>为什么</th></tr></thead>
 <tbody>
@@ -103,15 +145,20 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 </table>
 <p>共 <strong>6 条 On Click / Navigate to 跳转</strong>，全部从 Figma 画布读回验证过，试玩可走通整个闭环。</p>
 
+<h3>组件实证：改母版一次，两页一起变</h3>
+<p>这是"真组件"和"统一样式"的分水岭。我把主按钮母版填充色改成红色，重新导出第 2、3 页并采样按钮中心像素；两页数值完全一致。改回品牌蓝后再次复测，同样同步还原。</p>
+<div class="proof"><img src="assets/figma-component-sync-proof.png" alt="组件同步实测：母版改红两页同步变红，改回蓝同步还原"></div>
+<p><strong>组件结构</strong>：主按钮 <code>Button/Primary</code>（母版 1 个 + 实例 2 个）、开始提问按钮 <code>Button/Nav1</code>（组件）；检索标签是<strong>变体集</strong>，属性名 <code>检索方式</code>，三个变体为"词面检索 / TF-IDF / 向量检索"。画布内共 <strong>5 个组件</strong>，其中 3 个标签组件组成 1 个 Component Set。</p>
+
 <h3>用了哪些 Figma 能力</h3>
 <table>
 <thead><tr><th>能力</th><th>具体做了什么</th><th>可核验的证据</th></tr></thead>
 <tbody>
 <tr><td><strong>Auto Layout</strong></td><td>页眉、答案卡、问题列表、建议列表、按钮内部全部自适应</td><td>内容增减不挤在一起、不留大片空白</td></tr>
-<tr><td><strong>组件</strong></td><td>按钮、标签按组件规范统一；主按钮做成组件 + 实例</td><td>实测把母版改红色 → 两个实例同步变红，像素采样一致，再改回品牌蓝</td></tr>
-<tr><td><strong>变体集</strong></td><td>三个检索标签（词面 / TF-IDF / 向量）合成变体集，属性名"检索方式"</td><td>画布内为Component Set，3 个变体</td></tr>
+<tr><td><strong>组件</strong></td><td>按钮、标签按组件规范统一；主按钮做成组件 + 实例</td><td>上方实测图：改母版红色 → 两实例同步变红，像素采样一致，再改回品牌蓝</td></tr>
+<tr><td><strong>变体集</strong></td><td>三个检索标签（词面 / TF-IDF / 向量）合成变体集，属性名"检索方式"</td><td>画布内为 Component Set，3 个变体</td></tr>
 <tr><td><strong>原型跳转</strong></td><td>6 条点击跳转，构成资料内 / 资料外的 OR 分支</td><td>Figma 试玩模式可点击走通</td></tr>
-<tr><td><strong>字体统一</strong></td><td>全画布微软雅黑</td><td>修正了初版 Inter 字体导致的中文渲染异常</td></tr>
+<tr><td><strong>字体统一</strong></td><td>全画布微软雅黑（16 处 Inter 节点逐一改正）</td><td>修正了初版 Inter 字体导致的中文渲染异常</td></tr>
 </tbody>
 </table>
 
@@ -119,44 +166,63 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <h3>诚实边界（问到就大方说）</h3>
 <ul>
 <li>这是<strong>设计稿 / 可交互原型</strong>，用来展示产品设计与工具能力，不是能真实调用模型的程序。</li>
-<li>第 1 页顶部的提问输入框是<strong>静态占位文字</strong>，不能真的输入并检索——真实可提问的演示在 <a href="https://huiren789.github.io/exam-rag/prototype/">网页版原型</a> 和 <a href="https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R">在线 Demo</a>。</li>
-<li>三页图的对比与配色按语义分工：蓝色=品牌与主按钮，绿色=可信答案，琥珀=需注意，红色=明确停止。</li>
+<li>第 1 页顶部的提问输入框是<strong>静态占位文字</strong>，不能真的输入并检索——真实可提问的演示在 <a href="prototype/index.html">本项目网页版原型</a>。</li>
+<li>组件同步那张图是<strong>实测数据的可视化记录</strong>（画布改色 → 导出 → 像素采样 → 还原），不是 Figma 界面截图；原始三页图均为画布真实导出。</li>
 </ul>
 </div>
 
 <hr>
 
 <h2>二、Xmind：三层功能结构脑图</h2>
-<p>把 ExamRAG 的功能与需求拆成 <strong>3 层结构、5 个一级分支、19 个节点</strong>，覆盖检索问答、答案溯源、拒答机制、评测体系、用户端。数字口径统一为简历里的 <strong>107 测试全绿</strong>。</p>
+<p>把 ExamRAG 的功能与需求拆成 <strong>3 层结构、24 个节点（含中心主题）、5 个一级分支、18 个子节点</strong>，覆盖检索问答、答案溯源、拒答机制、评测体系、用户端。数字口径与简历一致：<strong>107 测试全绿</strong>。</p>
+<p>层级统计：中心主题 <strong>1</strong> + 一级分支 <strong>5</strong> + 二级节点 <strong>18</strong> = <strong>24</strong>（不含中心为 23）。</p>
 
 <div class="mm"><img src="assets/xmind-mindmap.png" alt="ExamRAG Xmind 功能结构脑图"></div>
 
+<div class="dl">
+<h3>源文件可下载核验</h3>
+<ul>
+<li><a href="assets/ExamRAG-功能结构脑图.xmind" download>下载 .xmind 源文件</a>（约 2.9 KB，Xmind 客户端可直接打开、编辑、导出）</li>
+<li><a href="assets/ExamRAG-功能结构脑图-大纲.md" download>下载文字大纲</a>（无 Xmind 也能看全部层级）</li>
+</ul>
+<div class="hint">这两份文件就是"会用 Xmind"的硬证据：不是一张图，而是能被工具打开的源文件。</div>
+</div>
+
 <p><strong>5 个一级分支：</strong></p>
 <table>
-<thead><tr><th>分支</th><th>要点</th></tr></thead>
+<thead><tr><th>分支</th><th>子节点</th></tr></thead>
 <tbody>
-<tr><td>检索问答</td><td>词面检索（默认零依赖·可离线）、TF-IDF 检索、向量检索、三档切换共用契约</td></tr>
-<tr><td>答案溯源</td><td>资料切分为知识块、掌握/理解/了解标签、答案逐句回查教材原文</td></tr>
-<tr><td>拒答机制</td><td>未覆盖即明确回复"资料中未提及"、提示词 + 流程约束（非训练分类器）、换模型仍可离线验证</td></tr>
-<tr><td>评测体系</td><td>24 题四维评测、6 题真实抽检补证据、107 测试全绿、CI 覆盖 Python 3.8 / 3.11 / 3.13</td></tr>
-<tr><td>用户端</td><td>Web 页面（免密钥演示地址）、CLI 命令行、FastAPI 五接口含 Swagger</td></tr>
+<tr><td>检索问答</td><td>词面检索（默认零依赖·可离线）、TF-IDF 检索、向量检索、三档切换共用契约（4）</td></tr>
+<tr><td>答案溯源</td><td>资料切分为知识块、掌握/理解/了解标签、答案逐句回查教材原文（3）</td></tr>
+<tr><td>拒答机制</td><td>未覆盖即明确回复"资料中未提及"、提示词 + 流程约束（非训练分类器）、换模型仍可离线验证（3）</td></tr>
+<tr><td>评测体系</td><td>24 题四维评测、6 题真实抽检补证据、107 测试全绿、CI 覆盖 Python 3.8 / 3.11 / 3.13（4）</td></tr>
+<tr><td>用户端</td><td>Web 页面（免密钥演示地址）、CLI 命令行、FastAPI 五接口含 Swagger、开源 v0.8.0 · GitHub 可查（4）</td></tr>
 </tbody>
 </table>
 
 <div class="caveat">
 <h3>诚实边界（问到就大方说）</h3>
 <ul>
-<li>脑图<strong>源文件是真 .xmind 文件</strong>，可以用 Xmind 客户端打开、编辑、导出。</li>
-<li>上面这张作品集配图是<strong>从 .xmind 源文件的节点树渲染</strong>出来的高清图，不是 Xmind 客户端直接导出的图片——结构内容完全一致。</li>
+<li>脑图<strong>源文件是真 .xmind 文件</strong>，上方提供下载，可用 Xmind 客户端打开、编辑、导出。</li>
+<li>作品集配图是<strong>从 .xmind 源文件的节点树渲染</strong>出来的高清图，不是 Xmind 客户端直接导出的图片——结构内容完全一致，数字口径已核对。</li>
 </ul>
 </div>
 
 <hr>
 
-<h2>三、简历里可抄的话术</h2>
+<h2 id="verify">三、核验清单：3 分钟逐条验</h2>
+<ol class="steps">
+<li>看上表"能力速览"7 条打勾，每条都指向本页一处证据，不是空口声明。</li>
+<li>拖到 Figma 三页图：三页都是画布真实导出，中文无乱码；第三个问题卡是"学校食堂几点关门？"。</li>
+<li>看组件同步实测图：母版改红 → 两页采样值一致；改回蓝 → 同步还原。这是"真组件"的硬证据。</li>
+<li>点<a href="assets/ExamRAG-功能结构脑图.xmind" download>源文件下载</a>，用 Xmind 打开，数一数：中心 1 + 一级 5 + 二级 18 = 24 个节点。</li>
+<li>打开<a href="https://github.com/huiren789/exam-rag">GitHub 仓库</a>，对照脑图里的功能名和 <code>README</code> / <code>tests/</code>，确认内容不是编的。</li>
+</ol>
+
+<h2>四、简历里可抄的话术</h2>
 <blockquote>
-<p><strong>Figma</strong>：使用 Figma 完成 ExamRAG 项目三页高保真演示设计，覆盖提问、答案溯源、拒答三个核心场景；采用 Auto Layout 实现列表自适应，按组件规范统一管理按钮与标签并做变体集，设计可点击的 OR 分支跳转，中文排版统一微软雅黑。内容映射真实开源项目的检索、溯源、拒答能力。</p>
-<p><strong>Xmind</strong>：使用 Xmind 拆解 ExamRAG 功能结构，三层结构、五个一级分支（检索问答 / 答案溯源 / 拒答机制 / 评测体系 / 用户端），共 19 个节点，把需求拆解与模块关系一次讲清。</p>
+<p><strong>Figma</strong>：使用 Figma 完成 ExamRAG 项目三页高保真演示设计，覆盖提问、答案溯源、拒答三个核心场景；采用 Auto Layout 实现列表自适应，将按钮与标签做成组件与变体集（实测改母版一次两页实例同步更新），设计 6 条可点击的 OR 分支跳转，中文排版统一微软雅黑。内容映射真实开源项目的检索、溯源、拒答能力。</p>
+<p><strong>Xmind</strong>：使用 Xmind 拆解 ExamRAG 功能结构，三层结构、24 个节点、五个一级分支（检索问答 / 答案溯源 / 拒答机制 / 评测体系 / 用户端），输出可被 Xmind 打开编辑的源文件与文字大纲，把需求拆解与模块关系一次讲清。</p>
 </blockquote>
 
 <p>回到 <a href="index.html">作品集首页</a> · 查看 <a href="https://github.com/huiren789/exam-rag">GitHub 仓库源码与原始证据</a></p>
