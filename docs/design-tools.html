@@ -123,6 +123,12 @@ background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:c
 <div class="note">"资料中未提及"明确拒答 + 实现方式说明 + 三条建议；底部返回。</div></div>
 </div>
 
+<div class="dl" style="border-color:#c7d2fe;background:#f5f7ff">
+<h3>▶ 想亲手点一遍？</h3>
+<p style="font-size:14px;margin:4px 0 8px"><a href="figma-demo.html"><strong>打开「点一遍 Figma 原型」交互演示 →</strong></a>：不用装 Figma，在浏览器里点问题卡就能看到资料内走溯源、资料外走拒答、两个结果页都能返回。每一步跳转都对应画布里真实的那 6 条连线，点击时右侧会记下跳到哪一页。</p>
+<div class="hint">演示器是 Figma 原型的网页复现，不是真应用；真能输入提问的版本见 <a href="prototype/index.html">可交互原型</a>。</div>
+</div>
+
 <h3>设计判断：4 个"为什么"，面试被问就直接答</h3>
 <div class="decisions">
 <div class="dec"><div class="q">为什么做三页，不做一页长图</div><div class="a">因为这是三个<b>不同的用户状态</b>——想问（输入态）、拿到答案（结果态）、系统答不了（兜底态）。一页长图讲不清状态切换，三页能演示完整流程。</div></div>
@@ -215,6 +221,7 @@ background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:c
 <li>看上表"能力速览"7 条打勾，每条都指向本页一处证据，不是空口声明。</li>
 <li>拖到 Figma 三页图：三页都是画布真实导出，中文无乱码；第三个问题卡是"学校食堂几点关门？"。</li>
 <li>看组件同步实测图：母版改红 → 两页采样值一致；改回蓝 → 同步还原。这是"真组件"的硬证据。</li>
+<li>打开<a href="figma-demo.html">交互演示器</a>，点"自动演示一遍"：资料内问题走溯源、资料外问题走拒答、都能返回——亲眼看一遍 6 条跳转的闭环。</li>
 <li>点<a href="assets/ExamRAG-功能结构脑图.xmind" download>源文件下载</a>，用 Xmind 打开，数一数：中心 1 + 一级 5 + 二级 18 = 24 个节点。</li>
 <li>打开<a href="https://github.com/huiren789/exam-rag">GitHub 仓库</a>，对照脑图里的功能名和 <code>README</code> / <code>tests/</code>，确认内容不是编的。</li>
 </ol>
