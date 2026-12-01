@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ExamRAG 作品集：用户调研。检索溯源 + 无依据拒答的 AI 应用产品，公开 PRD、评测与失败记录。">
+<meta name="description" content="ExamRAG 作品集：用户调研。家教方法迁移 + 四位真实用户反馈（17 天留存、抓出 AI 错误、自发工作流、方案被否）。公开 PRD、评测与失败记录。">
 <title>用户调研 · ExamRAG 作品集</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='36' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EE%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ExamRAG 作品集">
 <meta property="og:title" content="用户调研 · ExamRAG 作品集">
-<meta property="og:description" content="ExamRAG 作品集：用户调研。检索溯源 + 无依据拒答的 AI 应用产品，公开 PRD、评测与失败记录。">
+<meta property="og:description" content="ExamRAG 作品集：用户调研。家教方法迁移 + 四位真实用户反馈（17 天留存、抓出 AI 错误、自发工作流、方案被否）。公开 PRD、评测与失败记录。">
 <meta property="og:image" content="https://huiren789.github.io/exam-rag/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -43,6 +43,8 @@ a:hover{text-decoration:underline}
 blockquote{margin:16px 0;padding:12px 20px;background:#f1f5f9;border-left:4px solid #94a3b8;
 border-radius:0 8px 8px 0;color:#475569}
 blockquote p{margin:6px 0}
+.warn{margin:20px 0;padding:14px 18px;background:#fff7ed;border:1px solid #fed7aa;
+border-left:4px solid #ea580c;border-radius:8px;color:#7c2d12;font-size:14px}
 table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;display:block;overflow-x:auto}
 th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 th{background:#f8fafc;font-weight:600}
@@ -63,11 +65,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <a class="brand" href="index.html">ExamRAG <span>· 作品集</span></a>
 <nav><a href="index.html">首页</a><a href="prd.html">PRD</a><a href="eval-report.html">评测报告</a><a href="user-research.html" class="active">用户调研</a><a href="competitor-analysis.html">竞品分析</a><a href="design-tools.html">工具能力</a><a href="prototype/index.html">可交互原型</a></nav>
 </div></header>
-<main><article class="paper"><h1>用户理解证据：从一对一家教中提炼的诊断方法</h1>
+<main><article class="paper"><h1>用户理解证据：从家教方法到四位真实用户反馈</h1>
 <blockquote>
 <p><strong>这是什么</strong>：作品集五件交付物之一，补上能力矩阵里「用户理解」这一格的证据。
 <strong>给谁看</strong>：产品经理实习生岗位的招聘方与面试官。
-<strong>材料性质</strong>：<strong>事后回顾整理，非当时记录。</strong> 本地没有任何当时的访谈稿、聊天记录或讲义存档；以下内容全部来自 2026-11-29 本人对 2026 年 7 月末一段家教经历的口述回忆。学生以「甲／乙」代称，不使用真名；不做量化统计，不补造原话。</p>
+<strong>本页两部分，性质不同，不要混读</strong>：第 1–5 节是<strong>家教经历的事后回顾</strong>（非当时记录，说明方法从哪来）；第 6 节是 <strong>ExamRAG 上线后收集的四位真实用户反馈</strong>（2026-12-01，用户口述转述，说明产品做出来后真实的人怎么用）。</p>
+<p><strong>材料性质（针对第 1–5 节）</strong>：<strong>事后回顾整理，非当时记录。</strong> 本地没有任何当时的访谈稿、聊天记录或讲义存档；家教内容全部来自 2026-11-29 本人对 2026 年 7 月末一段家教经历的口述回忆。学生以「甲／乙」代称，不使用真名；不做量化统计，不补造原话。</p>
+<p><strong>材料性质（针对第 6 节）</strong>：四位同学原话为<strong>本人转述</strong>，非聊天截图、无对照实验，属<strong>定性访谈</strong>，不写百分比。完整逐条记录见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/user_feedback.md"><code>examples/user_feedback.md</code></a>。</p>
 </blockquote>
 <hr>
 <h2>1. 访谈提纲（事后整理，非当时逐字提问）</h2>
@@ -208,12 +212,60 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 </table>
 <p><strong>一句话</strong>：我在家教里发现，用户说不清自己哪里不会，需要先诊断再排序；这个判断迁移到 AI 产品上，就是「答案必须能被翻回原文核对，核不到就明说」。</p>
 <hr>
-<h2>6. 已知边界</h2>
+<h2>6. ExamRAG 的四位真实用户反馈（2026-12-01）</h2>
+<blockquote>
+<p>前面五节是<strong>方法从哪来</strong>（家教回忆）。这一节是<strong>产品做出来以后，真实的人到底怎么用</strong>——2026-12-01 对四位同学（小A / 小B / 小C / 小V，已确认互不重复）的试用访谈。全部为<strong>转述、非截图、无对照实验</strong>，属定性访谈，不写百分比、不写「验证通过」。原始记录见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/user_feedback.md"><code>examples/user_feedback.md</code></a>。</p>
+</blockquote>
+<p><strong>为什么这段重要</strong>：它把产品从「我自己说好」变成「别人替我说」。4 人访谈 / 2 人深度使用；一位用了 17 天，还拿它抓出过生成式 AI 的知识点错误。这不是满意度评分，是<strong>真实行为</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>用户</th>
+<th>关键行为 / 原话</th>
+<th>说明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>小A</strong><br>17 天，使用最久</td>
+<td>起初只是我找他才打开。复习时本想敷衍，却发现本工具与 AI 对「难度是什么」的答案冲突；点溯源看到教材第几章，翻书核实——<strong>错的是 AI</strong>。此后形成固定习惯：每做完一个系列就抽几道题、把觉得不对的列出来查证。另一面：他上课没听、0 基础，不知道重难点，所以不作系统复习用。</td>
+<td>最硬的一条留存证据。「无幻觉、可溯源」不是自夸，是有真人拿它<strong>抓错了并翻书确认</strong>。起点是「人情打开」，后续是自己留下——留存曲线比满意度值钱。</td>
+</tr>
+<tr>
+<td><strong>小C</strong><br>深度使用</td>
+<td><strong>自发</strong>形成工作流（确认过并非我指导）：找题 → 想考什么知识点 → 回想 → 记不全/有歧义时查 → 看少了哪些 → 结合题目自己作答、不抄、加自己思考。带人会带也这么带。还指出一层价值：<strong>知识清单</strong>——一个知识点前面没讲全、后面又和别的关联，工具能把一共有哪些知识点列全。</td>
+<td>目标用户画像的标准样本：认真听课 + 有做题习惯 + 想知道课本到底怎么说。「带人也这么带」意味着这是一条<strong>可复制的上手路径</strong>。</td>
+</tr>
+<tr>
+<td><strong>小B</strong><br>6 天，打开不到 5 次</td>
+<td>不好意思问老师，就问小A 要章节，再问豆包出题。我提议「自动标出老师讲了 3 次以上」，被他当场否掉：老师每节课都重复，3 次不算；看字数「可能是自己感动自己」；<strong>除非老师明说必考，否则不可信</strong>。</td>
+<td>用户认真否掉我的方案并给出理由——比十句「挺好的」值钱。也留下一个元教训：<strong>问「想不想要某功能」不可靠，只看他实际做了什么</strong>。</td>
+</tr>
+<tr>
+<td><strong>小V</strong><br>（= 小P，同一人）</td>
+<td>说「告诉重点肯定会复习，不复习是傻子吗」——但实际行为是：课本找不到时会用本工具，能检索到，<strong>却不够精简，「该抽象的东西还是抽象」</strong>，结论是只适合当便捷查询来源。</td>
+<td>「不够精简」是原文路线第一次被真实用户点名。说「给重点就复习」是假设性回答，不能当证据（小B 先例：说会着重记，实际打开不到 5 次）。</td>
+</tr>
+</tbody>
+</table>
+<h3>从反馈里收敛出的定位</h3>
+<p>把角色从「复习工具」改成<strong>「不确定知识点的查证工具」</strong>：给依据、不给答案，不猜重点、不做通用问答，服务「已经知道要复习什么、只想核对课本依据」的人。小A、小B、小V 的失望不是产品失败，是边界变清楚了。目标用户画像：<strong>认真听课 + 有做题习惯 + 想知道课本到底怎么说</strong>（小C 是标准样本，小A 是靠抓错也能用起来的变体）。</p>
+<p>三人独立提出「不知道重难点、不知道怎么学最快」。但二选一（缺信息 / 缺方法）都不成立——他们信息一大堆（课本导学小结、B 站课、来路不明的卷子、豆包出题），方法也清楚（问老师、问同学），<strong>缺的是老师明确说一句「这个必考」</strong>。信任链：老师明说 &gt; 课本导学小结 &gt; 问同学 &gt; B 站/野卷子 &gt; 豆包。这条被记为<strong>待验证方向</strong>（老师原话提取 / 复习路径引导），<strong>未做、无数据、无排期</strong>，没有写进已实现功能。</p>
+<h3>面试钩子（按对方反应挑 1–2 个讲，别全倒）</h3>
 <ul>
-<li>材料是事后回顾，不是当时数据；无访谈稿、无聊天记录、无前后测分数。</li>
+<li><strong>抓错那次</strong>：他本想敷衍，结果发现工具和 AI 答案对不上，翻书核实是 AI 错，从此每做完一个系列就抽查。「我没说服他，是这件事让他留下的。」</li>
+<li><strong>自发工作流</strong>：小C 没经指导自己走出「找题 → 想考点 → 记不起再查 → 自己作答」，带人也这么带。这让我确认上手路径，也确认产品逻辑站得住。</li>
+<li><strong>方案被否</strong>：我提「标 3 次以上」，用户当场否掉并给了三个理由。我要的不是替他猜重点，是把老师说过的话原样找出来标出处——和做溯源是同一件事：不猜，给证据。</li>
+<li><strong>敢讲边界</strong>：小V 说「能检索到但不够精简」。改成生成式精简解释就变回豆包，抓错的价值也没了。原文原话是<strong>取舍，不是缺陷</strong>。</li>
+</ul>
+<div class="warn"><strong>诚实边界，面试守住：</strong>① 原话是转述，能补聊天截图（打码）就补，补不到就注明转述；② 4 人、定性、不写百分比；③ 用户说的「生成式模型资料库被时政/常识污染、只给最大概率答案」是<strong>他的推断，不是本项目验证过的技术结论</strong>，被追问技术细节时不要说成既定事实；④ 没改产品、没复测，不能写「据此优化了 X」，只写定位收敛和需求分层。</div>
+<hr>
+<h2>7. 已知边界</h2>
+<ul>
+<li>第 1–5 节家教材料是事后回顾，不是当时数据；无访谈稿、无聊天记录、无前后测分数。</li>
 <li>学生乙／丙未拆成独立案例，因为回忆里没有可区分的个体细节。</li>
-<li>只有定性观察，没有量化效果数据。</li>
-<li>除本人外的第三方产品试用反馈，目前仍为空——见 <code>examples/user_feedback.md</code> 的采集模板。</li>
+<li>家教部分只有定性观察，没有量化效果数据。</li>
+<li>第 6 节四位用户反馈为转述、非截图、无对照实验；4 人访谈 / 2 人深度使用，定性不写百分比。</li>
 </ul></article></main>
 <footer>独立公开网页 · 源码与原始证据见 <a href="https://github.com/huiren789/exam-rag">GitHub 仓库</a> · 页面由仓库 Markdown 生成</footer>
 </body>
