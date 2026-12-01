@@ -129,6 +129,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <h2>第一屏：一句话、能点开的成品、最稀缺的证据</h2>
 <p><strong>一句话定位</strong>：课程复习时，每个答案都能翻回教材原文核对。</p>
 <p><strong>在线演示（免密钥、免登录）</strong>：<a href="https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R">打开 Demo</a> · <a href="https://huiren789.github.io/exam-rag/prototype/">三页界面原型</a> · <a href="https://huiren789.github.io/exam-rag/assets/demo-walkthrough.webm">▶ 60 秒 Demo 视频（真实操作录屏）</a></p>
+<p><strong>真实用户证据</strong>——一位同学用 17 天后，在复习中发现本工具与生成式 AI 对同一知识点的答案冲突，点溯源翻到第几章、翻书核实后确认是 AI 有错漏，此后自发形成抽题核对习惯。这不是「用户说好用」，是<strong>有人真的拿它抓出过错</strong>。4 人访谈 / 2 人深度使用，定性非统计，详见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/user_feedback.md">真实反馈记录</a>。</p>
+
 <p><strong>评测报告摘要</strong>——这是全套材料里最稀缺的一件：不是「我做了个 PRD」，而是<strong>我用具体样本集验证了产品判断，并把失败记录一起公开</strong>：</p>
 <table>
 <thead>
@@ -273,7 +275,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <li><strong>样本量小、口径不可混用</strong>：24 题离线逻辑回归与 6 题真实抽检是两套口径、不可相减；9 题历史基线更旧，同样不可比；不写「准确率 XX%」，不外推为真实成功率。</li>
 <li><strong>检索不是真语义</strong>：默认词面匹配；TF-IDF 是字符 bigram，不是同义词级语义；向量模式需额外依赖与模型下载。</li>
 <li><strong>拒答是流程约束，不是独立分类器</strong>：靠提示词限定 + 评测集中的拒答统计；不支持多轮上下文，PDF 导入只生成待人工核定的草稿，教材第三章缺正文。</li>
-<li><strong>无商业用户、外部反馈为空</strong>：内置语料来自作者逐页拍摄整理的《教育测量与评价》，只保留结构化文本、不含原书扫描图；外部用户目前只有作者本人，<a href="https://github.com/huiren789/exam-rag/blob/main/examples/user_feedback.md"><code>examples/user_feedback.md</code></a> 为真实反馈预留了采集模板，未收集前不写第三方结论。</li>
+<li><strong>无商业用户、外部反馈为 4 人小规模定性访谈</strong>：内置语料来自作者逐页拍摄整理的《教育测量与评价》，只保留结构化文本、不含原书扫描图。已收集 4 位同学的真实试用反馈（转述、无截图、无对照实验），其中 2 位形成深度使用：一位用 17 天，发现本工具与生成式 AI 对同一知识点答案冲突、翻书核实后确认 AI 有错漏；另一位无指导地走出「找题 → 想考点 → 查证 → 结合题目作答」工作流。另有 1 位用了 6 天、打开不到 5 次，1 位指出原文"不够精简"。定性访谈不写百分比，详见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/user_feedback.md"><code>examples/user_feedback.md</code></a>。</li>
 <li><strong>用户调研材料为事后回顾整理</strong>：家教经历没有当时的访谈稿或分数记录，素材来自事后口述回忆，已如实标注，不补造数据。</li>
 <li><strong>Demo 视频是真实操作录屏，无剪辑拼接</strong>：画面由浏览器真实点击与输入录成（60 秒），字幕为录制时叠加的说明；背景音乐为 Mixkit 曲库流行曲「Feeling Happy」（Ahjay Stelino），依 <a href="https://mixkit.co/license/modal/musicFree/">Stock Music Free License</a> 使用——可商用、无需署名，音乐经降音量与低通处理以免盖过画面。视频走的是演示数据，不冒充真实接口运行结果。</li>
 </ol>
