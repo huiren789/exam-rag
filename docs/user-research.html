@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ExamRAG 用户调研：四位真实用户反馈——17 天留存、抓出 AI 错误、自发工作流、方案被否。定位从「复习工具」收敛为「不确定知识点的查证工具」。">
+<meta name="description" content="ExamRAG 用户调研：四位真实用户走出四条不同的路——拿它抓出 AI 错误、自发工作流、否掉功能方案、指出不够精简。定位从「复习工具」收敛为「不确定知识点的查证工具」。">
 <title>用户调研 · ExamRAG 作品集</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='36' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EE%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ExamRAG 作品集">
 <meta property="og:title" content="用户调研 · ExamRAG 作品集">
-<meta property="og:description" content="四位真实用户反馈：17 天留存、抓出 AI 错误、自发工作流、方案被否。定位从「复习工具」收敛为「不确定知识点的查证工具」。">
+<meta property="og:description" content="四位真实用户走出四条不同的路：抓出 AI 错误、自发工作流、否掉方案、指出不够精简。定位从「复习工具」收敛为「不确定知识点的查证工具」。">
 <meta property="og:image" content="https://huiren789.github.io/exam-rag/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -49,12 +49,12 @@ border-radius:14px;padding:26px 28px;margin:0 0 18px}
 text-transform:uppercase;margin:0 0 8px}
 .hero-main{font-size:21px;font-weight:600;line-height:1.5;margin:0 0 18px;color:#0f172a}
 .hero-main strong{color:var(--accent-dark)}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 16px}
-.stats div{flex:1;min-width:110px;background:#fff;border:1px solid #dbeafe;border-radius:10px;
-padding:12px 14px;text-align:center}
-.stats b{display:block;font-size:30px;line-height:1.1;color:var(--accent-dark)}
-.stats span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
-.hero-line{font-size:15px;margin:0;color:#334155}
+.hero-sub{font-size:15px;margin:0 0 14px;color:#334155}
+.evidence-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0 0}
+.evidence-grid div{background:#fff;border:1px solid #dbeafe;border-radius:10px;padding:13px 15px}
+.evidence-grid b{display:inline-block;font-size:12px;color:var(--accent-dark);background:#eff6ff;
+padding:2px 8px;border-radius:6px;margin-bottom:6px}
+.evidence-grid span{display:block;font-size:13.5px;color:#334155;line-height:1.6}
 .note{font-size:13px;color:var(--muted);margin:10px 0 0}
 .warn{margin:20px 0;padding:14px 18px;background:#fff7ed;border:1px solid #fed7aa;
 border-left:4px solid #ea580c;border-radius:8px;color:#7c2d12;font-size:14px}
@@ -71,7 +71,7 @@ li{margin:6px 0}
 hr{border:0;border-top:1px solid var(--line);margin:32px 0}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40px}
 @media(max-width:720px){.paper{padding:24px 18px}h1{font-size:24px}main{margin-top:20px}
-.hero{padding:20px 18px}.hero-main{font-size:18px}}
+.hero{padding:20px 18px}.hero-main{font-size:18px}.evidence-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -86,12 +86,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <div class="hero">
 <p class="hero-kicker">核心结论 · 先看这里</p>
 <p class="hero-main">它不是「复习工具」，而是<strong>不确定知识点的查证工具</strong>——给依据，不给答案；不猜重点，不做通用问答。</p>
-<div class="stats">
-<div><b>4</b><span>位同学访谈</span></div>
-<div><b>2</b><span>位深度使用</span></div>
-<div><b>17</b><span>天最长留存</span></div>
+<p class="hero-sub">四位同学试用，四个人走出了四条不同的路，没有一条是「觉得挺好用」：</p>
+<div class="evidence-grid">
+<div><b>17 天 · 抓错</b><span>用得最久的那位，拿它核对出生成式 AI 的知识点错误，翻书确认后改掉答案，此后形成固定抽查习惯。</span></div>
+<div><b>自发 · 工作流</b><span>没人指导，自己走出「找题 → 想考点 → 记不清再查 → 自己作答、不抄」的完整路径，带人也这么带。</span></div>
+<div><b>否决 · 方案</b><span>认真否掉我提的「自动标出老师讲了 3 次以上」，并给出三条理由——比十句「挺好的」值钱。</span></div>
+<div><b>边界 · 不够精简</b><span>指出原文能查到、但「该抽象的东西还是抽象」，第一次把原文路线的代价点出来。</span></div>
 </div>
-<p class="hero-line">一位用了 17 天，还拿它<strong>抓出过生成式 AI 的知识点错误</strong>；一位没经指导自己走出了完整查证工作流；一位认真否掉了我提的功能方案；一位指出原文「不够精简」。这些不是满意度评分，是<strong>真实行为</strong>。</p>
 </div>
 <p class="note">材料性质：2026-12-01 对四位同学（小A / 小B / 小C / 小V，已确认互不重复）的试用访谈，原话均为转述、非聊天截图、无对照实验，属<strong>定性材料</strong>，不写百分比、不写「验证通过」。逐条原始记录见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/user_feedback.md"><code>examples/user_feedback.md</code></a>。</p>
 
