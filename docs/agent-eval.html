@@ -93,7 +93,7 @@ color:var(--accent);padding:6px 14px;border-radius:8px;margin-top:8px}
 </div></header>
 <main><article class="paper">
 <h1>Agent 评测体系 · 可交互解读</h1>
-<p>以 ExamRAG 单步检索链路为例：把答案可信拆成命中、拒答、溯源、取材四类可验收任务，在确定性桩上完成 24 题链路回归，真实模型另做 6 题抽检。本文附指标有效性自检与对照实验，区分质量信号与契约检查。<a href="assets/agent-eval-report.pdf">下载报告 PDF</a></p>
+<p>以 ExamRAG 单步检索链路为例：将答案可信拆分为命中、拒答、溯源、取材四类可验收任务，在确定性桩上完成 24 题链路回归，并以真实 API 抽检 6 题。指标按质量信号、覆盖检查、契约一致性三层呈现。<a href="assets/agent-eval-report.pdf">下载报告 PDF</a></p>
 <blockquote><p>范围边界：本文评的是检索链路，不含多步规划与工具编排。设计思路可供同类场景参考，尚未完成跨场景验证。</p></blockquote>
 
 <h2>一、评测体系：维度与约束</h2>
@@ -103,12 +103,12 @@ color:var(--accent);padding:6px 14px;border-radius:8px;margin-top:8px}
 </div>
 <section id="view-four" role="tabpanel" aria-labelledby="tab-four" tabindex="0">
 <div class="cards">
-<div class="card"><h3>① 命中</h3><div class="metric">0.900 <span class="n">hit@1 (10)</span></div><p>有区分度：E09 首位偏离，hit@3 为 1.000(10)。95% 区间 [0.596, 0.982]。</p></div>
-<div class="card"><h3>② 拒答</h3><div class="metric">1.000 <span class="n">(6)</span></div><p>误拒率 0.000(18)。E11 拒答后仍引用依据，属待修格式问题。</p></div>
-<div class="card"><h3>③ 溯源</h3><div class="metric">1.000 <span class="n">(4)</span></div><p><span class="bad">区分度不足</span> 关键词为标注时预置，属同源校验。不引入模型评分。</p></div>
-<div class="card"><h3>④ 取材</h3><div class="metric">0.750 <span class="n">首位掌握级 (4)</span></div><p>严格口径；原汇总「top3 含掌握级」为 1.000(4)，验收过松。</p></div>
+<div class="card"><h3>① 命中</h3><div class="metric">0.900 <span class="n">hit@1 (10)</span></div><p>质量信号：E09 首位偏离，hit@3 为 1.000(10)。95% 区间 [0.596, 0.982]。</p></div>
+<div class="card"><h3>② 拒答</h3><div class="metric">1.000 <span class="n">(6)</span></div><p>质量信号：误拒率 0.000(18)。E11 的输出格式问题见第四节。</p></div>
+<div class="card"><h3>③ 溯源</h3><div class="metric">1.000 <span class="n">(4)</span></div><p><span class="tag gray">契约一致性</span> 关键词为标注时预置，不纳入能力结论。</p></div>
+<div class="card"><h3>④ 取材</h3><div class="metric">0.750 <span class="n">首位掌握级 (4)</span></div><p>质量信号；「top3 含掌握级」为 1.000(4)，属契约一致性记录。</p></div>
 </div>
-<p><strong>设计约束</strong>：标注仅依据教材且先于生成 · 不引入模型评分 · 原始输出逐条留存（失败用例不删） · 所有数字带样本量。<strong>三套口径</strong>：离线 24 题（桩，只评链路）／真实抽检 6 题／历史基线 9 题，不可相减、不可外推。</p>
+<p><strong>设计约束</strong>：标注仅依据教材且先于生成 · 不引入模型评分 · 原始输出逐条留存 · 所有数字带样本量。<strong>三套口径</strong>：离线 24 题（桩，只评链路）／真实抽检 6 题（真实 API）／历史基线 9 题，不可相减、不可外推。</p>
 </section>
 <section id="view-extra" role="tabpanel" aria-labelledby="tab-extra" tabindex="0" hidden>
 <div class="cards">
@@ -127,23 +127,20 @@ color:var(--accent);padding:6px 14px;border-radius:8px;margin-top:8px}
 <p class="note">验收条件达成率只说明用例满足自身判定条件，不反映 hit@1 0.900(10) 与取材首位 0.750(4) 呈现的退化；退化样本单列为 Bad Case。</p>
 </section>
 
-<h2>二、指标有效性自检</h2>
-<p>对每个指标问同一个问题：系统变差时，这个数字会不会掉？不会掉的不承载质量信息。</p>
+<h2>二、指标分层与敏感性</h2>
+<p>按指标对质量变化的响应程度分层，区分质量信号与格式核对项。</p>
 <div class="table-scroll"><table>
-<thead><tr><th>指标</th><th>会不会掉</th><th>依据</th></tr></thead>
+<thead><tr><th>层级</th><th>指标</th><th>敏感性依据</th></tr></thead>
 <tbody>
-<tr><td>hit@1 / MRR</td><td class="good">会</td><td>E09 首位偏离直接拉低两项</td></tr>
-<tr><td>拒答准确率 / 误拒率</td><td class="good">会</td><td>判定为实拒与应拒是否一致</td></tr>
-<tr><td>取材首位掌握级</td><td class="good">会</td><td>E24 未达首位，关掉加权降至 0.250</td></tr>
-<tr><td>依据块正确率</td><td class="bad">不会</td><td>桩输出标签取自检索首位，必然命中；换错误块后判定仍为真</td></tr>
-<tr><td>依据句关键词命中</td><td class="bad">几乎不会</td><td>关键词标注时即取自教材原句，同源校验</td></tr>
-<tr><td>取材 top3 含掌握级</td><td class="bad">弱</td><td>E24 前两块为理解级仍判达标</td></tr>
+<tr><td>质量信号</td><td>hit@1、MRR、拒答准确率／误拒率、取材首位掌握级</td><td>E09 首位偏离使 hit@1 降至 0.900、MRR 降至 0.933；E24 首位为理解级使取材首位指标为 0.750</td></tr>
+<tr><td>覆盖检查</td><td>hit@3</td><td>验收线等于检索 top_k，区分度有限</td></tr>
+<tr><td>契约一致性</td><td>依据块正确率、依据句关键词命中、取材 top3 含掌握级</td><td>在确定性桩分支下不产生区分度，仅用于核对输出格式约定</td></tr>
 </tbody>
 </table></div>
-<p>具备区分度的是 hit@1、MRR、拒答组与取材首位掌握级。后三项改作契约一致性记录，不作能力结论。</p>
+<p>契约类指标的恒定性已验证：以三个错误资料块替换 E01 的检索结果后，依据块标签判定仍为真；取材「top3 含掌握级」在 E24 前两块均为理解级时仍判达标。该类数字不与质量信号并列解读。</p>
 
 <h2>三、对照实验：掌握度加权的贡献</h2>
-<p>对四个种子词关掉掌握度权重重跑检索：首位掌握级由 <strong>0.750（3/4）</strong> 降至 <strong>0.250（1/4）</strong>，四组 top3 全部变化。说明加权确实推高取材等级，但未解决项目区分度问题。</p>
+<p>对四个种子词关闭掌握度权重重跑检索：首位掌握级由 <strong>0.750（3/4）</strong> 降至 <strong>0.250（1/4）</strong>，四组 top3 全部变化。加权提升了取材等级，但未解决项目区分度问题。复现方式：<code>retrieval.retrieve(q, chunks, top_k=3, weighted=False)</code> 与 <code>service.prepare_exam(q, chunks, top_k=3)</code> 对同一组种子词分别取首位等级。</p>
 <div class="table-scroll"><table>
 <thead><tr><th>种子词</th><th>加权首位</th><th>不加权首位</th></tr></thead>
 <tbody>
@@ -154,24 +151,22 @@ color:var(--accent);padding:6px 14px;border-radius:8px;margin-top:8px}
 </tbody>
 </table></div>
 
-<h2>四、真实输出原文</h2>
-<div class="quote"><strong>E01｜命中通过</strong><br>「难度是指测验试题或测量项目的难易程度，用符号 P 表示，通常指得分率…… 依据【掌握·难度的定义】。」答案与依据块一致。</div>
-<div class="quote"><strong>E11｜拒答通过但格式待修</strong><br>「资料中未提及。课程资料仅说明了期末考试属于终结性测验的一种，但未涉及具体报名截止日期。依据【了解·按实施时机分类】和【了解·学业成就测验】。」拒答后仍引用无关依据块。</div>
-<div class="quote"><strong>E21 / E23｜取材达标但生成截断</strong><br>E21 止于「等值性系数是同一时间连续实施两个平行测验的相关系数，仅反映内容取」；E23 止于「复习题2：」。要求三题，实际得到一题完整与一题半截，受 <code>max_tokens=128</code> 限制。</div>
+<h2>四、真实输出摘录</h2>
+<div class="quote"><strong>E11｜拒答判定通过，输出格式待修</strong><br>「资料中未提及。课程资料仅说明了期末考试属于终结性测验的一种，但未涉及具体报名截止日期。依据【了解·按实施时机分类】和【了解·学业成就测验】。」拒答后仍引用两个无关依据块。</div>
+<div class="quote"><strong>E21 / E23｜取材达标，生成截断</strong><br>E21 止于「等值性系数是同一时间连续实施两个平行测验的相关系数，仅反映内容取」；E23 止于「复习题2：」。要求三题，得到一道完整题与一道截断题，受 <code>max_tokens=128</code> 限制。</div>
 
 <h2>五、Bad Case 与边界</h2>
 <div class="filters" role="group" aria-label="筛选 Bad Case">
 <button type="button" class="active" data-filter="all">全部</button>
 <button type="button" data-filter="retrieval">检索退化</button>
-<button type="button" data-filter="timeout">超时与生成</button>
+<button type="button" data-filter="timeout">系统超时</button>
 <button type="button" data-filter="feedback">用户反馈</button>
 </div>
 <div id="case-list">
 <div class="case" data-kind="retrieval"><h3>E09 · 测验的难度会影响什么 <span class="tag">可复算</span></h3><p>首位为「了解·提高测验信度的方法」，期望块排第 3。词面检索切到相邻块，是 hit@1 0.900 与 MRR 0.933 的唯一失分来源。</p></div>
 <div class="case" data-kind="retrieval"><h3>E24 · 项目区分度 <span class="tag">取材假阳性</span></h3><p>top3 为理解、理解、掌握，首位未达掌握级，但「top3 含掌握级」仍判达标。单列为取材假阳性，不计入 hit@1/MRR。</p></div>
-<div class="case" data-kind="timeout"><h3>两次批量超时 <span class="tag gray">定性留档</span></h3><p>24 题真实批量尝试两次，客户端超时参数 90 秒与 180 秒，两次均因服务端 180 秒超时整批退出，未以部分结果替代完整评测。失败运行未留存逐条日志，不参与统计。</p></div>
-<div class="case" data-kind="timeout"><h3>生成截断 <span class="tag gray">定性留档</span></h3><p>真实抽检 E21 / E23 出题输出受 128 token 上限截断，三题要求只完成一题半。属生成层失败，不折算为取材失败。</p></div>
-<div class="case" data-kind="feedback"><h3>用户定性反馈 <span class="tag gray">未量化</span></h3><p>4 人试用访谈：小A 经翻书核实工具与通用大模型的答案冲突；小C 自发形成「找题—回想—查证—自答」工作流；小B 以具体理由否决按出现频次标重点；小V 指出输出不够精简。教材第三章缺正文，原话为转述、无对照实验，不写百分比。</p></div>
+<div class="case" data-kind="timeout"><h3>两次批量超时 <span class="tag gray">定性留档</span></h3><p>24 题真实批量两次因服务端 180 秒超时整批退出，客户端超时参数分别为 90 秒与 180 秒，未以部分结果替代完整评测。失败运行未留存逐条日志，仅作定性记录。</p></div>
+<div class="case" data-kind="feedback"><h3>用户定性反馈 <span class="tag gray">未量化</span></h3><p>4 人试用访谈：小A 经翻书核实工具与通用大模型的答案冲突；小C 自发形成「找题—回想—查证—自答」工作流；小B 以具体理由否决按出现频次标重点；小V 指出输出不够精简。教材第三章缺正文，反馈为定性记录，不作量化表述。</p></div>
 </div>
 <p class="note">边界：真实抽检 6 题中拒答 1 题、命中 2 题，点数估计无统计意义；取材等级由日志标签前缀还原，与汇总行属同源校验；历史 9 题基线不可比。95% 区间见报告 PDF。</p>
 
@@ -183,7 +178,7 @@ python -m examrag.evaluate --cases examples/eval_cases_legacy9.json --mode lexic
 
 <h2>七、证据与边界</h2>
 <ul>
-<li>逐条日志：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/eval_run_offline.txt">eval_run_offline.txt</a>（24 题）、<a href="https://github.com/huiren789/exam-rag/blob/main/examples/eval_run_real.txt">eval_run_real.txt</a>（6 题，含输出原文）；用例定义：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/eval_cases.json">eval_cases.json</a></li>
+<li>逐条日志：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/eval_run_offline.txt">eval_run_offline.txt</a>（24 题）、<a href="https://github.com/huiren789/exam-rag/blob/main/examples/eval_run_real.txt">eval_run_real.txt</a>（6 题，含输出原文）；接口调用记录：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/real_run.txt">real_run.txt</a>；用例定义：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/eval_cases.json">eval_cases.json</a></li>
 <li>逐条复算表：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/calc_table.md">calc_table.md</a>；原始评测报告：<a href="eval-report.html">eval-report.html</a>；报告 PDF：<a href="assets/agent-eval-report.pdf">agent-eval-report.pdf</a></li>
 <li>语料 SHA256：<code>7020628720e6a34a87fcbd50c7bae9c0d7fa8266f83d962817907b48c51123b0</code></li>
 <li>本页为方法解读，不替代原始报告；逐条判定与指标定义以上述日志和复算表为准。</li>

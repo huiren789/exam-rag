@@ -61,7 +61,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <body>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="index.html">ExamRAG <span>· 作品集</span></a>
-<nav><a href="index.html">首页</a><a href="prd.html">PRD</a><a href="eval-report.html" class="active">评测报告</a><a href="agent-eval.html">评测体系</a><a href="user-research.html">用户调研</a><a href="competitor-analysis.html">竞品分析</a><a href="design-tools.html">工具能力</a><a href="prototype/index.html">可交互原型</a></nav>
+<nav><a href="index.html">首页</a><a href="studio/index.html">Studio 演示</a><a href="prd.html">PRD</a><a href="eval-report.html" class="active">评测报告</a><a href="agent-eval.html">评测体系</a><a href="user-research.html">用户调研</a><a href="competitor-analysis.html">竞品分析</a><a href="design-tools.html">工具能力</a><a href="prototype/index.html">可交互原型</a></nav>
 </div></header>
 <main><article class="paper"><h1>ExamRAG 四维评测报告（v0.8.0）</h1>
 <p>日期：2026-11-29 · 语料：<code>data/material.txt</code>（SHA256 <code>7020628720e6a34a87fcbd50c7bae9c0d7fa8266f83d962817907b48c51123b0</code>）</p>
@@ -89,7 +89,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <td>v2 四维真实抽检</td>
 <td style="text-align: right;">6 题（命中 2 / 拒答 1 / 溯源 1 / 出题 2）</td>
 <td>定量抽检：验证真实模型回答是否遵守拒答与依据格式</td>
-<td>硅基流动 <code>Qwen/Qwen3-8B</code>，<code>max_tokens=128</code>，超时 180 秒</td>
+<td>真实 API，<code>max_tokens=128</code>；接口调用记录见 <a href="real_run.txt"><code>real_run.txt</code></a></td>
 </tr>
 <tr>
 <td>v1 历史检索基线</td>
