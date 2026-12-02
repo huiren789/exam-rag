@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://huiren789.github.io/exam-rag/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://huiren789.github.io/exam-rag/">
+<meta property="og:url" content="https://huiren789.github.io/exam-rag/index.html">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--accent:#2563eb;--accent-dark:#1d4ed8;--ink:#1e293b;--muted:#64748b;
@@ -61,7 +61,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <body>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="index.html">ExamRAG <span>· 作品集</span></a>
-<nav><a href="index.html" class="active">首页</a><a href="prd.html">PRD</a><a href="eval-report.html">评测报告</a><a href="user-research.html">用户调研</a><a href="competitor-analysis.html">竞品分析</a><a href="design-tools.html">工具能力</a><a href="prototype/index.html">可交互原型</a></nav>
+<nav><a href="index.html" class="active">首页</a><a href="prd.html">PRD</a><a href="eval-report.html">评测报告</a><a href="agent-eval.html">评测体系</a><a href="user-research.html">用户调研</a><a href="competitor-analysis.html">竞品分析</a><a href="design-tools.html">工具能力</a><a href="prototype/index.html">可交互原型</a></nav>
 </div></header>
 <main><article class="paper"><h1>ExamRAG · 作品集首页</h1>
 <p>ExamRAG 是一个从真实问题出发、独立完成设计、开发与验证的 AI 应用产品。本作品集按「结论 → 证据 → 限制」的顺序呈现其设计、验证与边界。本人定位为完成过 AI 应用产品的通用产品候选人，不限定行业方向。</p>
@@ -90,6 +90,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <td><strong>四维评测报告</strong></td>
 <td>24 题离线 + 6 题抽检，数字带样本量，失败记录公开</td>
 <td><a href="https://huiren789.github.io/exam-rag/eval-report.html">打开评测报告</a></td>
+</tr>
+<tr>
+<td><strong>评测体系解读 Demo</strong></td>
+<td>四维指标 + 三项复算 + 失败留档，可点可核查</td>
+<td><a href="https://huiren789.github.io/exam-rag/agent-eval.html">打开 Demo</a></td>
 </tr>
 <tr>
 <td><strong>用户调研证据</strong></td>
@@ -124,7 +129,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <hr>
 <h2>核心信息：定位、成品与证据</h2>
 <p><strong>一句话定位</strong>：课程复习时，每个答案都能翻回教材原文核对。</p>
-<p><strong>在线演示（免密钥、免登录）</strong>：<a href="https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R">打开 Demo</a> · <a href="https://huiren789.github.io/exam-rag/prototype/">三页界面原型</a> · <a href="https://huiren789.github.io/exam-rag/assets/demo-walkthrough.webm">▶ 60 秒 Demo 视频（真实操作录屏）</a></p>
+<p><strong>在线演示（免密钥、免登录）</strong>：<a href="https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R">打开 Demo</a> · <a href="https://huiren789.github.io/exam-rag/prototype/">三页界面原型</a> · <a href="https://huiren789.github.io/exam-rag/agent-eval.html">评测体系解读 Demo</a> · <a href="https://huiren789.github.io/exam-rag/assets/demo-walkthrough.webm">▶ 60 秒 Demo 视频（真实操作录屏）</a></p>
 <p><strong>真实用户证据</strong>——另一位同学用 17 天后，在复习中发现本工具与生成式 AI 对同一知识点的答案冲突，点溯源翻到第几章、翻书核实后确认是 AI 有错漏，此后自发形成抽题核对习惯。该行为表明用户将其用于识别生成式 AI 的答案错误；详见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/user_feedback.md"><code>examples/user_feedback.md</code></a>（4 人访谈 / 2 人深度使用，定性非统计）。</p>
 <p><strong>评测报告摘要</strong>——以具体样本集验证产品判断，并公开失败记录：</p>
 <table>
@@ -225,6 +230,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <td>5</td>
 <td><a href="prd.html"><code>PRD.md</code></a></td>
 <td><strong>推进能力</strong>：把问题、非目标、功能优先级、验收标准、风险边界写成可评审的完整文档</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="agent-eval.html"><code>docs/agent-eval.html</code></a> · <a href="https://huiren789.github.io/exam-rag/agent-eval.html">在线打开</a></td>
+<td><strong>方法可迁移</strong>：把评测口径做成可交互解读，公开复算过程与失败记录</td>
 </tr>
 </tbody>
 </table>

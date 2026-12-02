@@ -96,6 +96,7 @@ NAV_ITEMS = [
     ("index.html", "首页"),
     ("prd.html", "PRD"),
     ("eval-report.html", "评测报告"),
+    ("agent-eval.html", "评测体系"),
     ("user-research.html", "用户调研"),
     ("competitor-analysis.html", "竞品分析"),
     ("design-tools.html", "工具能力"),
@@ -141,6 +142,16 @@ def build_page(src: str, out: str, title: str) -> None:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="ExamRAG 作品集：{title}。检索溯源 + 无依据拒答的 AI 应用产品，公开 PRD、评测与失败记录。">
 <title>{title} · ExamRAG 作品集</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='36' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EE%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ExamRAG 作品集">
+<meta property="og:title" content="{title} · ExamRAG 作品集">
+<meta property="og:description" content="ExamRAG 作品集：{title}。检索溯源 + 无依据拒答的 AI 应用产品，公开 PRD、评测与失败记录。">
+<meta property="og:image" content="https://huiren789.github.io/exam-rag/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://huiren789.github.io/exam-rag/{out}">
+<meta name="twitter:card" content="summary_large_image">
 <style>{CSS}</style>
 </head>
 <body>
