@@ -55,7 +55,7 @@
 # 24 题离线确定性评测
 python -m examrag.evaluate --mode lexical --extended --ask offline --log examples/eval_run_offline.txt
 
-# 6 题真实抽检（需要 SILICONFLOW_API_KEY）
+# 6 题真实抽检（需配置模型服务凭据，通过环境变量注入）
 python -m examrag.evaluate --cases examples/eval_cases_real6.json --mode lexical --extended \
   --ask real --max-tokens 128 --log examples/eval_run_real.txt
 
