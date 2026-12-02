@@ -11,7 +11,7 @@ ExamRAG 是一个从真实问题出发、独立完成设计、开发与验证的
 | **作品集首页**（本页） | 定位、成品与可核查证据 | [打开首页](https://huiren789.github.io/exam-rag/) |
 | **PRD 产品需求文档** | 问题、非目标、功能优先级、验收标准、风险边界 | [打开 PRD](https://huiren789.github.io/exam-rag/prd.html) |
 | **四维评测报告** | 24 题离线 + 6 题抽检，数字带样本量，失败记录公开 | [打开评测报告](https://huiren789.github.io/exam-rag/eval-report.html) |
-| **评测体系解读 Demo** | 四维指标 + 三项复算 + 失败留档，可点可核查 | [打开 Demo](https://huiren789.github.io/exam-rag/agent-eval.html) |
+| **评测体系解读 Demo** | 四维指标 + 三项复算 + 失败留档，可点可核查 | [打开 Demo](https://huiren789.github.io/exam-rag/agent-eval.html) · [下载报告 PDF](https://huiren789.github.io/exam-rag/assets/agent-eval-report.pdf) |
 | **用户调研证据** | 家教经历里提炼的诊断方法，及如何迁移成产品判断 | [打开用户调研](https://huiren789.github.io/exam-rag/user-research.html) |
 | **竞品分析** | 五维框架对照同类产品，核心差异点与可迁移性 | [打开竞品分析](https://huiren789.github.io/exam-rag/competitor-analysis.html) |
 | **工具能力证据** | Figma 三页高保真交互演示与 Xmind 三层功能脑图，含可下载源文件与逐条核验清单 | [打开证据页](https://huiren789.github.io/exam-rag/design-tools.html) |
@@ -26,7 +26,7 @@ ExamRAG 是一个从真实问题出发、独立完成设计、开发与验证的
 
 **一句话定位**：课程复习时，每个答案都能翻回教材原文核对。
 
-**在线演示（免密钥、免登录）**：[打开 Demo](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R) · [三页界面原型](https://huiren789.github.io/exam-rag/prototype/) · [评测体系解读 Demo](https://huiren789.github.io/exam-rag/agent-eval.html) · [▶ 60 秒 Demo 视频（真实操作录屏）](https://huiren789.github.io/exam-rag/assets/demo-walkthrough.webm)
+**在线演示（免密钥、免登录）**：[打开 Demo](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R) · [三页界面原型](https://huiren789.github.io/exam-rag/prototype/) · [评测体系解读 Demo](https://huiren789.github.io/exam-rag/agent-eval.html) · [评测体系报告 PDF](https://huiren789.github.io/exam-rag/assets/agent-eval-report.pdf) · [▶ 60 秒 Demo 视频（真实操作录屏）](https://huiren789.github.io/exam-rag/assets/demo-walkthrough.webm)
 
 **真实用户证据**——另一位同学用 17 天后，在复习中发现本工具与生成式 AI 对同一知识点的答案冲突，点溯源翻到第几章、翻书核实后确认是 AI 有错漏，此后自发形成抽题核对习惯。该行为表明用户将其用于识别生成式 AI 的答案错误；详见 [`examples/user_feedback.md`](examples/user_feedback.md)（4 人访谈 / 2 人深度使用，定性非统计）。
 
@@ -43,9 +43,9 @@ ExamRAG 是一个从真实问题出发、独立完成设计、开发与验证的
 | 依据句可回溯率 | 1.000（4） | 1.000（1） |
 | 出题等级达标率 | 1.000（4） | 1.000（2） |
 
-**样本量与短板必须一起看**：真实抽检只有 6 题、其中拒答仅 1 题，**不能据此宣称能力可靠**；24 题真实批量曾两次遇到服务商 180 秒超时，脚本按设计整批失败退出，没有留下半截结果冒充成功。原始输出逐条公开于 [`examples/eval_report.md`](examples/eval_report.md)。
+**样本量与短板必须一起看**：真实抽检只有 6 题、其中拒答仅 1 题，**不能据此宣称能力可靠**；24 题真实批量曾两次遇到服务商 180 秒超时，脚本按设计整批失败退出，未以部分结果替代完整评测。原始输出逐条公开于 [`examples/eval_report.md`](examples/eval_report.md)。
 
-> **能力声明**：这套「检索溯源 + 无依据拒答」的设计，可迁移到任何需要 AI 答案可核查的场景。
+> **能力声明**：这套「检索溯源 + 无依据拒答」的设计，可迁移到需要答案可核查的场景。
 
 ---
 
@@ -65,7 +65,7 @@ ExamRAG 是一个从真实问题出发、独立完成设计、开发与验证的
 
 ---
 
-## 五件交付物：每件证明什么
+## 六件交付物：每件证明什么
 
 | # | 交付物 | 证明什么 |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ ExamRAG 是一个从真实问题出发、独立完成设计、开发与验证的
 | 3 | [`prototype/index.html`](prototype/index.html) · [在线预览](https://huiren789.github.io/exam-rag/prototype/) | **方案表达**：三页可交互高保真原型，能输入、能看到出处、能看到拒答 |
 | 4 | [`examples/eval_report.md`](examples/eval_report.md) | **数据意识**：用具体样本集上的具体指标验证取舍，公开失败记录与口径边界 |
 | 5 | [`PRD.md`](PRD.md) | **推进能力**：把问题、非目标、功能优先级、验收标准、风险边界写成可评审的完整文档 |
-| 6 | [`docs/agent-eval.html`](agent-eval.html) · [在线打开](https://huiren789.github.io/exam-rag/agent-eval.html) | **方法可迁移**：把评测口径做成可交互解读，公开复算过程与失败记录 |
+| 6 | [`docs/agent-eval.html`](agent-eval.html) · [在线打开](https://huiren789.github.io/exam-rag/agent-eval.html) · [报告 PDF](https://huiren789.github.io/exam-rag/assets/agent-eval-report.pdf) | **方法可迁移**：把评测口径做成可交互解读，公开复算过程与失败记录 |
 
 **支撑事实**：GitHub 最新 release 为 **v0.8.0**（[发布说明](https://github.com/huiren789/exam-rag/releases/tag/v0.8.0)）；112 个带标签资料块 + 6 行章节标题；107 个离线测试全绿（[`tests/`](tests/) · [CI](.github/workflows/tests.yml)，`python -m unittest discover -s tests -q`）；4 轮迭代日志见 [`examples/iteration_log.md`](examples/iteration_log.md)。
 

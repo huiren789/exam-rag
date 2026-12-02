@@ -88,8 +88,8 @@ color:var(--accent);padding:6px 14px;border-radius:8px;margin-top:8px}
 </div></header>
 <main><article class="paper">
 <h1>Agent 评测体系 · 可交互解读</h1>
-<p>以 ExamRAG 24 题四维评测为例：把「AI 答案可信」拆成四类可验收任务，用人工标注先于生成的 24 题小样本逐条验证，公开复算过程与失败记录。所有数字带样本量，三套口径不混算。</p>
-<blockquote><p>方法可迁移：维度化验收 → 逐条复算 → 失败留档，可迁移到客服问答、企业知识库等任何需要 AI 答案可核查的场景。</p></blockquote>
+<p>以 ExamRAG 24 题四维评测为例：把「AI 答案可信」拆成四类可验收任务，用人工标注先于生成的 24 题小样本逐条验证，公开复算过程与失败记录。所有数字带样本量，三套口径不混算。<a href="assets/agent-eval-report.pdf">下载报告 PDF</a></p>
+<blockquote><p>方法可迁移：维度化验收 → 逐条复算 → 失败留档，可迁移到客服问答、企业知识库等需要答案可核查的场景。</p></blockquote>
 
 <h2>一、评测体系：评什么、怎么防自评</h2>
 <div class="tabs" role="tablist">
@@ -101,16 +101,16 @@ color:var(--accent);padding:6px 14px;border-radius:8px;margin-top:8px}
 <div class="card"><h3>① 命中</h3><div class="metric">0.900 <span class="n">hit@1 (10)</span></div><p>验收：期望资料块出现在前三块。标注只看教材，先看标注再看输出。</p></div>
 <div class="card"><h3>② 拒答</h3><div class="metric">1.000 <span class="n">(6)</span></div><p>验收：资料外问题输出「资料中未提及」；同时看 18 题误拒率 0.000。</p></div>
 <div class="card"><h3>③ 溯源</h3><div class="metric">1.000 <span class="n">(4)</span></div><p>验收：依据句可指回原文，含标注关键词；不做 LLM-as-judge。</p></div>
-<div class="card"><h3>④ 出题</h3><div class="metric">1.000 <span class="n">(4)</span></div><p>验收：出题优先掌握级块。逐条 levels 未写入日志，逐条判定待补。</p></div>
+<div class="card"><h3>④ 出题</h3><div class="metric">1.000 <span class="n">(4)</span></div><p>验收：出题优先掌握级块。逐条等级字段未写入日志，采用汇总口径 1.000(4)。</p></div>
 </div>
 <p><strong>防自评四约束</strong>：标注先于生成 · 不做 LLM-as-judge · 原始输出逐条留存（失败用例不删） · 所有数字带样本量。</p>
 <p><strong>三套口径</strong>：24 题离线（主）／6 题真实抽检／9 题历史基线。不可相减、不可外推。</p>
 </section>
 <section id="view-extra" role="tabpanel" aria-labelledby="tab-extra" hidden>
 <div class="cards">
-<div class="card"><h3>任务完成率</h3><div class="metric">24/24 <span class="n">1.000 (24)</span></div><p>20/20 可逐条复算通过；4 题出题等级逐条判定待补，引用汇总 1.000(4)。<span class="tag gray">诚实边界</span></p></div>
+<div class="card"><h3>任务完成率</h3><div class="metric">24/24 <span class="n">1.000 (24)</span></div><p>20/20 逐条复算通过；出题 4 题采用汇总口径 1.000(4)。<span class="tag gray">口径边界</span></p></div>
 <div class="card"><h3>拒答归因</h3><div class="metric">6/6 <span class="n">1.000 (6)</span></div><p>资料中不存在 4 · 外部事实 1 · 完全无关 1；误拒 0.000(18)。归因为标注分类，不是统计分布。</p></div>
-<div class="card"><h3>Bad Case 复盘</h3><div class="metric">2 <span class="n">可复算样本</span></div><p>E09、E24：前三块达标但首位偏离；另有一次系统超时与用户反馈留档。</p></div>
+<div class="card"><h3>Bad Case 复盘</h3><div class="metric">2 <span class="n">可复算样本</span></div><p>E09、E24：前三块达标但首位偏离；另有系统超时与用户反馈定性留档。</p></div>
 </div>
 <table>
 <thead><tr><th>归因桶（6 题拒答）</th><th>题数</th><th>题号</th></tr></thead>
@@ -120,7 +120,7 @@ color:var(--accent);padding:6px 14px;border-radius:8px;margin-top:8px}
 <tr><td>与课程资料完全无关</td><td>1</td><td>E15</td></tr>
 </tbody>
 </table>
-<p class="note">任务完成率只说明验收条件达成，不覆盖 hit@1 0.900(10) 与 MRR 0.933(10) 反映的排名退化；退化样本单列 Bad Case，不从完成率里扣分。</p>
+<p class="note">任务完成率只说明验收条件达成，不反映 hit@1 0.900(10) 与 MRR 0.933(10) 呈现的排名退化；退化样本单列 Bad Case，不从完成率里扣分。</p>
 </section>
 
 <h2>二、核心指标（点击展开口径）</h2>
@@ -132,7 +132,7 @@ color:var(--accent);padding:6px 14px;border-radius:8px;margin-top:8px}
 <details><summary>误拒率 · 0.000（18）</summary><p>分母为 24 − 6 = 18 题非拒答用例，0 题被错误拒答。</p></details>
 <details><summary>依据块正确率 · 1.000（4）</summary><p>4 题溯源任务中依据标签正确 4 题。</p></details>
 <details><summary>依据句可回溯率 · 1.000（4）</summary><p>4 题溯源任务中依据句含标注关键词 4 题。</p></details>
-<details><summary>出题等级达标率 · 1.000（4）</summary><p>4 题出题任务汇总达标；逐条 levels 未写入日志，逐条判定待补。</p></details>
+<details><summary>出题等级达标率 · 1.000（4）</summary><p>4 题出题任务汇总达标；逐条等级字段未写入日志，采用汇总口径。</p></details>
 </div>
 
 <h2>三、Bad Case 复盘</h2>
@@ -145,8 +145,8 @@ color:var(--accent);padding:6px 14px;border-radius:8px;margin-top:8px}
 <div id="case-list">
 <div class="case" data-kind="retrieval"><h3>E09 · 测验的难度会影响什么 <span class="tag">可复算</span></h3><p>期望块：掌握·难度值的科学校正、掌握·难度值范围及分布。实际首位：了解·提高测验信度的方法。命中排名 3，前三块达标但答案落相邻块。</p><p>归因：词面检索把「难度会影响什么」切到信度块；这是 hit@3 达标、hit@1 未达标的典型退化。</p></div>
 <div class="case" data-kind="retrieval"><h3>E24 · 项目区分度 <span class="tag">可复算</span></h3><p>期望块：掌握·区分度计算方法的选择、掌握·分组计算法、掌握·积差相关法。实际首位：理解·项目区分度与难度的关系。命中排名 3。</p><p>归因：出题等级达标与命中块正确是两件事，单看等级达标会漏掉这类边界样本。</p></div>
-<div class="case" data-kind="timeout"><h3>两次 180 秒超时 <span class="tag gray">定性留档</span></h3><p>24 题真实批量两次超时：max_tokens=512/256、90/180 秒；脚本整批失败退出，没有留下半截结果冒充成功。</p><p>来源：评测报告与已知记录，定性记录，未量化，不参与统计。</p></div>
-<div class="case" data-kind="feedback"><h3>用户定性反馈 <span class="tag gray">未量化</span></h3><p>小A「不够精简」；小B 否决按频次标重点；小V「只适合便捷查询」；教材第三章缺正文。</p><p>来源：用户反馈与已知边界，定性记录，未量化，不参与统计。</p></div>
+<div class="case" data-kind="timeout"><h3>两次 180 秒超时 <span class="tag gray">定性留档</span></h3><p>24 题真实批量两次超时：max_tokens=512/256、90/180 秒；脚本整批失败退出，未以部分结果替代完整评测。</p><p>来源：评测报告与已知记录，定性记录，未量化，不参与统计。</p></div>
+<div class="case" data-kind="feedback"><h3>用户定性反馈 <span class="tag gray">未量化</span></h3><p>4 人试用访谈：小A 经翻书核实工具与通用大模型的答案冲突；小C 自发形成「找题—回想—查证—自答」工作流；小B 以具体理由否决按出现频次标重点；小V 指出输出不够精简。教材第三章缺正文。</p><p>原话为转述、无对照实验，定性记录，不写百分比、不下统计结论。</p></div>
 </div>
 
 <h2>四、复现命令</h2>
@@ -158,10 +158,10 @@ python -m examrag.evaluate --cases examples/eval_cases_legacy9.json --mode lexic
 <h2>五、证据与边界</h2>
 <ul>
 <li>逐条原始日志：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/eval_run_offline.txt">examples/eval_run_offline.txt</a>；用例定义：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/eval_cases.json">examples/eval_cases.json</a></li>
-<li>原始四维报告：<a href="eval-report.html">eval-report.html</a>；云端存档：<a href="https://workbuddy.link/p/XIPS5h26vBJ8ZND0mopQAx">ExamRAG 四维评测报告</a></li>
+<li>逐条复算表：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/calc_table.md">examples/calc_table.md</a>；原始四维报告：<a href="eval-report.html">eval-report.html</a>；报告 PDF：<a href="assets/agent-eval-report.pdf">agent-eval-report.pdf</a></li>
 <li>语料 SHA256：<code>7020628720e6a34a87fcbd50c7bae9c0d7fa8266f83d962817907b48c51123b0</code></li>
-<li>口径边界：6 题抽检中拒答仅 1 题，不能据此宣称能力可靠；9 题历史基线不可比；旧快照（89 测试 / 99 块 / 8 Release）已作废。</li>
-<li>本页为方法解读，不替代原始报告；逐条复算明细见仓库 <code>复算表.md</code>。</li>
+<li>口径边界：6 题抽检中拒答仅 1 题，不能据此宣称能力可靠；9 题历史基线不可比；历史版本数据不与本次评测混算。</li>
+<li>本页为方法解读，不替代原始报告；逐条判定与指标定义以上述原始日志和复算表为准。</li>
 </ul>
 </article></main>
 <footer>ExamRAG 作品集 · 数字带样本量 · 失败留档 · 不依赖第三方平台</footer>
@@ -193,8 +193,8 @@ python -m examrag.evaluate --cases examples/eval_cases_legacy9.json --mode lexic
   copy.addEventListener('click',function(){
     var text=document.getElementById('cmds').textContent;
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){copy.textContent='已复制';},function(){copy.textContent='复制失败，请手动选择';});
-    }else{copy.textContent='请手动选择复制';}
+      navigator.clipboard.writeText(text).then(function(){copy.textContent='已复制';},function(){copy.textContent='复制未成功，请手动选择文本';});
+    }else{copy.textContent='请手动选择文本复制';}
   });
 })();
 </script>
