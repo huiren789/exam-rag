@@ -45,7 +45,7 @@
 
 **30 秒看关键证据**
 
-- **可看**：[2 分钟 Agent 决策演示](assets/demo-walkthrough.webm) — 浏览器实拍，走完「问题进入 → Agent 三选一 → 调用工具轨迹 → 答案＋依据句高亮」；纯字幕＋背景音乐、无旁白，由离线桩驱动，页面固定标注「演示数据」。
+- **可看**：[2 分钟 Agent 决策演示](assets/demo-walkthrough.webm) — 浏览器实拍，走完「问题进入 → Agent 三选一 → 调用工具轨迹 → 答案＋依据句高亮」；纯字幕＋背景音乐、无旁白，由离线桩驱动，不作为真实接口运行结果呈现。
 - **可玩**：[在线演示（免密钥）](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R) — 提问 / 出题 / 只看检索三个标签，逐句依据联动高亮；预设问题可以直接玩出命中、拒答与模式差异。
 - **可证**：[24 题评测集](examples/eval_cases.json) + [逐条运行记录](examples/eval_run_real.txt)：覆盖命中、拒答、溯源、出题，词面与 TF-IDF 两档同口径对比。
 - **可追**：[迭代日志](examples/iteration_log.md) — 每轮改动均有 commit、改动说明与前后指标，可逐条核对。

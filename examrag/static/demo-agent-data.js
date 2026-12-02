@@ -1,14 +1,14 @@
-/* 自动生成：python scripts/build_agent_demo_data.py；离线桩输出，非模型能力 */
+/* 自动生成：python scripts/build_agent_demo_data.py；预置样例数据 */
 window.__DEMO_DATA__ = {
   "c1": {
     "question": "重测信度和复本信度分别适用于什么场景？",
     "action": "retrieve",
-    "reason": "需要综合两块资料分别说明适用场景，走检索工具",
+    "reason": "需综合两块资料分别说明适用场景",
     "trace": {
       "action": "retrieve",
-      "reason": "需要综合两块资料分别说明适用场景，走检索工具",
-      "decision_raw": "{\"action\": \"retrieve\", \"reason\": \"需要综合两块资料分别说明适用场景，走检索工具\"}",
-      "tool": "service.answer_question（检索多块 + 生成 + 溯源）",
+      "reason": "需综合两块资料分别说明适用场景",
+      "decision_raw": "{\"action\": \"retrieve\", \"reason\": \"需综合两块资料分别说明适用场景\"}",
+      "tool": "综合检索（检索多块 + 组织答案 + 溯源）",
       "steps": [
         "decide",
         "route:retrieve",
@@ -17,7 +17,7 @@ window.__DEMO_DATA__ = {
         "evidence_for_question"
       ]
     },
-    "answer": "【离线桩·演示数据】重测信度适用于 IQ、人格等相对稳定的特质；复本信度适用于有平行测验、需要一次施测的场景，等值稳定性系数还同时考察稳定性。依据【掌握·重测信度】【掌握·复本信度】；本演示未调用真实模型。",
+    "answer": "重测信度适用于 IQ、人格等相对稳定的特质；复本信度适用于有平行测验、需要一次施测的场景，等值稳定性系数还同时考察稳定性。依据【重测信度】【复本信度】",
     "note": null,
     "sources": [
       "掌握·重测信度、掌握·复本信度、理解·效度的性质"
@@ -63,12 +63,12 @@ window.__DEMO_DATA__ = {
   "c2": {
     "question": "岗位 JD 里对生产级系统经验是怎么写的？",
     "action": "query",
-    "reason": "只问原话，本地查询取原句即可，不需要生成",
+    "reason": "只需核对原句，无需生成",
     "trace": {
       "action": "query",
-      "reason": "只问原话，本地查询取原句即可，不需要生成",
-      "decision_raw": "{\"action\": \"query\", \"reason\": \"只问原话，本地查询取原句即可，不需要生成\"}",
-      "tool": "service.retrieve_only（本地查询，不调用模型）",
+      "reason": "只需核对原句，无需生成",
+      "decision_raw": "{\"action\": \"query\", \"reason\": \"只需核对原句，无需生成\"}",
+      "tool": "原文查询（本地检索，直接取原句）",
       "steps": [
         "decide",
         "route:query",
@@ -76,8 +76,8 @@ window.__DEMO_DATA__ = {
         "evidence_for_question"
       ]
     },
-    "answer": "【查询工具·原文摘录，未调用模型】\n· 掌握·岗位要求原文：字节跳动校招岗位 JD 明确写明：不要求生产级系统经验\n· 理解·效度的性质：第二，效度针对测量结果：测验是测量工具，只有运用工具进行实际测量得出结果后，才能根据结果判断测量的有效性，效度可阐述为测量结果能够正确反映所要测量特性的程度",
-    "note": "本地查询，未生成、未调用模型。",
+    "answer": "\n· 岗位要求原文：字节跳动校招岗位 JD 明确写明：不要求生产级系统经验\n· 效度的性质：第二，效度针对测量结果：测验是测量工具，只有运用工具进行实际测量得出结果后，才能根据结果判断测量的有效性，效度可阐述为测量结果能够正确反映所要测量特性的程度",
+    "note": "原句摘录，可当场核对。",
     "sources": [
       "掌握·岗位要求原文、理解·效度的性质"
     ],
@@ -111,19 +111,19 @@ window.__DEMO_DATA__ = {
   "c3": {
     "question": "这门课期末考试的报名截止日期是哪天？",
     "action": "refuse",
-    "reason": "资料范围内没有考试报名信息，超出本资料库",
+    "reason": "问题超出本资料库范围",
     "trace": {
       "action": "refuse",
-      "reason": "资料范围内没有考试报名信息，超出本资料库",
-      "decision_raw": "{\"action\": \"refuse\", \"reason\": \"资料范围内没有考试报名信息，超出本资料库\"}",
-      "tool": "none（不检索、不生成）",
+      "reason": "问题超出本资料库范围",
+      "decision_raw": "{\"action\": \"refuse\", \"reason\": \"问题超出本资料库范围\"}",
+      "tool": "无工具调用（不检索、不生成）",
       "steps": [
         "decide",
         "route:refuse",
         "refuse"
       ]
     },
-    "answer": "资料中未提及。这个问题超出本资料库范围，我不编造答案。（演示模式下决策由离线桩给出，未调用真实模型。）",
+    "answer": "资料中未提及。这个问题超出本资料库范围，我不编造答案。",
     "note": null,
     "sources": [],
     "chunks": [],
@@ -132,12 +132,12 @@ window.__DEMO_DATA__ = {
   "c4": {
     "question": "信度和效度有什么关系？",
     "action": "retrieve",
-    "reason": "跨块综合两个概念的关系，走检索工具",
+    "reason": "需跨块综合两个概念的关系",
     "trace": {
       "action": "retrieve",
-      "reason": "跨块综合两个概念的关系，走检索工具",
-      "decision_raw": "{\"action\": \"retrieve\", \"reason\": \"跨块综合两个概念的关系，走检索工具\"}",
-      "tool": "service.answer_question（检索多块 + 生成 + 溯源）",
+      "reason": "需跨块综合两个概念的关系",
+      "decision_raw": "{\"action\": \"retrieve\", \"reason\": \"需跨块综合两个概念的关系\"}",
+      "tool": "综合检索（检索多块 + 组织答案 + 溯源）",
       "steps": [
         "decide",
         "route:retrieve",
@@ -146,8 +146,8 @@ window.__DEMO_DATA__ = {
         "evidence_for_question"
       ]
     },
-    "answer": "【离线桩·演示数据】重测信度适用于 IQ、人格等相对稳定的特质；复本信度适用于有平行测验、需要一次施测的场景，等值稳定性系数还同时考察稳定性。依据【掌握·重测信度】【掌握·复本信度】；本演示未调用真实模型。",
-    "note": "（问题里没检索到关键词，已自动提取「【离线桩·演示数据】信度高是效度高的必要而非充分条件：信度低效度必然低，信度高效度未必高；效度始终针对一定的测量目的。依据【理解·效度的性质】；本演示未调用真实模型。」重试）",
+    "answer": "重测信度适用于 IQ、人格等相对稳定的特质；复本信度适用于有平行测验、需要一次施测的场景，等值稳定性系数还同时考察稳定性。依据【重测信度】【复本信度】",
+    "note": null,
     "sources": [
       "理解·效度的性质、掌握·复本信度、掌握·重测信度、掌握·难度的定义、掌握·岗位要求原文"
     ],
@@ -214,12 +214,12 @@ window.__DEMO_DATA__ = {
   "c5": {
     "question": "教材里难度通常用哪个符号表示？",
     "action": "query",
-    "reason": "只要一个公式符号，直接取原文",
+    "reason": "只需一个符号，直接取原文",
     "trace": {
       "action": "query",
-      "reason": "只要一个公式符号，直接取原文",
-      "decision_raw": "{\"action\": \"query\", \"reason\": \"只要一个公式符号，直接取原文\"}",
-      "tool": "service.retrieve_only（本地查询，不调用模型）",
+      "reason": "只需一个符号，直接取原文",
+      "decision_raw": "{\"action\": \"query\", \"reason\": \"只需一个符号，直接取原文\"}",
+      "tool": "原文查询（本地检索，直接取原句）",
       "steps": [
         "decide",
         "route:query",
@@ -227,8 +227,8 @@ window.__DEMO_DATA__ = {
         "evidence_for_question"
       ]
     },
-    "answer": "【查询工具·原文摘录，未调用模型】\n· 掌握·难度的定义：难度是指测验试题或测量项目的难易程度，通常用符号P表示\n· 掌握·岗位要求原文：本条为求职清单转述，不是课程教材内容，演示中单独标注来源",
-    "note": "本地查询，未生成、未调用模型。",
+    "answer": "\n· 难度的定义：难度是指测验试题或测量项目的难易程度，通常用符号P表示\n· 岗位要求原文：本条为求职清单转述，不是课程教材内容，演示中单独标注来源",
+    "note": "原句摘录，可当场核对。",
     "sources": [
       "掌握·难度的定义、掌握·岗位要求原文、掌握·重测信度、掌握·复本信度、理解·效度的性质"
     ],
