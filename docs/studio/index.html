@@ -348,18 +348,16 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="build wrap">
   <span class="eyebrow">04 / 演示录屏</span>
   <h2>界面与操作演示</h2>
-  <p class="lead muted">两段录屏分别展示界面与证据链概览，以及成品的提问、溯源、拒答和评测看板操作。</p>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:18px">
-    <a class="card card-in" href="videos/ai-build.webm" target="_blank" rel="noopener" style="display:block;color:inherit">
-      <span class="pill brand">回放 01 · 20 秒</span>
-      <h3 style="margin-top:10px">界面与证据链概览 ↗</h3>
-      <p class="small muted" style="margin:6px 0 0">从提问入口到答案溯源与拒答提示的界面走查。</p>
-    </a>
-    <a class="card card-in" href="videos/studio-walkthrough.webm" target="_blank" rel="noopener" style="display:block;color:inherit">
-      <span class="pill brand">录屏 02 · 51 秒</span>
-      <h3 style="margin-top:10px">成品操作演示 ↗</h3>
-      <p class="small muted" style="margin:6px 0 0">浏览器操作：提问 → 溯源 → 拒答 → 工具轨迹 → 评测看板，字幕内嵌。</p>
-    </a>
+  <p class="lead muted">两段录屏可直接在下方播放：界面与证据链概览，以及成品的提问、溯源、拒答和评测看板操作。</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:18px">
+    <div class="card vid-card">
+      <video controls preload="metadata" playsinline poster="videos/ai-build.png" src="videos/ai-build.webm"></video>
+      <div class="meta"><span class="pill brand">回放 01 · 20 秒</span><span class="small muted">界面与证据链概览</span></div>
+    </div>
+    <div class="card vid-card">
+      <video controls preload="metadata" playsinline poster="videos/studio-walkthrough.png" src="videos/studio-walkthrough.webm"></video>
+      <div class="meta"><span class="pill brand">录屏 02 · 51 秒</span><span class="small muted">提问 → 溯源 → 拒答 → 评测看板</span></div>
+    </div>
   </div>
 </section>
 </main>
