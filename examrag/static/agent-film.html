@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>ExamRAG · Agent Decision Film</title>
+<style>
+:root{
+  --paper:#F7F6F2; --grid:#E6E3DA; --ink:#12161A; --ink2:#5B6267;
+  --brand:#0E6B63; --retrieve:#1F5FD1; --query:#B26A00; --refuse:#C0392B;
+  --gold:#C9A227; --sub-bg:#12161A; --branch:var(--retrieve);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans SC","Microsoft YaHei","Segoe UI",sans-serif;}
+body.branch-query{--branch:var(--query)}
+body.branch-refuse{--branch:var(--refuse)}
+body.branch-retrieve{--branch:var(--retrieve)}
+body::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;opacity:.7}
+#film-rail{position:absolute;left:0;top:0;width:5px;height:100%;background:var(--branch);transition:background .3s;z-index:6}
+#film-progress{position:absolute;left:5px;top:0;height:3px;width:0;background:var(--branch);z-index:7;transition:width .12s linear}
+#film-badge{position:absolute;left:56px;top:18px;padding:6px 12px;border:1px solid #C9C5B9;background:#fff;
+  font-size:15px;letter-spacing:.4px;color:var(--ink2);z-index:5}
+#film-stage{position:absolute;left:56px;top:84px;width:1168px;height:486px;z-index:2}
+#film-aside{position:absolute;right:0;top:0;width:268px;height:100%;border-left:1px solid var(--grid);
+  padding:16px 20px;z-index:1;display:flex;flex-direction:column;gap:12px}
+#film-aside .num{font-size:72px;font-weight:700;line-height:1;color:var(--branch);opacity:.9}
+#film-aside .meta{font-size:15px;line-height:1.6;color:var(--ink2)}
+#film-aside .meta b{color:var(--ink);font-family:Consolas,monospace;font-size:16px}
+#film-aside .rule{height:1px;background:var(--grid)}
+#film-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+section.shot{display:none;width:100%;height:100%}
+section.shot.active{display:block;animation:slideIn .34s cubic-bezier(.2,.8,.3,1) both}
+@keyframes slideIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pop{animation:popIn .42s ease both}
+.label{font-size:16px;letter-spacing:2px;color:var(--ink2);margin-bottom:16px;text-transform:uppercase}
+.big{font-size:44px;font-weight:700;line-height:1.15;letter-spacing:-1px;margin:0 0 18px;max-width:840px}
+.q{font-size:32px;font-weight:600;line-height:1.45;max-width:830px}
+.q mark{background:rgba(201,162,39,.28);border-bottom:3px solid var(--gold);padding:0 4px}
+.case-no{display:inline-block;border-left:4px solid var(--branch);padding-left:12px;font-size:18px;color:var(--ink2);margin-bottom:22px}
+.answer-box{background:#fff;border:1px solid #D8D4C8;border-left:5px solid var(--branch);padding:20px 24px;
+  font-size:22px;line-height:1.55;max-width:840px;max-height:250px;overflow:hidden;box-shadow:0 5px 18px rgba(18,22,26,.05)}
+.answer-box.small{font-size:20px;max-height:190px}
+.tag-row{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.tag{padding:6px 12px;border:1px solid #C9C5B9;background:#fff;font-size:16px;color:var(--ink2)}
+.code{font-family:Consolas,"Courier New",monospace;font-size:18px;line-height:1.7;background:#141A1F;color:#E7E3DA;
+  padding:22px 24px;border-radius:2px;min-height:96px;white-space:pre-wrap;word-break:break-all}
+.action-chip{display:inline-block;background:var(--branch);color:#fff;font-size:30px;font-weight:700;padding:10px 20px;letter-spacing:1px}
+.reason{font-size:24px;margin:20px 0 26px;line-height:1.5}
+.legend{display:flex;gap:14px}
+.legend div{padding:10px 16px;border:1px solid #C9C5B9;background:#fff;font-size:17px;opacity:.72}
+.legend div.on{opacity:1;border-color:var(--branch);box-shadow:inset 0 0 0 2px var(--branch)}
+.legend b{font-family:Consolas,monospace}
+.trace{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;max-width:830px}
+.node{padding:11px 12px;border:1px solid #C9C5B9;background:#fff;font-family:Consolas,monospace;font-size:15px;
+  color:var(--ink2);opacity:.45;transition:all .3s;white-space:nowrap}
+.node.on{opacity:1;color:#fff;background:var(--branch);border-color:var(--branch)}
+.arrow{color:#9A968B;font-size:16px}
+.tool-name{margin-top:26px;font-size:19px;color:var(--ink2)}
+.ev-layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;position:relative;height:100%;width:860px}
+.ev-col,.chunk-col{min-width:0}
+.col-head{font-size:16px;letter-spacing:1px;color:var(--ink2);border-bottom:2px solid var(--grid);padding-bottom:8px;margin-bottom:14px}
+.ev-row,.chunk-row{border-left:3px solid #C9C5B9;background:#fff;padding:10px 14px;margin-bottom:12px;font-size:17px;line-height:1.45}
+.ev-row.on,.chunk-row.on{border-left-color:var(--branch);background:#FCFAF3}
+.ev-row .tag,.chunk-row .tag{font-size:14px;color:var(--ink2);display:block;margin-bottom:4px}
+.chunk-row{max-height:86px;overflow:hidden;color:var(--ink2)}
+.score{display:flex;gap:5px;margin-top:8px}
+.score i{width:22px;height:8px;background:#E2DED2;display:block;transform-origin:left;transform:scaleX(0);animation:growX .35s ease forwards}
+.score i.f{background:var(--branch)}
+.hl{font-size:28px;line-height:1.5;max-width:840px}
+.hl em{font-style:normal;background:rgba(201,162,39,.3);border-bottom:3px solid var(--gold);padding:2px 6px}
+.note{margin-top:18px;font-size:17px;color:var(--ink2)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px;max-width:840px}
+.three div{background:#fff;border:1px solid #D8D4C8;border-top:5px solid var(--retrieve);padding:18px;animation:slideIn .4s ease both}
+.three div:nth-child(2){border-top-color:var(--query);animation-delay:.1s}
+.three div:nth-child(3){border-top-color:var(--refuse);animation-delay:.2s}
+.three b{display:block;font-family:Consolas,monospace;font-size:20px;margin-bottom:10px}
+.three span{font-size:16px;color:var(--ink2)}
+#film-subtitle{position:absolute;left:56px;bottom:60px;width:1168px;min-height:56px;background:var(--sub-bg);color:#fff;
+  display:flex;align-items:center;padding:10px 22px;font-size:26px;font-weight:600;z-index:8;
+  border-left:5px solid var(--branch)}
+#film-subtitle:empty{display:none}
+#film-footer{position:absolute;left:0;bottom:0;width:1280px;height:40px;display:flex;align-items:center;justify-content:center;
+  border-top:1px solid var(--grid);font-size:14px;color:var(--ink2);z-index:5;background:rgba(247,246,242,.9)}
+.typing::after{content:"▌";animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+</style>
+</head>
+<body class="branch-retrieve">
+<div id="film-rail"></div><div id="film-progress"></div>
+<div id="film-badge">演示数据 · 离线桩 · 未调用真实模型</div>
+<main id="film-stage">
+  <aside id="film-aside"></aside>
+  <section class="shot" id="shot-coldopen"></section>
+  <section class="shot" id="shot-question"></section>
+  <section class="shot" id="shot-decision"></section>
+  <section class="shot" id="shot-trace"></section>
+  <section class="shot" id="shot-answer"></section>
+  <section class="shot" id="shot-evidence"></section>
+  <section class="shot" id="shot-highlight"></section>
+  <section class="shot" id="shot-outro"></section>
+  <svg id="film-links"></svg>
+</main>
+<div id="film-subtitle"><span id="film-subtitle-text"></span></div>
+<div id="film-footer">github.com/huiren789/exam-rag · 设计说明 docs/agent-demo.md · 单步路由 / 5 样例 / 非生产级</div>
+<script src="demo-agent-data.js"></script>
+<script>
+(function(){
+  var D = window.__DEMO_DATA__ || {};
+  var SECT = ['coldopen','question','decision','trace','answer','evidence','highlight','outro'];
+  var state = {caseId:'c1', action:'retrieve', shot:null};
+  var FILM = {};
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function mark(text, phrase){ if(!phrase) return esc(text); return esc(text).split(phrase).join('<mark>'+esc(phrase)+'</mark>'); }
+  function clamp(s,n){s=String(s||'');return s.length>n?s.slice(0,n)+'…':s;}
+  function byId(id){return document.getElementById(id);}
+  function html(id,s){var el=byId(id); if(el) el.innerHTML=s; return el;}
+
+  function setState(caseId){
+    var d = D[caseId]; if(!d) return;
+    state.caseId=caseId; state.action=d.action;
+    document.body.className='branch-'+d.action;
+    html('film-aside','<div class="num">'+esc(caseId)+'</div>'+
+      '<div class="meta">动作 · <b>'+esc(d.action)+'</b></div><div class="rule"></div>'+
+      '<div class="meta">工具<br><b>'+esc(d.trace.tool)+'</b></div><div class="rule"></div>'+
+      '<div class="meta">依据句 '+d.evidence.length+' 条<br>来源 '+d.sources.length+' 组<br>问题未调用真实模型</div>');
+  }
+  function shot(name){
+    state.shot=name;
+    SECT.forEach(function(s){var el=byId('shot-'+s); if(el){el.className='shot';}});
+    var el=byId('shot-'+name); if(el){void el.offsetWidth; el.className='shot active';}
+  }
+  function subtitle(text){ var box=byId('film-subtitle'); box.style.display=text?'flex':'none'; html('film-subtitle-text',esc(text||'')); }
+  function progress(pct){ byId('film-progress').style.width=Math.max(0,Math.min(100,pct))+'%'; }
+  function typeText(el,text,ms){
+    if(!el) return;
+    var start=performance.now(), n=String(text).length;
+    el.className='typing';
+    function tick(now){
+      var p=Math.min(1,(now-start)/ms), take=Math.max(1,Math.floor(n*p));
+      el.textContent=String(text).slice(0,take);
+      if(p<1) requestAnimationFrame(tick); else el.className='';
+    }
+    requestAnimationFrame(tick);
+  }
+  function scoreBar(n){var h='<div class="score">';for(var i=0;i<3;i++)h+='<i class="'+(i<n?'f':'')+'" style="animation-delay:'+(i*.12)+'s"></i>';return h+'</div>';}
+
+  function drawLinks(){
+    var svg=byId('film-links'); if(!svg) return;
+    var stage=byId('film-stage').getBoundingClientRect();
+    var paths='';
+    Array.prototype.forEach.call(document.querySelectorAll('.ev-row[data-tag]'),function(ev){
+      var ch=document.querySelector('.chunk-row[data-tag="'+ev.getAttribute('data-tag')+'"]');
+      if(!ch) return;
+      var a=ev.getBoundingClientRect(), b=ch.getBoundingClientRect();
+      var x1=a.right-stage.left, y1=a.top+a.height/2-stage.top;
+      var x2=b.left-stage.left, y2=b.top+b.height/2-stage.top;
+      var mx=(x1+x2)/2;
+      paths+='<path d="M'+x1+' '+y1+' C'+mx+' '+y1+','+mx+' '+y2+','+x2+' '+y2+'" fill="none" stroke="var(--branch)" stroke-width="2" stroke-dasharray="420" stroke-dashoffset="420"><animate attributeName="stroke-dashoffset" from="420" to="0" dur="0.6s" fill="freeze"/></path>';
+    });
+    svg.innerHTML=paths;
+  }
+
+  function renderResult(){
+    var d=D.c1;
+    html('shot-coldopen','<div class="label">先看结果 · c1 / retrieve</div><div class="answer-box pop">'+esc(clamp(d.answer.replace('【离线桩·演示数据】',''),210))+'</div><div class="tag-row">'+d.evidence.map(function(e){return '<span class="tag">'+esc(e.tag)+'</span>';}).join('')+'</div>'+scoreBar(3));
+  }
+  function renderTitle(){
+    html('shot-coldopen','<div class="big pop">ExamRAG <span style="color:var(--branch)">·</span> Agent Decision</div><div class="label">一次决策 · 只调一个工具 · 每句可回溯</div><div class="trace"><span class="node on">问题</span><span class="arrow">→</span><span class="node on">判断</span><span class="arrow">→</span><span class="node on">工具</span><span class="arrow">→</span><span class="node on">答案＋溯源</span></div>');
+  }
+  function renderQuestion(caseId,phrase,mode){
+    var d=D[caseId]; if(!d) return;
+    var h='<div class="case-no">样例 '+caseId+' / 5 · '+d.action+'</div><div class="q">'+mark(d.question,phrase)+'</div>';
+    if(mode==='empty') h+='<div class="note">证据列表：［空］ — 资料里没有，不编造。</div>';
+    if(mode==='label') h+='<div class="note">离线桩输出 · 未调用真实模型 · 可逐项核对</div>';
+    if(mode==='pipe') h+='<div class="trace"><span class="node on">c1 检索</span><span class="node on">c2 查询</span><span class="node on">c3 拒答</span></div>';
+    html('shot-question',h);
+  }
+  function renderDecisionJson(caseId){
+    var d=D[caseId]; if(!d) return;
+    html('shot-decision','<div class="label">原始决策输出 · decision_raw（不修饰、不补全）</div><pre class="code" id="json-box"></pre>');
+    typeText(byId('json-box'),d.trace.decision_raw,1700);
+  }
+  function renderAction(caseId,withLegend){
+    var d=D[caseId]; if(!d) return;
+    var h='<div class="action-chip pop">action: '+esc(d.action)+'</div><div class="reason">'+esc(d.reason)+'</div>';
+    if(withLegend) h+='<div class="legend"><div class="'+(d.action==='retrieve'?'on':'')+'"><b>retrieve</b> 检索</div><div class="'+(d.action==='query'?'on':'')+'"><b>query</b> 查询</div><div class="'+(d.action==='refuse'?'on':'')+'"><b>refuse</b> 拒答</div></div>';
+    html('shot-decision',h);
+  }
+  function renderFallback(){
+    html('shot-decision','<div class="label">失败兜底</div><div class="hl pop">解析失败 / 字段缺失 / 枚举非法 / 桩异常<br>→ 保守回退 <em>retrieve</em>，并在 <em>trace.reason</em> 留痕，原始输出保留在 <em>decision_raw</em>。</div>');
+  }
+  function renderTree(){
+    html('shot-decision','<div class="label">一次提问，只走一条通道</div><div class="three"><div><b>retrieve</b><span>综合多块资料 → service.answer_question</span></div><div><b>query</b><span>只取原句 → service.retrieve_only</span></div><div><b>refuse</b><span>超出资料 → 无工具，证据全空</span></div></div>');
+  }
+  function renderTrace(caseId,n){
+    var d=D[caseId]; if(!d) return;
+    var h='<div class="label">工具轨迹 · '+esc(d.trace.tool)+'</div><div class="trace">';
+    d.trace.steps.forEach(function(s,i){h+='<span class="node'+(i<n?' on':'')+'">'+esc(s)+'</span>'+(i<d.trace.steps.length-1?'<span class="arrow">→</span>':'');});
+    h+='</div><div class="tool-name">当前点亮 '+n+' / '+d.trace.steps.length+' 步</div>';
+    html('shot-trace',h);
+  }
+  function renderAnswer(caseId,small){
+    var d=D[caseId]; if(!d) return;
+    html('shot-answer','<div class="label">答案 · '+(d.action==='query'?'原文摘录，未调用模型':'离线桩演示数据')+'</div><div class="answer-box'+(small?' small':'')+'" id="answer-box"></div>');
+    typeText(byId('answer-box'),clamp(d.answer.replace('【离线桩·演示数据】','').replace('【查询工具·原文摘录，未调用模型】',''),300),1500);
+  }
+  function renderEvidence(caseId,idx){
+    var d=D[caseId]; if(!d) return;
+    var e=d.evidence[idx]||d.evidence[0]; if(!e) return;
+    var ch=(d.chunks||[]).filter(function(c){return c.tag===e.tag;})[0];
+    var h='<div class="ev-layout"><div class="ev-col"><div class="col-head">依据句 · evidence['+idx+']</div>';
+    h+='<div class="ev-row on" data-tag="'+esc(e.tag)+'"><span class="tag">'+esc(e.tag)+'</span>'+esc(e.sentence)+'</div>';
+    h+=scoreBar(e.score)+'</div><div class="chunk-col"><div class="col-head">资料原文 · chunk</div>';
+    h+='<div class="chunk-row on" data-tag="'+esc(e.tag)+'"><span class="tag">'+esc(e.tag)+'</span>'+esc(clamp((ch&&ch.text||'').replace(/^【[^】]+】/,''),150))+'</div></div></div>';
+    html('shot-evidence',h);
+    requestAnimationFrame(drawLinks);
+  }
+  function renderScores(caseId){
+    var d=D[caseId]; if(!d) return;
+    var h='<div class="label">得分条取自真实 evidence.score（不是编造的百分比）</div>';
+    d.evidence.slice(0,3).forEach(function(e){h+='<div class="ev-row"><span class="tag">'+esc(e.tag)+'</span>score = '+e.score+scoreBar(Math.min(3,e.score))+'</div>';});
+    html('shot-evidence',h);
+  }
+  function renderHighlight(kind){
+    var h='';
+    if(kind==='jd'){
+      var e=D.c2.evidence[0];
+      h='<div class="label">查询工具 · 原文摘录</div><div class="hl pop">字节跳动校招岗位 JD 明确写明：<em>不要求生产级系统经验</em></div><div class="note">来源：'+esc(e.tag)+' · '+esc(D.c2.note)+'</div><div class="note">本条为求职清单转述，不是课程教材内容。</div>';
+    }else if(kind==='jdtool'){
+      h='<div class="label">service.retrieve_only</div><div class="big pop" style="font-size:36px">本地查询 · 零生成 · 零调用</div><div class="note">直接用检索结果返回原句，可当场核对。</div>';
+    }else if(kind==='difficulty'){
+      var e2=D.c5.evidence[0];
+      h='<div class="label">第二条查询证据 · c5</div><div class="hl pop">难度是指测验试题或测量项目的难易程度，通常用<em>符号 P</em>表示</div><div class="note">来源：'+esc(e2.tag)+' · 本地查询，未调用模型</div>';
+    }else if(kind==='refuse'){
+      var d=D.c3;
+      h='<div class="label">拒答 · c3</div><div class="hl pop">'+esc(d.question)+'</div><div class="answer-box small" style="margin-top:18px">资料中未提及，我不编造。证据列表：［空］</div>';
+    }else if(kind==='compare'){
+      h='<div class="label">同一入口，三种可核查结果</div><div class="three"><div><b>retrieve</b><span>答案＋依据句＋原文块</span></div><div><b>query</b><span>原句摘录，零生成</span></div><div><b>refuse</b><span>空证据，不编造</span></div></div>';
+    }else if(kind==='boundary'){
+      h='<div class="label">诚实边界</div><div class="hl pop">离线桩 · 5 样例 · 单步路由 · 非生产级<br>未调用真实模型，不写通过率／成功率。</div>';
+    }else if(kind==='source'){
+      h='<div class="label">源码与文档</div><div class="big pop" style="font-size:36px">github.com/huiren789/exam-rag</div><div class="note">设计思路与证据链：docs/agent-demo.md</div>';
+    }else if(kind==='memory'){
+      h='<div class="three"><div><b>决策三色</b><span>蓝检索 / 琥珀查询 / 红拒答</span></div><div><b>原始 JSON</b><span>decision_raw 逐字呈现</span></div><div><b>证据链</b><span>依据句 → 原文块连线</span></div></div>';
+    }
+    html('shot-highlight',h);
+  }
+  function renderOutro(){html('shot-outro','<div class="big pop" style="text-align:center;margin-top:130px">ExamRAG <span style="color:var(--branch)">·</span> 答案可核查</div><div class="note" style="text-align:center">演示数据 · 离线桩 · 未调用真实模型</div>');}
+
+  function clearLinks(){var svg=byId('film-links'); if(svg) svg.innerHTML='';}
+
+  var TL={
+    A:[
+      {t:0,s:'coldopen',k:'result',sub:'先看结果：三分支自动路由，每句可回溯'},
+      {t:3,s:'coldopen',k:'title',sub:'ExamRAG Agent：一次决策，只调一个工具'},
+      {t:5.5,s:'question',k:'question',caseId:'c1',phrase:'重测信度',sub:'① 重测信度和复本信度分别适用于什么场景？'},
+      {t:8,s:'question',k:'question',caseId:'c1',mode:'label',sub:'样例 c1 · 演示数据，非真实模型输出'},
+      {t:10.5,s:'question',k:'question',caseId:'c1',phrase:'复本信度',sub:'两个概念，需要综合两块资料'},
+      {t:13.5,s:'question',k:'question',caseId:'c2',phrase:'生产级系统经验',sub:'② 岗位 JD 里对生产级系统经验是怎么写的？'},
+      {t:16,s:'question',k:'question',caseId:'c2',phrase:'不要求生产级系统经验',sub:'只问原话 —— 不需要生成'},
+      {t:18.5,s:'question',k:'question',caseId:'c3',phrase:'报名截止日期',sub:'③ 这门课期末考试的报名截止日期是哪天？'},
+      {t:21.5,s:'question',k:'question',caseId:'c3',phrase:'报名截止日期',mode:'empty',sub:'资料里没有的，能不能编？'},
+      {t:24.5,s:'question',k:'question',caseId:'c1',mode:'pipe',sub:'同一个入口，三种问题，三条分支'}
+    ],
+    B:[
+      {t:0,s:'decision',k:'json',caseId:'c1',sub:'原始决策输出，不修饰、不补全'},
+      {t:3.25,s:'decision',k:'action',caseId:'c1',sub:'判断：综合多块 → 检索工具'},
+      {t:6.5,s:'decision',k:'action',caseId:'c1',sub:'需要综合两块资料分别说明适用场景'},
+      {t:9.75,s:'decision',k:'action',caseId:'c1',legend:true,sub:'retrieve / query / refuse，三选一'},
+      {t:13,s:'decision',k:'json',caseId:'c2',sub:'换一题：只问原话 → 查询工具'},
+      {t:16.25,s:'decision',k:'action',caseId:'c2',sub:'本地查询取原句，不调用模型'},
+      {t:19.25,s:'decision',k:'json',caseId:'c3',sub:'再换一题：资料外问题 → 拒答'},
+      {t:22.25,s:'decision',k:'action',caseId:'c3',sub:'超出资料库，不检索、不生成'},
+      {t:25.25,s:'decision',k:'tree',sub:'一次提问，只走一条通道'},
+      {t:28.25,s:'decision',k:'fallback',sub:'解析失败 → 保守回退 retrieve，并留痕 raw'},
+      {t:31.25,s:'decision',k:'json',caseId:'c1',sub:'决策完成，进入工具调用'}
+    ],
+    C:[
+      {t:0,s:'trace',k:'trace',caseId:'c1',n:2,sub:'轨迹第 1、2 步：决策与路由'},
+      {t:3,s:'trace',k:'trace',caseId:'c1',n:3,sub:'准备上下文：检索多块资料'},
+      {t:6,s:'trace',k:'trace',caseId:'c1',n:4,sub:'生成由离线桩完成，未调用真实模型'},
+      {t:9,s:'trace',k:'trace',caseId:'c1',n:5,sub:'工具：检索多块 + 生成 + 溯源'},
+      {t:12,s:'answer',k:'answer',caseId:'c1',sub:'答案：两类信度的适用场景'},
+      {t:15,s:'evidence',k:'evidence',caseId:'c1',idx:0,sub:'依据①：掌握·重测信度'},
+      {t:18,s:'evidence',k:'evidence',caseId:'c1',idx:1,sub:'依据②：掌握·复本信度'},
+      {t:21,s:'evidence',k:'scores',caseId:'c1',sub:'得分条取自真实 evidence.score'},
+      {t:24,s:'evidence',k:'evidence',caseId:'c1',idx:0,sub:'点依据句，翻回教材原文'},
+      {t:27,s:'evidence',k:'evidence',caseId:'c1',idx:1,sub:'每一句都能翻回资料原文'}
+    ],
+    D:[
+      {t:0,s:'trace',k:'trace',caseId:'c2',n:2,sub:'高光①：只问原话 → 本地查询'},
+      {t:2.8,s:'highlight',k:'jd',caseId:'c2',sub:'JD 原文：不要求生产级系统经验'},
+      {t:5.6,s:'highlight',k:'jdtool',caseId:'c2',sub:'查询工具：零生成、零调用'},
+      {t:8.4,s:'highlight',k:'difficulty',caseId:'c5',sub:'第二条查询证据：难度用符号 P'},
+      {t:11.2,s:'highlight',k:'refuse',caseId:'c3',sub:'高光②：资料外问题直接拒答'},
+      {t:14,s:'highlight',k:'refuse',caseId:'c3',sub:'不编造：证据列表为空'},
+      {t:16.8,s:'highlight',k:'compare',sub:'同入口，三种可核查结果'},
+      {t:19.6,s:'highlight',k:'boundary',sub:'离线桩 · 5 样例 · 非生产级 · 未调用真实模型'},
+      {t:22.4,s:'highlight',k:'source',sub:'源码 github.com/huiren789/exam-rag'},
+      {t:25.2,s:'highlight',k:'memory',sub:'决策三色 · 原始 JSON · 证据链'},
+      {t:27,s:'outro',k:'outro',sub:'ExamRAG · 答案可核查'}
+    ]
+  };
+
+  function apply(s){
+    if(s.caseId) setState(s.caseId);
+    shot(s.s);
+    clearLinks();
+    switch(s.k){
+      case 'result': renderResult(); break;
+      case 'title': renderTitle(); break;
+      case 'question': renderQuestion(s.caseId,s.phrase,s.mode); break;
+      case 'json': renderDecisionJson(s.caseId); break;
+      case 'action': renderAction(s.caseId,s.legend); break;
+      case 'tree': renderTree(); break;
+      case 'fallback': renderFallback(); break;
+      case 'trace': renderTrace(s.caseId,s.n||5); break;
+      case 'answer': renderAnswer(s.caseId,s.small); break;
+      case 'evidence': renderEvidence(s.caseId,s.idx||0); break;
+      case 'scores': renderScores(s.caseId); break;
+      case 'jd': case 'jdtool': case 'difficulty': case 'refuse': case 'compare': case 'boundary': case 'source': case 'memory': renderHighlight(s.k); break;
+      case 'outro': renderOutro(); break;
+    }
+    subtitle(s.sub);
+  }
+
+  FILM.ready=true; FILM.done=false;
+  FILM.reset=function(){ FILM.done=false; setState('c1'); shot('coldopen'); html('shot-coldopen',''); html('shot-question',''); html('shot-decision',''); html('shot-trace',''); html('shot-answer',''); html('shot-evidence',''); html('shot-highlight',''); html('shot-outro',''); clearLinks(); subtitle(''); progress(0); };
+  FILM.setState=setState; FILM.shot=shot; FILM.subtitle=subtitle; FILM.progress=progress;
+  FILM.type=typeText; FILM.revealTrace=function(n){renderTrace(state.caseId,n);};
+  FILM.revealAnswer=function(){renderAnswer(state.caseId);};
+  FILM.linkEvidence=function(tag){var ev=document.querySelector('.ev-row[data-tag="'+tag+'"]');if(ev)ev.classList.add('on');drawLinks();};
+  FILM.getState=function(){return {caseId:state.caseId,action:state.action,shot:state.shot};};
+  FILM.playSegment=function(name,ms){
+    FILM.reset();
+    var arr=TL[name]||[], last=-1, start=performance.now();
+    function tick(now){
+      var e=now-start;
+      for(var i=0;i<arr.length;i++){ if(arr[i].t<=e/1000 && i>last){ apply(arr[i]); last=i; } }
+      progress(e/ms*100);
+      if(e>=ms){ FILM.done=true; return; }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  };
+  window.__FILM__=FILM;
+  FILM.reset();
+})();
+</script>
+</body>
+</html>

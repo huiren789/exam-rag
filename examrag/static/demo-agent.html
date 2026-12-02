@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExamRAG · Agent 决策演示</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --accent: #0f766e;
+    --retrieve: #2563eb;
+    --query: #d97706;
+    --refuse: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px 32px 66px;
+    background: linear-gradient(160deg, #f8fafc 0%, #eef4f9 100%);
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px; line-height: 1.6;
+  }
+  #demo-badge {
+    position: fixed; top: 0; right: 0; z-index: 9999;
+    background: #0f766e; color: #fff;
+    padding: 8px 18px; border-radius: 0 0 0 12px;
+    font-size: 14px; font-weight: 600; letter-spacing: .3px;
+    box-shadow: 0 4px 14px rgba(15,118,110,.22);
+  }
+  header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+  h1 { font-size: 24px; margin: 0; letter-spacing: .5px; }
+  header .sub { color: var(--muted); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 16px;
+    box-shadow: 0 6px 20px rgba(15,23,42,.05);
+  }
+  .card h2 {
+    font-size: 14px; margin: 0 0 8px; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 1.2px;
+  }
+  .hidden { display: none !important; }
+  #demo-question .q {
+    font-size: 19px; font-weight: 650; line-height: 1.45;
+    padding: 8px 12px; border-left: 4px solid var(--accent);
+    background: #f0fdfa; border-radius: 6px;
+  }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .action-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 16px; border-radius: 999px;
+    color: #fff; font-weight: 700; font-size: 17px;
+  }
+  .action-chip[data-action="retrieve"] { background: var(--retrieve); }
+  .action-chip[data-action="query"] { background: var(--query); }
+  .action-chip[data-action="refuse"] { background: var(--refuse); }
+  #decision-reason { margin: 8px 0 6px; font-size: 15px; }
+  details { color: var(--muted); font-size: 13px; }
+  details summary { cursor: pointer; }
+  details code { white-space: pre-wrap; word-break: break-all; }
+  ol.trace-list { list-style: none; margin: 0; padding: 0; }
+  .trace-step {
+    display: flex; gap: 9px; align-items: center;
+    padding: 4px 0; color: var(--muted); font-size: 14px;
+    opacity: .32; transition: opacity .25s, color .25s;
+  }
+  .trace-step.on { opacity: 1; color: var(--ink); }
+  .trace-index {
+    flex: 0 0 22px; height: 22px; line-height: 22px; text-align: center;
+    border-radius: 50%; background: #e2e8f0; color: var(--muted);
+    font-size: 11px; font-weight: 700;
+  }
+  .trace-step.on .trace-index { background: var(--accent); color: #fff; }
+  .trace-tool { font-weight: 600; }
+  .answer {
+    font-size: 15px; white-space: pre-wrap;
+    padding: 10px 12px; background: #f8fafc;
+    border: 1px solid var(--line); border-radius: 8px;
+  }
+  .tag {
+    display: inline-block; margin: 4px 6px 4px 0; padding: 3px 10px;
+    background: #ecfdf5; color: #065f46; border-radius: 6px; font-size: 13px;
+  }
+  .evidence, .chunk {
+    border-left: 3px solid #cbd5e1; padding: 4px 10px; margin: 5px 0;
+    background: #fff; border-radius: 0 6px 6px 0; font-size: 13px;
+    transition: background .25s, border-color .25s;
+  }
+  .evidence { cursor: pointer; }
+  .evidence:hover { background: #f1f5f9; }
+  .evidence.flash, .chunk.flash {
+    background: #fef3c7; border-left-color: #f59e0b;
+  }
+  .evidence .src { color: var(--accent); font-weight: 650; margin-right: 6px; }
+  .chunk { max-height: 66px; overflow: hidden; color: var(--muted); }
+  .chunk .src { display: block; color: var(--ink); font-weight: 650; font-size: 13px; }
+  footer {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(255,255,255,.94); border-top: 1px solid var(--line);
+    padding: 6px 32px; color: var(--muted); font-size: 12px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div id="demo-badge">演示数据 · 离线桩 · 未调用真实模型</div>
+
+<header>
+  <h1>ExamRAG · Agent 决策演示</h1>
+  <span class="sub">问题进来 → Agent 判断 → 调用工具 → 答案＋溯源</span>
+</header>
+
+<div class="grid">
+  <div>
+    <section class="card" id="demo-question">
+      <h2>01 / 用户问题</h2>
+      <div class="q" id="question-text">等待提问…</div>
+      <div class="meta" id="question-meta">样例由离线桩驱动 · 5 个样例覆盖三条分支</div>
+    </section>
+
+    <section class="card hidden" id="agent-decision" style="margin-top:12px">
+      <h2>02 / Agent 判断</h2>
+      <span class="action-chip" id="action-chip" data-action="retrieve">retrieve</span>
+      <div id="decision-reason"></div>
+      <details>
+        <summary>展开原始决策输出（证据链第 2 层）</summary>
+        <code id="decision-raw"></code>
+      </details>
+    </section>
+
+    <section class="card hidden" id="agent-trace-card" style="margin-top:12px">
+      <h2>03 / 工具调用轨迹</h2>
+      <ol class="trace-list" id="agent-trace"></ol>
+    </section>
+  </div>
+
+  <div>
+    <section class="card hidden" id="agent-answer-card">
+      <h2>04 / 答案</h2>
+      <div class="answer" id="agent-answer"></div>
+      <div id="agent-sources" style="margin-top:12px"></div>
+    </section>
+
+    <section class="card hidden" id="agent-evidence-card" style="margin-top:12px">
+      <h2>05 / 依据句（点击可定位原文）</h2>
+      <div id="agent-evidence"></div>
+      <div id="agent-chunks" style="margin-top:12px"></div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  源码：<a href="https://github.com/huiren789/exam-rag">github.com/huiren789/exam-rag</a>
+  · 设计说明：docs/agent-demo.md · 本页为单步路由 demo，非生产级系统
+</footer>
+
+<script src="demo-agent-data.js"></script>
+<script>
+(function () {
+  var result = null;
+
+  function byId(id) { return document.getElementById(id); }
+  function show(id) { byId(id).classList.remove('hidden'); }
+
+  function reset() {
+    result = null;
+    ['agent-decision', 'agent-trace-card', 'agent-answer-card', 'agent-evidence-card']
+      .forEach(function (id) { byId(id).classList.add('hidden'); });
+    byId('question-text').textContent = '等待提问…';
+    byId('question-meta').textContent = '样例由离线桩驱动 · 5 个样例覆盖三条分支';
+    byId('agent-trace').innerHTML = '';
+    byId('agent-answer').textContent = '';
+    byId('agent-sources').innerHTML = '';
+    byId('agent-evidence').innerHTML = '';
+    byId('agent-chunks').innerHTML = '';
+  }
+
+  async function run(question, caseId) {
+    reset();
+    byId('question-text').textContent = question;
+    byId('question-meta').textContent = (caseId || '自定义问题') + ' · 决策与回答由离线桩产生';
+    // 有预生成数据时直接用（file:// 场景）；否则走真实 /agent 接口。
+    var embedded = window.__DEMO_DATA__ && window.__DEMO_DATA__[caseId];
+    if (embedded) {
+      result = embedded;
+    } else {
+      var resp = await fetch('/agent', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({question: question, top_k: 5})
+      });
+      if (!resp.ok) { throw new Error('HTTP ' + resp.status); }
+      result = await resp.json();
+    }
+
+    var chip = byId('action-chip');
+    chip.setAttribute('data-action', result.action);
+    chip.textContent = result.action;
+    byId('decision-reason').textContent = '判断理由：' + result.reason;
+    byId('decision-raw').textContent = result.trace.decision_raw;
+
+    var ol = byId('agent-trace');
+    ol.innerHTML = '';
+    result.trace.steps.forEach(function (step, i) {
+      var li = document.createElement('li');
+      li.className = 'trace-step';
+      li.setAttribute('data-step', step);
+      li.innerHTML = '<span class="trace-index">' + (i + 1) + '</span>' +
+        '<span class="trace-tool">' + step + '</span>';
+      ol.appendChild(li);
+    });
+
+    byId('agent-answer').textContent = result.answer;
+    var sources = byId('agent-sources');
+    sources.innerHTML = '';
+    (result.sources || []).forEach(function (group) {
+      group.split('、').filter(Boolean).forEach(function (tag) {
+        var s = document.createElement('span');
+        s.className = 'tag'; s.textContent = tag;
+        sources.appendChild(s);
+      });
+    });
+
+    var ev = byId('agent-evidence');
+    ev.innerHTML = '';
+    (result.evidence || []).forEach(function (item) {
+      var d = document.createElement('div');
+      d.className = 'evidence';
+      d.setAttribute('data-tag', item.tag);
+      d.innerHTML = '<span class="src">' + item.tag + '</span>' + item.sentence;
+      d.addEventListener('click', function () { highlight(item.tag); });
+      ev.appendChild(d);
+    });
+
+    var chunks = byId('agent-chunks');
+    chunks.innerHTML = '';
+    (result.chunks || []).forEach(function (chunk) {
+      var d = document.createElement('div');
+      d.className = 'chunk';
+      d.setAttribute('data-tag', chunk.tag);
+      d.innerHTML = '<span class="src">' + chunk.tag + '</span>' + chunk.text;
+      chunks.appendChild(d);
+    });
+    return result;
+  }
+
+  function revealDecision() { if (result) show('agent-decision'); }
+  function revealTrace(n) {
+    if (!result) return;
+    show('agent-trace-card');
+    var steps = document.querySelectorAll('.trace-step');
+    var count = (n === undefined) ? steps.length : n;
+    steps.forEach(function (el, i) {
+      if (i < count) el.classList.add('on'); else el.classList.remove('on');
+    });
+  }
+  function revealAnswer() {
+    if (!result) return;
+    show('agent-answer-card');
+    show('agent-evidence-card');
+  }
+  function highlight(tag) {
+    document.querySelectorAll('.evidence, .chunk').forEach(function (el) {
+      el.classList.toggle('flash', el.getAttribute('data-tag') === tag);
+    });
+  }
+
+  window.__DEMO__ = {
+    run: run, reset: reset,
+    revealDecision: revealDecision,
+    revealTrace: revealTrace,
+    revealAnswer: revealAnswer,
+    highlight: highlight,
+    getResult: function () { return result; }
+  };
+})();
+</script>
+</body>
+</html>

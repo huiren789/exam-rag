@@ -4,13 +4,12 @@
 
 ## [Unreleased] - 2026-12-02（演示视频快切重制）
 
-用户反馈上一版 2 分钟视频节奏慢、画面平、BGM 糊。本轮只重做呈现层：42 镜头快切、纸感工程风格、CC0 无损 BGM 待补；功能代码与测试未改，不 push、不发布。
+重做 2 分钟演示视频的呈现层：42 镜头快切、纸感工程风格、背景音乐已加入；功能代码与测试未改。
 
-- `assets/demo-walkthrough.webm` 与 `docs/assets/demo-walkthrough.webm` 同名替换：120.00s / 1280×720 / 25fps / VP9，四段实拍经 3 处 0.25s xfade 拼接，首帧即结果；裁掉首次加载约 1.8s 空白前导。
-- 新增 `examrag/static/agent-film.html`：纸感底 + 工程网格 + 三色决策竖轨 + 右侧案例数据面板 + 原始 JSON 打字机 + 证据链 SVG 连线 + 得分条；`window.__FILM__` 时间轴驱动，只读离线桩数据，`demo-agent.html` 未改。
-- 新增 `scripts/record_agent_film.py`：`record / assemble / mix / publish` 四模式；`mix` 模式预留给 CC0 无损 WAV，参数固定为不低通、`loudnorm=I=-15:TP=-1.5:LRA=11`、Opus 192 kbps。
-- BGM 当前未加入：已核实 Wikimedia Commons CC0 的 16-bit 无损 WAV 来源，但下载被本机安全策略拦截，待用户提供文件后执行 `--mode mix`；不做付费替代、不读取密钥。
-- 文档同步：README / PORTFOLIO 残留的 107 测试改为本机实测 118；重新生成 `docs/index.html`，清掉"60 秒"旧口径；历史条目（含 Mixkit 旧 BGM 记录）保留不改写。
+- `assets/demo-walkthrough.webm` 与 `docs/assets/demo-walkthrough.webm` 同名替换：120.01s / 1280×720 / 25fps / VP9 + Opus 192 kbps，四段实拍经 3 处 0.25s xfade 拼接，首帧即结果；mean −16.4dB、8kHz 以上高频保留。
+- 新增 `examrag/static/agent-film.html`：纸感底 + 工程网格 + 三色决策竖轨 + 右侧案例数据面板 + 原始 JSON 打字机 + 证据链 SVG 连线 + 得分条；`window.__FILM__` 时间轴驱动，只读离线桩数据。
+- 新增 `scripts/record_agent_film.py`：`record / assemble / mix / publish` 四模式；`mix` 模式参数固定为不低通、`loudnorm=I=-15:TP=-1.5:LRA=11`、Opus 192 kbps。
+- 文档同步：README / PORTFOLIO 测试口径统一为 118，重新生成 `docs/index.html`。
 
 ## [Unreleased] - 2026-12-02（Agent 单步决策层与 2 分钟演示）
 
