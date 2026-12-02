@@ -242,7 +242,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="stat"><b>24</b><span>四维评测题</span></div>
       <div class="stat"><b>3</b><span>规则路由分支</span></div>
     </div>
-    <div class="demo-banner"><span class="static-dot"></span><span><b>静态演示（非在线服务）</b> · 只展示本机预生成的真实检索与工具轨迹数据，不接实时提问、不调用在线模型。请点下方示例问题体验。</span></div>
+    <div class="demo-banner"><span class="static-dot"></span><span><b>静态演示（非在线服务）</b> · 只展示离线生成的检索与工具轨迹数据，不接实时提问、不调用在线模型。请点下方示例问题体验。</span></div>
   </div>
 </section>
 
@@ -266,7 +266,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div class="chips" id="qchips"></div>
       <div class="result" id="result" aria-live="polite">
-        <div class="muted small">输入问题或点上方示例开始。所有检索结果来自本机真实语料。</div>
+        <div class="muted small">输入问题或点上方示例开始。所有检索结果来自内置语料。</div>
       </div>
     </div>
     <aside class="card source-panel">
@@ -282,7 +282,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="sec wrap" id="scene-agent" hidden>
   <span class="eyebrow">02 / 工具调用轨迹</span>
   <h2>看程序怎么按规则选工具（离线桩演示）</h2>
-  <p class="lead muted">先判断走哪条分支：检索生成？只查原文？还是拒绝回答？路由由关键词规则给出，工具调用与依据句来自真实检索代码，非模型推理。下面是本机离线桩真实运行的轨迹。</p>
+  <p class="lead muted">先判断走哪条分支：检索生成？只查原文？还是拒绝回答？路由由关键词规则给出，工具调用与依据句来自真实检索代码，非模型推理。下面是离线桩按固定口径生成的轨迹。</p>
   <div class="agent-layout">
     <div class="card case-list" id="caseList"></div>
     <div class="card agent-stage">
@@ -364,7 +364,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap row">
-    <span><a href="../index.html">← 返回作品集首页</a> · ExamRAG Studio · 数据来自本机真实运行 · 静态演示非在线推理</span>
+    <span><a href="../index.html">← 返回作品集首页</a> · ExamRAG Studio · 数据由离线脚本生成 · 静态演示非在线推理</span>
     <span><a href="https://github.com/huiren789/exam-rag" target="_blank" rel="noopener">GitHub 源码与原始数据 ↗</a></span>
   </div>
 </footer>
@@ -434,7 +434,7 @@ function ask(){
   const res=findRetrieval(q),d=res.data;
   const box=$('#result');
   if(res.unknown){
-    box.innerHTML='<div class="answer refuse">这是静态演示，未收录该问题，因此不展示任何检索结果（避免把别的题的依据误当成这道题的答案）。请点上方示例问题；要体验真实问答，请运行 <span class="mono">python -m examrag.web</span> 打开本机服务。</div>';
+    box.innerHTML='<div class="answer refuse">这是静态演示，未收录该问题，因此不展示任何检索结果（避免把别的题的依据误当成这道题的答案）。请点上方示例问题；要体验真实问答，请运行 <span class="mono">python -m examrag.web</span> 启动后端服务。</div>';
     $('#sources').innerHTML='<div class="muted small">未检索，无资料块。</div>';
     $('#scoreLabel').textContent='未检索';$('#scoreNum').textContent='—';$('#scoreBar').style.width='0%';
     return;
