@@ -24,7 +24,7 @@ pip install -e ".[vector]"    # embedding 检索，首次会下载模型
 - `python -m unittest discover -s tests` 全绿。
 - 新增代码兼容 Python 3.8（项目 CI 会跑 3.8 / 3.11 / 3.13）。
 - 没有把第三方依赖引入 `import examrag` 的导入链。
-- 没有引入真实密钥、个人邮箱或本机绝对路径。
+- 没有引入真实密钥、个人邮箱或文件系统绝对路径。
 - 若改了行为，同步更新 README 与相关 ADR；若改了接口，更新 `examples/api_examples.txt`。
 
 ## 怎么加一种新的检索器

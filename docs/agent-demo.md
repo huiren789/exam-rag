@@ -43,7 +43,7 @@
 
 演示资料 `examples/agent_demo_material.txt` 中，岗位要求块明确标注为求职清单转述，另外 4 块逐字摘自 `data/material.txt`。
 
-## 5. 离线复现（零花费）
+## 5. 离线复现（无需密钥与联网）
 
 ```bash
 git clone https://github.com/huiren789/exam-rag.git && cd exam-rag
