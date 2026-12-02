@@ -80,7 +80,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 </thead>
 <tbody>
 <tr>
-<td>v2 四维离线逻辑回归</td>
+<td>v2 四维离线确定性评测</td>
 <td style="text-align: right;">24 题（命中 10 / 拒答 6 / 溯源 4 / 出题 4）</td>
 <td>主口径：评“检索 → 拒答判定 → 依据标注契约”链路</td>
 <td>确定性桩 <code>examrag/evalgen.py</code>，不调用模型、不评语言质量</td>
@@ -201,7 +201,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <li>所有数字带样本量；不写“准确率 95%”，不外推到真实考试场景。</li>
 </ol>
 <h2>6. 复现命令</h2>
-<pre><code class="language-bash"># 24 题离线逻辑回归
+<pre><code class="language-bash"># 24 题离线确定性评测
 python -m examrag.evaluate --mode lexical --extended --ask offline --log examples/eval_run_offline.txt
 
 # 6 题真实抽检（需要 SILICONFLOW_API_KEY）

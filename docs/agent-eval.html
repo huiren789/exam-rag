@@ -101,14 +101,14 @@ color:var(--accent);padding:6px 14px;border-radius:8px;margin-top:8px}
 <div class="card"><h3>① 命中</h3><div class="metric">0.900 <span class="n">hit@1 (10)</span></div><p>验收：期望资料块出现在前三块。标注只看教材，先看标注再看输出。</p></div>
 <div class="card"><h3>② 拒答</h3><div class="metric">1.000 <span class="n">(6)</span></div><p>验收：资料外问题输出「资料中未提及」；同时看 18 题误拒率 0.000。</p></div>
 <div class="card"><h3>③ 溯源</h3><div class="metric">1.000 <span class="n">(4)</span></div><p>验收：依据句可指回原文，含标注关键词；不做 LLM-as-judge。</p></div>
-<div class="card"><h3>④ 出题</h3><div class="metric">1.000 <span class="n">(4)</span></div><p>验收：出题优先掌握级块。逐条等级字段未写入日志，采用汇总口径 1.000(4)。</p></div>
+<div class="card"><h3>④ 出题</h3><div class="metric">1.000 <span class="n">(4)</span></div><p>验收：出题优先掌握级块。4 题逐条等级由检索标签还原，与汇总一致。</p></div>
 </div>
 <p><strong>防自评四约束</strong>：标注先于生成 · 不做 LLM-as-judge · 原始输出逐条留存（失败用例不删） · 所有数字带样本量。</p>
 <p><strong>三套口径</strong>：24 题离线（主）／6 题真实抽检／9 题历史基线。不可相减、不可外推。</p>
 </section>
 <section id="view-extra" role="tabpanel" aria-labelledby="tab-extra" hidden>
 <div class="cards">
-<div class="card"><h3>任务完成率</h3><div class="metric">24/24 <span class="n">1.000 (24)</span></div><p>20/20 逐条复算通过；出题 4 题采用汇总口径 1.000(4)。<span class="tag gray">口径边界</span></p></div>
+<div class="card"><h3>任务完成率</h3><div class="metric">24/24 <span class="n">1.000 (24)</span></div><p>24/24 全部逐条复算通过（含出题 4 题）。<span class="tag gray">口径边界</span></p></div>
 <div class="card"><h3>拒答归因</h3><div class="metric">6/6 <span class="n">1.000 (6)</span></div><p>资料中不存在 4 · 外部事实 1 · 完全无关 1；误拒 0.000(18)。归因为标注分类，不是统计分布。</p></div>
 <div class="card"><h3>Bad Case 复盘</h3><div class="metric">2 <span class="n">可复算样本</span></div><p>E09、E24：前三块达标但首位偏离；另有系统超时与用户反馈定性留档。</p></div>
 </div>
@@ -132,7 +132,7 @@ color:var(--accent);padding:6px 14px;border-radius:8px;margin-top:8px}
 <details><summary>误拒率 · 0.000（18）</summary><p>分母为 24 − 6 = 18 题非拒答用例，0 题被错误拒答。</p></details>
 <details><summary>依据块正确率 · 1.000（4）</summary><p>4 题溯源任务中依据标签正确 4 题。</p></details>
 <details><summary>依据句可回溯率 · 1.000（4）</summary><p>4 题溯源任务中依据句含标注关键词 4 题。</p></details>
-<details><summary>出题等级达标率 · 1.000（4）</summary><p>4 题出题任务汇总达标；逐条等级字段未写入日志，采用汇总口径。</p></details>
+<details><summary>出题等级达标率 · 1.000（4）</summary><p>4 题出题任务逐条达标；等级由「实际检索」标签前缀还原，与汇总行 1.000 一致。</p></details>
 </div>
 
 <h2>三、Bad Case 复盘</h2>

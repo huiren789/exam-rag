@@ -10,7 +10,7 @@
 {"cases": 24, "counts": {"exam": 4, "hit": 10, "refuse": 6, "trace": 4}, "evidence_sentence_rate": 1.0, "evidence_tag_rate": 1.0, "exam_level_rate": 1.0, "false_refusal_rate": 0.0, "hit@1": 0.9, "hit@3": 1.0, "mode": "lexical", "mrr": 0.933, "refusal_accuracy": 1.0}
 ```
 
-- 判定逻辑与 `evalgen.py` 一致：命中 `0 < rank <= 3`；拒答 `refused == should_refuse`；溯源 `evidence_keywords` 任一命中依据句；出题等级需 `levels` 字段，逐条日志未记录该字段。
+- 判定逻辑与 `evalgen.py` 一致：命中 `0 < rank <= 3`；拒答 `refused == should_refuse`；溯源 `evidence_keywords` 任一命中依据句；出题 `expected_level in levels`，levels 由「实际检索」标签前缀还原。
 
 ## 逐条复算（24 题）
 
@@ -36,16 +36,16 @@
 | E18 | trace | 克隆巴赫α系数的公式是什么 | 通过 | 关键词 ['克隆巴赫', '公式'] 命中依据句 |
 | E19 | trace | 项目区分度的定义是什么 | 通过 | 关键词 ['项目区分度', '区分'] 命中依据句 |
 | E20 | trace | 目标参照测验是什么意思 | 通过 | 关键词 ['目标参照', '测验'] 命中依据句 |
-| E21 | exam | 信度 | 未逐条复算 | 逐条 levels 未写入日志 |
-| E22 | exam | 效度 | 未逐条复算 | 逐条 levels 未写入日志 |
-| E23 | exam | 难度 | 未逐条复算 | 逐条 levels 未写入日志 |
-| E24 | exam | 项目区分度 | 未逐条复算 | 逐条 levels 未写入日志 |
+| E21 | exam | 信度 | 通过 | 实际检索等级 掌握、掌握、掌握；期望 掌握 包含 |
+| E22 | exam | 效度 | 通过 | 实际检索等级 掌握、掌握、掌握；期望 掌握 包含 |
+| E23 | exam | 难度 | 通过 | 实际检索等级 掌握、掌握、掌握；期望 掌握 包含 |
+| E24 | exam | 项目区分度 | 通过 | 实际检索等级 理解、理解、掌握；期望 掌握 包含 |
 
 ## 一、任务完成率
 
-- 可逐条复算：20/20 通过（n=20：命中 10、拒答 6、溯源 4）。
-- 未逐条复算：4 题（E21–E24），逐条 levels 未写入日志；汇总口径 1.000(4) 引自 `eval_run_offline.txt` 汇总行。
-- 汇总口径：24/24 = 1.000（n=24），其中 20 题逐条复算通过、4 题引用汇总口径。
+- 逐条复算：24/24 通过（n=24：命中 10、拒答 6、溯源 4、出题 4）。
+- 出题等级：4/4 逐条通过（由日志「实际检索」标签前缀还原，口径与 `evalgen.py` 的 `expected_level in levels` 一致）；汇总行 `exam_level_rate` = 1.000，两者一致。
+- 任务完成率：24/24 = 1.000（n=24），全部逐条可核。
 - 口径边界：完成率只说明验收条件达成，不反映 hit@1 0.900(10) 与 MRR 0.933(10) 呈现的排名退化；退化样本单列 Bad Case。
 
 ## 二、拒答归因

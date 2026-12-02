@@ -8,7 +8,7 @@
 
 | 口径 | 样本 | 用途 | 回答来源 |
 | --- | ---: | --- | --- |
-| v2 四维离线逻辑回归 | 24 题（命中 10 / 拒答 6 / 溯源 4 / 出题 4） | 主口径：评“检索 → 拒答判定 → 依据标注契约”链路 | 确定性桩 `examrag/evalgen.py`，不调用模型、不评语言质量 |
+| v2 四维离线确定性评测 | 24 题（命中 10 / 拒答 6 / 溯源 4 / 出题 4） | 主口径：评“检索 → 拒答判定 → 依据标注契约”链路 | 确定性桩 `examrag/evalgen.py`，不调用模型、不评语言质量 |
 | v2 四维真实抽检 | 6 题（命中 2 / 拒答 1 / 溯源 1 / 出题 2） | 定量抽检：验证真实模型回答是否遵守拒答与依据格式 | 硅基流动 `Qwen/Qwen3-8B`，`max_tokens=128`，超时 180 秒 |
 | v1 历史检索基线 | 9 题 | 复现 CHANGELOG 与 `eval_baseline.md` 的旧指标 | 只评检索排序，不调用模型 |
 
@@ -52,7 +52,7 @@
 ## 6. 复现命令
 
 ```bash
-# 24 题离线逻辑回归
+# 24 题离线确定性评测
 python -m examrag.evaluate --mode lexical --extended --ask offline --log examples/eval_run_offline.txt
 
 # 6 题真实抽检（需要 SILICONFLOW_API_KEY）
