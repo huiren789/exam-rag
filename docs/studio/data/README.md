@@ -28,6 +28,6 @@ python scripts/gen_studio_data.py
 
 ## 数字口径
 
-- 测试数：2026-12-02 本机复跑 `python -m unittest discover -s tests -q` → **118 测试 OK**（公开仓库 107 项 + Agent 层 11 项；Agent 层已随本次提交入库，clone 后可复现）。历史 31 / 89 为旧快照，不与本次相减。
+- 测试数：`python -m unittest discover -s tests -q` → **118 测试 OK**（clone 后可复现）。
 - 不写「准确率 XX%」「成功率 XX%」；不把 24 题小样本外推。
 - 4 位同学反馈为定性转述，不写「11 位用户体验」。

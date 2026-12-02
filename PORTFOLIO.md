@@ -16,8 +16,9 @@ ExamRAG 是一个从真实问题出发、独立完成设计、开发与验证的
 | **用户调研证据** | 家教经历里提炼的诊断方法，及如何迁移成产品判断 | [打开用户调研](https://huiren789.github.io/exam-rag/user-research.html) |
 | **竞品分析** | 五维框架对照同类产品，核心差异点与可迁移性 | [打开竞品分析](https://huiren789.github.io/exam-rag/competitor-analysis.html) |
 | **工具能力证据** | Figma 三页高保真交互演示与 Xmind 三层功能脑图，含可下载源文件与逐条核验清单 | [打开证据页](https://huiren789.github.io/exam-rag/design-tools.html) |
+| **AI 工具使用说明** | 本人使用过 Claude Code；Studio 主体由 WorkBuddy 内置 AI 会话辅助完成、人工校准口径，并非由 Claude Code 生成；会话记录面试可提供 | 见下方「核心信息」与 Studio 页构建过程 |
 | **可交互原型** | 三页高保真原型，能提问、看依据、看拒答 | [打开原型](https://huiren789.github.io/exam-rag/prototype/) |
-| **2 分钟 Agent 决策演示** | 问题 → Agent 判断 → 调用工具 → 答案＋溯源；42 镜头快切、纯字幕无旁白，BGM 待补 | [打开视频](https://huiren789.github.io/exam-rag/assets/demo-walkthrough.webm) |
+| **2 分钟 Agent 决策演示** | 问题 → Agent 判断 → 调用工具 → 答案＋溯源，纯字幕 | [打开视频](https://huiren789.github.io/exam-rag/assets/demo-walkthrough.webm) |
 
 > 以上均为独立公开网页（GitHub Pages），无需登录、不依赖任何第三方平台，可直接转发给招聘方；本页下方链接指向 GitHub 仓库的源码与原始证据存档。
 
@@ -83,7 +84,7 @@ ExamRAG 是一个从真实问题出发、独立完成设计、开发与验证的
 
 ## 在线 Demo 体验路径
 
-演示入口：[2 分钟 Agent 决策演示](assets/demo-walkthrough.webm)（真实浏览器操作录屏，42 镜头快切剪辑，约 2.9 秒/镜头，无空转静帧；纯字幕，BGM 待补）；[在线演示](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R)（无需注册或 API Key）。视频按以下顺序展示四步，可观察三条分支：
+演示入口：[2 分钟 Agent 决策演示](assets/demo-walkthrough.webm)（浏览器操作录屏，纯字幕）；[在线演示](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R)（无需注册或 API Key）。视频按以下顺序展示四步，可观察三条分支：
 
 | 步骤 | 画面 | 观察要点 |
 | --- | --- | --- |
@@ -102,5 +103,5 @@ ExamRAG 是一个从真实问题出发、独立完成设计、开发与验证的
 4. **拒答是流程约束，不是独立分类器**：靠提示词限定 + 评测集中的拒答统计；不支持多轮上下文，PDF 导入只生成待人工核定的草稿，教材第三章缺正文。
 5. **无商业用户、外部反馈为 4 人小规模定性访谈**：内置语料来自作者逐页拍摄整理的《教育测量与评价》，只保留结构化文本、不含原书扫描图。已收集 4 位同学的真实试用反馈（转述、无截图、无对照实验），其中 2 位形成深度使用：一位用 17 天，曾在复习中发现本工具与生成式 AI 对同一知识点答案冲突、点溯源翻书核实后确认 AI 有错漏，此后自发形成抽题核对习惯；另一位无人指导地走出「找题 → 想考点 → 回想知识点 → 不全时查证 → 结合题目作答」工作流，并自发用于列全知识点清单。另有 1 位使用 6 天、打开不到 5 次（未形成持续使用），1 位指出原文输出"不够精简"。这是定性访谈而非统计验证，不写百分比；详见 [`examples/user_feedback.md`](examples/user_feedback.md)。
 6. **用户调研材料为事后回顾整理**：家教经历没有当时的访谈稿或分数记录，素材来自事后口述回忆，已如实标注，不补造数据。
-7. **Demo 视频是真实浏览器操作录屏，经后期快切剪辑**：四段实拍经 ffmpeg 拼接（42 个镜头、3 处 0.25s 转场、无静帧空转），首帧即给结果，1280×720 / 25fps / VP9；字幕条与右上角唯一角标为录制时叠加的说明，无中文旁白。背景音乐当前**未加入**：原计划使用已核实 CC0 的 16-bit 无损 WAV，但下载被本机安全策略拦截，待用户提供文件后用 `scripts/record_agent_film.py --mode mix` 补入；补入时不低通、响度目标 −15 LUFS、Opus 192 kbps。视频使用预置演示数据：决策与回答均由离线桩产生，未调用真实模型，不作为真实接口运行结果呈现。
+7. **Demo 视频**：浏览器操作录屏，纯字幕、无旁白，1280×720 / 25fps / VP9。决策与回答均由离线桩产生，页面角标固定标注「演示数据 · 离线桩 · 未调用真实模型」，不作为真实接口运行结果呈现。
 8. **Agent 是单步路由，不是多步自主 Agent**：只决定一次 `retrieve` / `query` / `refuse` 并调用一个工具；5 个样例覆盖三分支，桩只证明路由代码路径跑通，不证明模型分类准确率，也不外推为成功率。设计思路、工具映射与证据链四层见 [docs/agent-demo.md](docs/agent-demo.md)。
