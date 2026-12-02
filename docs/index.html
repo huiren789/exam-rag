@@ -133,7 +133,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 </blockquote>
 <hr>
 <h2>核心信息：定位、成品与证据</h2>
-<p><strong>一句话定位</strong>：课程复习时，每个答案都能翻回教材原文核对。</p>
+<p><strong>产品定位</strong>：课程复习时，每个答案都能翻回教材原文核对。</p>
 <p><strong>在线演示（免密钥、免登录）</strong>：<a href="https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R">打开 Demo</a> · <a href="https://huiren789.github.io/exam-rag/prototype/">三页界面原型</a> · <a href="https://huiren789.github.io/exam-rag/agent-eval.html">评测体系解读 Demo</a> · <a href="https://huiren789.github.io/exam-rag/assets/agent-eval-report.pdf">评测体系报告 PDF</a> · <a href="https://huiren789.github.io/exam-rag/assets/demo-walkthrough.webm">▶ 60 秒 Demo 视频（真实操作录屏）</a></p>
 <p><strong>真实用户证据</strong>——另一位同学用 17 天后，在复习中发现本工具与生成式 AI 对同一知识点的答案冲突，点溯源翻到第几章、翻书核实后确认是 AI 有错漏，此后自发形成抽题核对习惯。该行为表明用户将其用于识别生成式 AI 的答案错误；详见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/user_feedback.md"><code>examples/user_feedback.md</code></a>（4 人访谈 / 2 人深度使用，定性非统计）。</p>
 <p><strong>评测报告摘要</strong>——以具体样本集验证产品判断，并公开失败记录：</p>
@@ -246,14 +246,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <p><strong>补充项目（投递 AI 产品 / 多模态 / 内容运营岗时看这个）</strong>：<a href="scenario-landscape.html">行业落地对比 ＋ 视觉评测 Demo</a>——5 款产品 × 课程 / 广告 / 游戏创意三场景，附三张真实生成图与逐条对照；明确区分「能靠改提示词修的偏差」和「得换流程修的偏差」。</p>
 <p><strong>支撑事实</strong>：GitHub 最新 release 为 <strong>v0.8.0</strong>（<a href="https://github.com/huiren789/exam-rag/releases/tag/v0.8.0">发布说明</a>）；112 个带标签资料块 + 6 行章节标题；107 个离线测试全绿（<a href="https://github.com/huiren789/exam-rag/tree/main/tests"><code>tests/</code></a> · <a href="https://github.com/huiren789/exam-rag/blob/main/.github/workflows/tests.yml">CI</a>，<code>python -m unittest discover -s tests -q</code>）；4 轮迭代日志见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/iteration_log.md"><code>examples/iteration_log.md</code></a>。</p>
 <hr>
-<h2>30 秒怎么体验在线 Demo</h2>
+<h2>在线 Demo 体验路径</h2>
 <p>演示入口：<a href="assets/demo-walkthrough.webm">60 秒 Demo 视频</a>（真实操作录屏，带字幕与背景音乐）；<a href="https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R">在线演示</a>（无需注册或 API Key）。按以下顺序操作，可观察三个核心决策：</p>
 <table>
 <thead>
 <tr>
 <th>步骤</th>
 <th>点哪里</th>
-<th>你会看到什么</th>
+<th>观察要点</th>
 </tr>
 </thead>
 <tbody>
@@ -281,9 +281,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <li><strong>样本量小、口径不可混用</strong>：24 题离线确定性评测与 6 题真实抽检是两套口径、不可相减；9 题历史基线更旧，同样不可比；不写「准确率 XX%」，不外推为真实成功率。</li>
 <li><strong>检索不是真语义</strong>：默认词面匹配；TF-IDF 是字符 bigram，不是同义词级语义；向量模式需额外依赖与模型下载。</li>
 <li><strong>拒答是流程约束，不是独立分类器</strong>：靠提示词限定 + 评测集中的拒答统计；不支持多轮上下文，PDF 导入只生成待人工核定的草稿，教材第三章缺正文。</li>
-<li><strong>无商业用户、外部反馈为 4 人小规模定性访谈</strong>：内置语料来自作者逐页拍摄整理的《教育测量与评价》，只保留结构化文本、不含原书扫描图。已收集 4 位同学的真实试用反馈（转述、无截图、无对照实验），其中 2 位形成深度使用：一位用 17 天，曾在复习中发现本工具与生成式 AI 对同一知识点答案冲突、点溯源翻书核实后确认 AI 有错漏，此后自发形成抽题核对习惯；另一位无人指导地走出「找题 → 想考点 → 回想知识点 → 不全时查证 → 结合题目作答」工作流，并自发用于列全知识点清单。另有 1 位用了 6 天、打开不到 5 次（未留住），1 位指出原文输出"不够精简"。这是定性访谈而非统计验证，不写百分比；详见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/user_feedback.md"><code>examples/user_feedback.md</code></a>。</li>
+<li><strong>无商业用户、外部反馈为 4 人小规模定性访谈</strong>：内置语料来自作者逐页拍摄整理的《教育测量与评价》，只保留结构化文本、不含原书扫描图。已收集 4 位同学的真实试用反馈（转述、无截图、无对照实验），其中 2 位形成深度使用：一位用 17 天，曾在复习中发现本工具与生成式 AI 对同一知识点答案冲突、点溯源翻书核实后确认 AI 有错漏，此后自发形成抽题核对习惯；另一位无人指导地走出「找题 → 想考点 → 回想知识点 → 不全时查证 → 结合题目作答」工作流，并自发用于列全知识点清单。另有 1 位用了 6 天、打开不到 5 次（未形成持续使用），1 位指出原文输出"不够精简"。这是定性访谈而非统计验证，不写百分比；详见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/user_feedback.md"><code>examples/user_feedback.md</code></a>。</li>
 <li><strong>用户调研材料为事后回顾整理</strong>：家教经历没有当时的访谈稿或分数记录，素材来自事后口述回忆，已如实标注，不补造数据。</li>
-<li><strong>Demo 视频是真实操作录屏，无剪辑拼接</strong>：画面由浏览器真实点击与输入录成（60 秒），字幕为录制时叠加的说明；背景音乐为 Mixkit 曲库流行曲「Feeling Happy」（Ahjay Stelino），依 <a href="https://mixkit.co/license/modal/musicFree/">Stock Music Free License</a> 使用——可商用、无需署名，音乐经降音量与低通处理以免盖过画面。视频走的是演示数据，不冒充真实接口运行结果。</li>
+<li><strong>Demo 视频是真实操作录屏，无剪辑拼接</strong>：画面由浏览器真实点击与输入录成（60 秒），字幕为录制时叠加的说明；背景音乐为 Mixkit 曲库流行曲「Feeling Happy」（Ahjay Stelino），依 <a href="https://mixkit.co/license/modal/musicFree/">Stock Music Free License</a> 使用——可商用、无需署名，音乐经降音量与低通处理以免盖过画面。视频使用预置演示数据，不作为真实接口运行结果呈现。</li>
 </ol></article></main>
 <footer>独立公开网页 · 源码与原始证据见 <a href="https://github.com/huiren789/exam-rag">GitHub 仓库</a> · 页面由仓库 Markdown 生成</footer>
 </body>
