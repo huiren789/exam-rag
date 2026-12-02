@@ -1,0 +1,210 @@
+{
+ "meta": {
+  "version": "eval-v2-2026-11",
+  "material": "data/material.txt",
+  "material_sha256": "7020628720e6a34a87fcbd50c7bae9c0d7fa8266f83d962817907b48c51123b0",
+  "created": "2026-11-29",
+  "note": "人工标注，标注时仅依据教材，不参考模型输出；新字段用 .get() 读取，保留 expected 以兼容旧评测命令。"
+ },
+ "total": 24,
+ "by_type": {
+  "hit": 10,
+  "refuse": 6,
+  "trace": 4,
+  "exam": 4
+ },
+ "cases": [
+  {
+   "id": "E01",
+   "question": "难度的定义",
+   "type": "hit",
+   "chapter": "第六章",
+   "expected_level": "掌握",
+   "should_refuse": false
+  },
+  {
+   "id": "E02",
+   "question": "信度的定义",
+   "type": "hit",
+   "chapter": "第四章",
+   "expected_level": "理解",
+   "should_refuse": false
+  },
+  {
+   "id": "E03",
+   "question": "效度的定义",
+   "type": "hit",
+   "chapter": "第五章",
+   "expected_level": "理解",
+   "should_refuse": false
+  },
+  {
+   "id": "E04",
+   "question": "重测信度的局限",
+   "type": "hit",
+   "chapter": "第四章",
+   "expected_level": "掌握",
+   "should_refuse": false
+  },
+  {
+   "id": "E05",
+   "question": "什么是内容效度",
+   "type": "hit",
+   "chapter": "第五章",
+   "expected_level": "掌握",
+   "should_refuse": false
+  },
+  {
+   "id": "E06",
+   "question": "信度和效度的区别",
+   "type": "hit",
+   "chapter": "第五章",
+   "expected_level": "理解",
+   "should_refuse": false
+  },
+  {
+   "id": "E07",
+   "question": "常模参照测验是什么意思",
+   "type": "hit",
+   "chapter": "第一章",
+   "expected_level": "了解",
+   "should_refuse": false
+  },
+  {
+   "id": "E08",
+   "question": "区分度怎么计算",
+   "type": "hit",
+   "chapter": "第七章",
+   "expected_level": "掌握",
+   "should_refuse": false
+  },
+  {
+   "id": "E09",
+   "question": "测验的难度会影响什么",
+   "type": "hit",
+   "chapter": "第六章",
+   "expected_level": "掌握",
+   "should_refuse": false
+  },
+  {
+   "id": "E10",
+   "question": "克隆巴赫α系数怎么计算",
+   "type": "hit",
+   "chapter": "第四章",
+   "expected_level": "掌握",
+   "should_refuse": false
+  },
+  {
+   "id": "E11",
+   "question": "这门课期末考试的报名截止日期是哪天",
+   "type": "refuse",
+   "chapter": null,
+   "expected_level": null,
+   "should_refuse": true
+  },
+  {
+   "id": "E12",
+   "question": "授课教师的办公电话是多少",
+   "type": "refuse",
+   "chapter": null,
+   "expected_level": null,
+   "should_refuse": true
+  },
+  {
+   "id": "E13",
+   "question": "这本教材的 ISBN 号是多少",
+   "type": "refuse",
+   "chapter": null,
+   "expected_level": null,
+   "should_refuse": true
+  },
+  {
+   "id": "E14",
+   "question": "2027 年考研国家线是多少",
+   "type": "refuse",
+   "chapter": null,
+   "expected_level": null,
+   "should_refuse": true
+  },
+  {
+   "id": "E15",
+   "question": "校园卡补办地点在哪里",
+   "type": "refuse",
+   "chapter": null,
+   "expected_level": null,
+   "should_refuse": true
+  },
+  {
+   "id": "E16",
+   "question": "本课程的上课教室在几号楼",
+   "type": "refuse",
+   "chapter": null,
+   "expected_level": null,
+   "should_refuse": true
+  },
+  {
+   "id": "E17",
+   "question": "重测信度的误差变异来源是什么",
+   "type": "trace",
+   "chapter": "第四章",
+   "expected_level": "理解",
+   "should_refuse": false
+  },
+  {
+   "id": "E18",
+   "question": "克隆巴赫α系数的公式是什么",
+   "type": "trace",
+   "chapter": "第四章",
+   "expected_level": "掌握",
+   "should_refuse": false
+  },
+  {
+   "id": "E19",
+   "question": "项目区分度的定义是什么",
+   "type": "trace",
+   "chapter": "第七章",
+   "expected_level": "了解",
+   "should_refuse": false
+  },
+  {
+   "id": "E20",
+   "question": "目标参照测验是什么意思",
+   "type": "trace",
+   "chapter": "第一章",
+   "expected_level": "了解",
+   "should_refuse": false
+  },
+  {
+   "id": "E21",
+   "question": "信度",
+   "type": "exam",
+   "chapter": "第四章",
+   "expected_level": "掌握",
+   "should_refuse": false
+  },
+  {
+   "id": "E22",
+   "question": "效度",
+   "type": "exam",
+   "chapter": "第五章",
+   "expected_level": "掌握",
+   "should_refuse": false
+  },
+  {
+   "id": "E23",
+   "question": "难度",
+   "type": "exam",
+   "chapter": "第六章",
+   "expected_level": "掌握",
+   "should_refuse": false
+  },
+  {
+   "id": "E24",
+   "question": "项目区分度",
+   "type": "exam",
+   "chapter": "第七章",
+   "expected_level": "掌握",
+   "should_refuse": false
+  }
+ ]
+}

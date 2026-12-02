@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExamRAG Studio · AI 构建过程回放</title>
+<style>
+:root{--bg:#0b1022;--bg2:#111a36;--card:#151f3d;--line:#2a3760;--ink:#eef2ff;--muted:#96a3c8;--brand:#8aa4ff;--brand2:#4fd1c0;--gold:#ffcf6b;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{height:100%;background:var(--bg)}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,#1b2a55 0%,var(--bg) 55%);color:var(--ink);font-family:Inter,"Microsoft YaHei",sans-serif;overflow:hidden}
+.stage{width:1440px;height:900px;position:relative;padding:70px 90px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--muted);letter-spacing:.1em}
+.top .dot{width:9px;height:9px;border-radius:50%;background:var(--brand2);box-shadow:0 0 0 5px rgba(79,209,192,.15)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--brand);text-transform:uppercase;margin-top:38px}
+h1{font-size:52px;line-height:1.18;letter-spacing:-.03em;margin:14px 0 0;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(100deg,#8aa4ff,#4fd1c0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:16px;color:var(--muted);margin-top:14px;max-width:900px;line-height:1.7}
+.panel{margin-top:34px;background:linear-gradient(145deg,rgba(21,31,61,.96),rgba(13,20,44,.96));border:1px solid var(--line);border-radius:18px;padding:26px 30px;box-shadow:0 24px 70px rgba(0,0,0,.4);min-height:330px}
+.panel h2{font-size:20px;margin:0 0 16px;display:flex;align-items:center;gap:11px}
+.panel h2 .n{font-family:var(--mono);font-size:12px;color:var(--gold);border:1px solid var(--gold);padding:3px 8px;border-radius:6px}
+.code{background:#080d1c;border:1px solid #23315c;border-radius:11px;padding:16px 19px;font-family:var(--mono);font-size:13px;line-height:1.75;color:#c3d2ff;white-space:pre-wrap;max-height:236px;overflow:hidden}
+.code .k{color:#ffcf8b}.code .c{color:#6f80ad}.code .g{color:#7fd8c8}.code .p{color:#a99cff}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:11px 14px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:9px;font-size:13.5px;align-items:center}
+.row b{color:var(--brand2);font-family:var(--mono);font-size:12px}
+.row span{color:#d5ddf7}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.chip{padding:11px 17px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04);font-size:14px}
+.chip.on{border-color:var(--brand2);background:rgba(79,209,192,.12);color:var(--brand2)}
+.footer{position:absolute;bottom:36px;left:90px;right:90px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
+.progress{display:flex;gap:8px}
+.progress i{width:34px;height:4px;border-radius:9px;background:var(--line);display:block;transition:.4s}
+.progress i.on{background:var(--brand2)}
+.scene{position:absolute;inset:0;padding:70px 90px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .45s}
+.scene.on{opacity:1;pointer-events:auto}
+.big{font-size:120px;line-height:1;font-weight:800;letter-spacing:-.06em;background:linear-gradient(120deg,#8aa4ff,#4fd1c0);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:80px}
+.endlinks{display:flex;gap:16px;margin-top:40px}
+.link{padding:18px 26px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:15px}
+.link b{display:block;color:var(--gold);font-size:12px;margin-bottom:5px;font-family:var(--mono)}
+</style>
+</head>
+<body>
+
+<!-- 幕 0：开场 -->
+<div class="scene on" data-s="0">
+  <div class="top"><span class="dot"></span>EXAMRAG STUDIO / BUILD STORY</div>
+  <div class="big">01 → 04</div>
+  <div class="kicker" style="margin-top:36px">用 AI 把想法快速变成产品</div>
+  <h1>从一句岗位要求，<br>到一个<em>可点开、可演示</em>的产品。</h1>
+  <p class="sub">下面四幕是真实构建过程：需求拆解 → AI 生成 → 人工校准 → 公开交付。<br>每一步都有可核对的产物，不是"我用了 AI"这句话。</p>
+  <div class="footer"><span>Trae / AI 辅助开发 · 零付费工具链</span><div class="progress"><i class="on"></i><i></i><i></i><i></i></div></div>
+</div>
+
+<!-- 幕 1：需求 -->
+<div class="scene" data-s="1">
+  <div class="top"><span class="dot"></span>STEP 01 / 需求翻译</div>
+  <div class="kicker">把 JD 变成可执行的产品需求</div>
+  <h1>先想清楚，<em>面试官到底要看什么。</em></h1>
+  <div class="panel">
+    <h2><span class="n">JD</span> 三个岗位的共同缺口</h2>
+    <div class="rows">
+      <div class="row"><b>A6 · 小红书</b><span>"不要求手写完整代码，但要求有<b style="color:var(--gold)">用 AI 把想法快速变成产品</b>的实操经验" → 必须有构建过程证据</span></div>
+      <div class="row"><b>A7 · 网易游戏</b><span>"有<b style="color:var(--gold)">产品界面设计</b>者优先" → 界面不能是命令行，要有设计语言</span></div>
+      <div class="row"><b>B9 · 网易游戏</b><span>创意设计岗要<b style="color:var(--gold)">视觉作品集</b> → 静态截图不够，要能点开体验</span></div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:20px">结论：做一个<b style="color:var(--brand2)">公开可点开的单页产品</b>，把已有的 RAG 与 Agent 能力可视化，并留下完整构建轨迹。</p>
+  <div class="footer"><span>需求先于代码 · 不编造岗位没要求的能力</span><div class="progress"><i class="on"></i><i></i><i></i><i></i></div></div>
+</div>
+
+<!-- 幕 2：AI 生成 -->
+<div class="scene" data-s="2">
+  <div class="top"><span class="dot"></span>STEP 02 / AI 生成骨架</div>
+  <div class="kicker">提示词 → 页面结构 + 设计系统 + 交互逻辑</div>
+  <h1>把结构交给 AI，<em>把判断留给自己。</em></h1>
+  <div class="panel">
+    <h2><span class="n">PROMPT</span> 实际使用的提示词（节选）</h2>
+    <div class="code"><span class="c">// 输入给 AI 的需求描述</span>
+做一个 ExamRAG 作品集单页：<span class="g">三场景</span>（课程复习 / Agent 决策 / 评测看板）。
+课程复习要能提问、切词面与 TF-IDF 两档、点依据句高亮原文、资料没有就拒答。
+Agent 决策要把 decide→route→tool→evidence 做成<span class="g">逐步点亮的轨迹</span>。
+视觉要深空蓝紫渐变、玻璃卡片、响应式、深浅主题，不要用 CDN 和外部字体。
+数据用本地 JSON，<span class="p">file:// 直接打开也能跑</span>。</div>
+  </div>
+  <div class="chips" style="margin-top:18px">
+    <span class="chip on">✓ 结构生成</span><span class="chip on">✓ 设计系统</span><span class="chip on">✓ 三场景交互</span><span class="chip">✓ 无障碍降级</span>
+  </div>
+  <div class="footer"><span>AI 出骨架与样式，人工负责口径与取舍</span><div class="progress"><i></i><i class="on"></i><i></i><i></i></div></div>
+</div>
+
+<!-- 幕 3：人工校准 -->
+<div class="scene" data-s="3">
+  <div class="top"><span class="dot"></span>STEP 03 / 人工校准</div>
+  <div class="kicker">AI 可以生成页面，但不能替你核对事实</div>
+  <h1>真正费劲的地方，<em>不是写代码。</em></h1>
+  <div class="panel">
+    <h2><span class="n">CHECK</span> 四项必须人工确认的事</h2>
+    <div class="rows">
+      <div class="row"><b>复跑测试</b><span>本机 <b style="color:var(--gold)">118 测试全绿</b>，历史 31 / 89 / 107 均为旧快照，不跨口径相减</span></div>
+      <div class="row"><b>数据口径</b><span>资料块实测 117（111 带标签 + 6 章节）；拒答判定用检索器真实分数 4.0 &lt; 阈值 5.0</span></div>
+      <div class="row"><b>不编造</b><span>不做游戏剧情知识库；游戏相关只做界面语言，避免引入无法溯源的设定</span></div>
+      <div class="row"><b>静态边界</b><span>页面显式标注"演示模式：预生成真实轨迹，非在线推理"，不把静态页当线上服务</span></div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:20px">这一步决定了作品是"看着热闹"还是<b style="color:var(--brand2)">经得起面试官追问</b>。</p>
+  <div class="footer"><span>来源可溯 · 分类唯一 · 无证据只标待补</span><div class="progress"><i></i><i></i><i class="on"></i><i></i></div></div>
+</div>
+
+<!-- 幕 4：交付 -->
+<div class="scene" data-s="4">
+  <div class="top"><span class="dot"></span>STEP 04 / 公开交付</div>
+  <div class="kicker">能点开、能录屏、能归档</div>
+  <h1>交付的不是代码，<em>是别人能体验的产品。</em></h1>
+  <div class="panel" style="min-height:280px">
+    <h2><span class="n">SHIP</span> 三件产物</h2>
+    <div class="rows">
+      <div class="row"><b>Demo 链接</b><span>GitHub Pages 公开链接 · 无需登录、无需分享码、手机可看</span></div>
+      <div class="row"><b>录屏</b><span>构建过程（本片）+ 成品操作演示，字幕内嵌，可直接播放</span></div>
+      <div class="row"><b>资料库归档</b><span>01 项目成果 / 05 证据材料 / 03 工具与技能 / 04 复盘经验，来源统一标 GitHub</span></div>
+    </div>
+  </div>
+  <div class="endlinks">
+    <div class="link"><b>源码</b>github.com/huiren789/exam-rag</div>
+    <div class="link"><b>产品</b>huiren789.github.io/exam-rag/studio/</div>
+  </div>
+  <div class="footer"><span>ExamRAG Studio · 2026-12-02</span><div class="progress"><i></i><i></i><i></i><i class="on"></i></div></div>
+</div>
+
+<script>
+(function(){
+  const scenes=[...document.querySelectorAll('.scene')];
+  let i=0;
+  function show(n){scenes.forEach((s,k)=>s.classList.toggle('on',k===n));}
+  window.__showStory=show;
+  show(0);
+})();
+</script>
+</body>
+</html>
