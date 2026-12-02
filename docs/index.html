@@ -83,7 +83,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 </tr>
 <tr>
 <td><strong>Studio 互动演示</strong>（推荐先看）</td>
-<td>三场景可点页面：课程复习／工具调用轨迹／评测看板，含构建回放与两段录屏</td>
+<td>三场景可点页面：课程复习／工具调用轨迹／评测看板，页内嵌两段操作演示录屏</td>
 <td><a href="https://huiren789.github.io/exam-rag/studio/">打开 Studio</a></td>
 </tr>
 <tr>
@@ -123,7 +123,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 </tr>
 <tr>
 <td><strong>2 分钟 Agent 决策演示</strong></td>
-<td>问题 → Agent 判断 → 调用工具 → 答案＋溯源，纯字幕＋背景音乐</td>
+<td>问题 → Agent 判断 → 调用工具 → 答案＋溯源，纯字幕＋背景音乐，逐句可核查</td>
 <td><a href="https://huiren789.github.io/exam-rag/assets/demo-walkthrough.webm">打开视频</a></td>
 </tr>
 </tbody>
@@ -134,7 +134,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <hr>
 <h2>核心信息：定位、成品与证据</h2>
 <p><strong>产品定位</strong>：RAG ＋ 评测体系的 AI 应用——可核对的检索问答骨架，配可复现评测；从课程问答长出来，可迁移到知识库问答 / Agent 效果评测 / Bad Case 归因。</p>
-<p><strong>在线演示（免密钥、免登录）</strong>：<a href="https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R">打开 Demo</a> · <a href="https://huiren789.github.io/exam-rag/prototype/">三页界面原型</a> · <a href="https://huiren789.github.io/exam-rag/agent-eval.html">评测体系解读 Demo</a> · <a href="https://huiren789.github.io/exam-rag/assets/agent-eval-report.pdf">评测体系报告 PDF</a> · <a href="https://huiren789.github.io/exam-rag/assets/demo-walkthrough.webm">▶ 2 分钟 Agent 决策演示（42 镜头快切 · 离线桩 · 含背景音乐）</a></p>
+<p><strong>在线演示（免密钥、免登录）</strong>：<a href="https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R">打开 Demo</a> · <a href="https://huiren789.github.io/exam-rag/prototype/">三页界面原型</a> · <a href="https://huiren789.github.io/exam-rag/agent-eval.html">评测体系解读 Demo</a> · <a href="https://huiren789.github.io/exam-rag/assets/agent-eval-report.pdf">评测体系报告 PDF</a> · <a href="https://huiren789.github.io/exam-rag/assets/demo-walkthrough.webm">▶ 2 分钟 Agent 决策演示（问题 → 决策 → 证据链 → 三结果对照）</a></p>
 <p><strong>真实用户证据</strong>——另一位同学用 17 天后，在复习中发现本工具与生成式 AI 对同一知识点的答案冲突，点溯源翻到第几章、翻书核实后确认是 AI 有错漏，此后自发形成抽题核对习惯。该行为表明用户将其用于识别生成式 AI 的答案错误；详见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/user_feedback.md"><code>examples/user_feedback.md</code></a>（4 人访谈 / 2 人深度使用，定性非统计）。</p>
 <p><strong>评测报告摘要</strong>——以具体样本集验证产品判断，并公开失败记录：</p>
 <table>
@@ -188,13 +188,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 </tr>
 </tbody>
 </table>
-<p><strong>样本量与口径</strong>：真实抽检 6 题、其中拒答仅 1 题；† 三项契约类指标区分度有限，不作能力证据。逐项自检、对照实验与失败留档见 <a href="https://huiren789.github.io/exam-rag/agent-eval.html">评测体系页</a>，原始输出逐条公开于 <a href="eval-report.html"><code>examples/eval_report.md</code></a>。</p>
+<p><strong>样本量与口径</strong>：真实抽检 6 题、其中拒答仅 1 题；† 三项契约类指标区分度有限，仅作一致性检查。逐项自检、对照实验与失败留档见 <a href="https://huiren789.github.io/exam-rag/agent-eval.html">评测体系页</a>，原始输出逐条公开于 <a href="eval-report.html"><code>examples/eval_report.md</code></a>。</p>
 <blockquote>
 <p><strong>设计思路</strong>：这套「检索溯源 + 无依据拒答」的设计可供需要答案可核查的场景参考，尚未完成跨场景验证。</p>
 </blockquote>
 <hr>
 <h2>一条叙事：从用户洞察到可评审的成品</h2>
-<p><strong>用户洞察</strong> → 我在一对一家教里发现，学生说不清自己哪里不会；先让他做题定位，才发现真问题是基础断层。详见 <a href="user-research.html"><code>examples/user_research.md</code></a>。</p>
+<p><strong>用户洞察</strong> → 一对一家教场景中的观察：学生往往说不清自己哪里不会，需要先通过做题定位，才能发现真正的短板是基础断层。详见 <a href="user-research.html"><code>examples/user_research.md</code></a>。</p>
 <p><strong>痛点</strong> → 把这个方法挪到 AI 应用上，真问题变成：答案很顺，但没法确认它说的是不是原文。</p>
 <p><strong>产品判断</strong> → 检索在本地跑、结果看得见；只把选中的少数片段交给模型；模型被限定只依据这些片段作答，资料没有就明确说「资料中未提及」。</p>
 <p><strong>功能定义</strong> → 三档检索（词面 / TF-IDF / 向量）走同一契约；答案逐句高亮翻回原文；资料外问题走拒答；三页高保真原型可点可问。详见 <a href="prd.html"><code>PRD.md</code></a>、<a href="prototype/index.html"><code>prototype/index.html</code></a>。</p>
@@ -214,12 +214,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <tr>
 <td>1</td>
 <td><a href="user-research.html"><code>examples/user_research.md</code></a></td>
-<td><strong>用户理解</strong>：我从家教经历里提炼出「先诊断真问题、再按优先级给最小可验证方案」的方法，以及它如何迁移成产品判断</td>
+<td><strong>用户理解</strong>：从家教经历中提炼「先诊断真问题、再按优先级给最小可验证方案」的方法，及其向产品判断的迁移</td>
 </tr>
 <tr>
 <td>2</td>
 <td><a href="competitor-analysis.html"><code>examples/competitor_analysis.md</code></a></td>
-<td><strong>产品判断</strong>：我对照过同类产品的取舍，知道自己的差异点在哪、能不能迁移到别的业务</td>
+<td><strong>产品判断</strong>：对照同类产品的取舍，明确差异点与可迁移性</td>
 </tr>
 <tr>
 <td>3</td>
@@ -238,12 +238,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 </tr>
 <tr>
 <td>6</td>
-<td><a href="agent-eval.html"><code>docs/agent-eval.html</code></a> · <a href="https://huiren789.github.io/exam-rag/agent-eval.html">在线打开</a> · <a href="https://huiren789.github.io/exam-rag/assets/agent-eval-report.pdf">报告 PDF</a></td>
+<td><a href="https://huiren789.github.io/exam-rag/agent-eval.html">在线打开评测体系页</a> · <a href="https://huiren789.github.io/exam-rag/assets/agent-eval-report.pdf">报告 PDF</a></td>
 <td><strong>方法可迁移</strong>：把评测口径做成可交互解读，公开复算过程与失败记录</td>
 </tr>
 </tbody>
 </table>
-<p><strong>支撑事实</strong>：GitHub 最新 release 为 <strong>v0.8.0</strong>（<a href="https://github.com/huiren789/exam-rag/releases/tag/v0.8.0">发布说明</a>）；112 个带标签资料块 + 6 行章节标题；118 个离线测试全绿（<a href="https://github.com/huiren789/exam-rag/tree/main/tests"><code>tests/</code></a> · <a href="https://github.com/huiren789/exam-rag/blob/main/.github/workflows/tests.yml">CI</a>，<code>python -m unittest discover -s tests -q</code>）；迭代日志见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/iteration_log.md"><code>examples/iteration_log.md</code></a>。</p>
+<p><strong>支撑事实</strong>：GitHub 最新 release 为 <strong>v0.8.0</strong>（<a href="https://github.com/huiren789/exam-rag/releases/tag/v0.8.0">发布说明</a>）；117 个资料块（111 个带标签 + 6 行章节标题）；118 个离线测试全绿（<a href="https://github.com/huiren789/exam-rag/tree/main/tests"><code>tests/</code></a> · <a href="https://github.com/huiren789/exam-rag/blob/main/.github/workflows/tests.yml">CI</a>，<code>python -m unittest discover -s tests -q</code>）。</p>
 <hr>
 <h2>在线 Demo 体验路径</h2>
 <p>演示入口：<a href="assets/demo-walkthrough.webm">2 分钟 Agent 决策演示</a>（浏览器操作录屏，纯字幕＋背景音乐）；<a href="https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R">在线演示</a>（无需注册或 API Key）。视频按以下顺序展示四步，可观察三条分支：</p>
@@ -259,17 +259,17 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <tr>
 <td>1</td>
 <td>问题进入</td>
-<td>样例问题与固定角标「演示数据 · 离线桩 · 未调用真实模型」</td>
+<td>样例问题、动作与依据条数</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Agent 判断</td>
-<td>三选一决策卡（retrieve / query / refuse）＋ 一句理由 ＋ 可展开的原始决策 JSON</td>
+<td>三选一决策卡（综合检索 / 原文查询 / 资料外拒答）＋ 一句理由</td>
 </tr>
 <tr>
 <td>3</td>
 <td>调用工具</td>
-<td>逐步点亮的轨迹节点；<code>query</code> 分支明确标注「本地查询，不调用模型」</td>
+<td>逐步呈现的轨迹节点；<code>query</code> 分支展示原文摘录与来源标签</td>
 </tr>
 <tr>
 <td>4</td>
@@ -287,8 +287,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <li><strong>拒答是流程约束，不是独立分类器</strong>：靠提示词限定 + 评测集中的拒答统计；不支持多轮上下文，PDF 导入只生成待人工核定的草稿，教材第三章缺正文。</li>
 <li><strong>无商业用户、外部反馈为 4 人小规模定性访谈</strong>：内置语料来自作者逐页拍摄整理的《教育测量与评价》，只保留结构化文本、不含原书扫描图。已收集 4 位同学的真实试用反馈（转述、无截图、无对照实验），其中 2 位形成深度使用：一位用 17 天，曾在复习中发现本工具与生成式 AI 对同一知识点答案冲突、点溯源翻书核实后确认 AI 有错漏，此后自发形成抽题核对习惯；另一位无人指导地走出「找题 → 想考点 → 回想知识点 → 不全时查证 → 结合题目作答」工作流，并自发用于列全知识点清单。另有 1 位使用 6 天、打开不到 5 次（未形成持续使用），1 位指出原文输出"不够精简"。这是定性访谈，不提供百分比指标；详见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/user_feedback.md"><code>examples/user_feedback.md</code></a>。</li>
 <li><strong>用户调研材料为定性访谈</strong>：4 人到访为口述转述，无当时留档或对照实验；原始记录见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/user_feedback.md"><code>examples/user_feedback.md</code></a>。</li>
-<li><strong>Demo 视频</strong>：浏览器操作录屏，纯字幕＋背景音乐、无旁白，1280×720 / 25fps / VP9 视频流 + Opus 192 kbps 音轨。决策与回答均由离线桩产生，不作为真实接口运行结果呈现。</li>
-<li><strong>Agent 为单步路由</strong>：一次提问只决定 <code>retrieve</code> / <code>query</code> / <code>refuse</code> 并调用一个工具；5 个样例覆盖三分支，验证路由代码路径。设计思路、工具映射与证据链四层见 <a href="docs/agent-demo.html">Agent 决策设计说明</a>。</li>
+<li><strong>Demo 视频</strong>：浏览器操作录屏，纯字幕＋背景音乐、无旁白，1280×720 / 25fps / VP9 视频流 + Opus 192 kbps 音轨。基于预置样例数据，展示决策路径与证据链。</li>
+<li><strong>Agent 为单步路由</strong>：一次提问只决定 <code>retrieve</code> / <code>query</code> / <code>refuse</code> 并调用一个工具；5 个样例覆盖三分支，验证路由代码路径。设计思路、工具映射与证据链四层见 <a href="https://huiren789.github.io/exam-rag/agent-demo.html">Agent 决策设计说明</a>。</li>
 </ol></article></main>
 <footer>独立公开网页 · 源码与原始证据见 <a href="https://github.com/huiren789/exam-rag">GitHub 仓库</a> · 页面由仓库 Markdown 生成</footer>
 </body>

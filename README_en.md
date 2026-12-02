@@ -145,7 +145,7 @@ python -m examrag.evaluate --cases examples/eval_cases_real6.json --mode lexical
 
 ## Material format
 
-Write one concept per paragraph and mark each block with 掌握 / 理解 / 了解. The bundled material has **112 tagged blocks plus 6 heading lines**, covering chapters 1, 2, 4, 5, 6 and 7 plus end-of-chapter summaries and exercises. Chapter 3 has no body blocks in the source material.
+Write one concept per paragraph and mark each block with 掌握 / 理解 / 了解. The bundled material has **117 blocks: 111 tagged plus 6 heading lines**, covering chapters 1, 2, 4, 5, 6 and 7 plus end-of-chapter summaries and exercises. Chapter 3 has no body blocks in the source material.
 
 ## Known limitations
 

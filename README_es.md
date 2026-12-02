@@ -145,7 +145,7 @@ python -m examrag.evaluate --cases examples/eval_cases_real6.json --mode lexical
 
 ## Formato del material
 
-Escribe una idea por párrafo y marca cada bloque con 掌握 / 理解 / 了解. El material incluido tiene **112 bloques etiquetados y 6 líneas de encabezado**, de los capítulos 1, 2, 4, 5, 6 y 7 además de resúmenes y ejercicios de fin de capítulo. El texto original no tiene bloques de cuerpo para el capítulo 3.
+Escribe una idea por párrafo y marca cada bloque con 掌握 / 理解 / 了解. El material incluido tiene **117 bloques: 111 etiquetados y 6 líneas de encabezado**, de los capítulos 1, 2, 4, 5, 6 y 7 además de resúmenes y ejercicios de fin de capítulo. El texto original no tiene bloques de cuerpo para el capítulo 3.
 
 ## Limitaciones
 

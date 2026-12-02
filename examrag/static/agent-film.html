@@ -42,7 +42,7 @@ section.shot.active{display:block;animation:slideIn .34s cubic-bezier(.2,.8,.3,1
 .q mark{background:rgba(201,162,39,.28);border-bottom:3px solid var(--gold);padding:0 4px}
 .case-no{display:inline-block;border-left:4px solid var(--branch);padding-left:12px;font-size:18px;color:var(--ink2);margin-bottom:22px}
 .answer-box{background:#fff;border:1px solid #D8D4C8;border-left:5px solid var(--branch);padding:20px 24px;
-  font-size:22px;line-height:1.55;max-width:840px;max-height:250px;overflow:hidden;box-shadow:0 5px 18px rgba(18,22,26,.05)}
+  font-size:21px;line-height:1.5;max-width:700px;max-height:250px;overflow:hidden;box-shadow:0 5px 18px rgba(18,22,26,.05)}
 .answer-box.small{font-size:20px;max-height:190px}
 .tag-row{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
 .tag{padding:6px 12px;border:1px solid #C9C5B9;background:#fff;font-size:16px;color:var(--ink2)}
@@ -66,7 +66,7 @@ section.shot.active{display:block;animation:slideIn .34s cubic-bezier(.2,.8,.3,1
 .ev-row,.chunk-row{border-left:3px solid #C9C5B9;background:#fff;padding:10px 14px;margin-bottom:12px;font-size:17px;line-height:1.45}
 .ev-row.on,.chunk-row.on{border-left-color:var(--branch);background:#FCFAF3}
 .ev-row .tag,.chunk-row .tag{font-size:14px;color:var(--ink2);display:block;margin-bottom:4px}
-.chunk-row{max-height:160px;overflow:hidden;color:var(--ink2)}
+.chunk-row{max-height:220px;overflow:hidden;color:var(--ink2)}
 .score{display:flex;gap:5px;margin-top:8px}
 .score i{width:22px;height:8px;background:#E2DED2;display:block;transform-origin:left;transform:scaleX(0);animation:growX .35s ease forwards}
 .score i.f{background:var(--branch)}
@@ -140,11 +140,11 @@ section.shot.active{display:block;animation:slideIn .34s cubic-bezier(.2,.8,.3,1
   function typeText(el,text,ms){
     if(!el) return;
     var start=performance.now(), n=String(text).length;
-    el.className='typing';
+    el.classList.add('typing');
     function tick(now){
       var p=Math.min(1,(now-start)/ms), take=Math.max(1,Math.floor(n*p));
       el.textContent=String(text).slice(0,take);
-      if(p<1) requestAnimationFrame(tick); else el.className='';
+      if(p<1) requestAnimationFrame(tick); else el.classList.remove('typing');
     }
     requestAnimationFrame(tick);
   }
@@ -171,7 +171,7 @@ section.shot.active{display:block;animation:slideIn .34s cubic-bezier(.2,.8,.3,1
     html('shot-coldopen','<div class="label">结果概览 · 三分支决策</div>'+
       '<div class="answer-box pop" id="coldopen-answer"></div>'+
       '<div class="tag-row">'+d.evidence.map(function(e){return '<span class="tag">'+esc(e.tag)+'</span>';}).join('')+'</div>'+scoreBar(3));
-    typeText(byId('coldopen-answer'),clamp(d.answer,210),1600);
+    typeText(byId('coldopen-answer'),clamp(d.answer,80),1600);
   }
   function renderTitle(){
     html('shot-coldopen','<div class="big pop">ExamRAG <span style="color:var(--branch)">·</span> Agent Decision</div><div class="label">一次决策 · 只调一个工具 · 每句可回溯</div><div class="trace"><span class="node on">问题</span><span class="arrow">→</span><span class="node on">判断</span><span class="arrow">→</span><span class="node on">工具</span><span class="arrow">→</span><span class="node on">答案＋溯源</span></div>');
@@ -222,7 +222,7 @@ section.shot.active{display:block;animation:slideIn .34s cubic-bezier(.2,.8,.3,1
     var h='<div class="ev-layout"><div class="ev-col"><div class="col-head">依据句 '+(idx+1)+'</div>';
     h+='<div class="ev-row on" data-tag="'+esc(e.tag)+'"><span class="tag">'+esc(e.tag)+'</span>'+esc(e.sentence)+'</div>';
     h+=scoreBar(e.score)+'</div><div class="chunk-col"><div class="col-head">资料原文</div>';
-    h+='<div class="chunk-row on" data-tag="'+esc(e.tag)+'"><span class="tag">'+esc(e.tag)+'</span>'+esc(clamp((ch&&ch.text||'').replace(/^【[^】]+】/,''),120))+'</div></div></div>';
+    h+='<div class="chunk-row on" data-tag="'+esc(e.tag)+'"><span class="tag">'+esc(e.tag)+'</span>'+esc(clamp((ch&&ch.text||'').replace(/^【[^】]+】/,''),60))+'</div></div></div>';
     html('shot-evidence',h);
     requestAnimationFrame(drawLinks);
   }

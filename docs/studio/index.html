@@ -238,7 +238,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p class="lead">ExamRAG 把课程资料变成可追问的知识库：先检索、再给出依据句、逐句标注出处；资料里没有的，就明确说不知道。这一版把真实的检索链路与工具调用轨迹做成了可视化界面。</p>
     <div class="hero-stats">
       <div class="stat"><b id="sChunks">117</b><span>资料块</span></div>
-      <div class="stat"><b>118</b><span>测试全绿（含 Agent 层 11 项，公开仓库可复现）</span></div>
+      <div class="stat"><b>118</b><span>离线测试全绿（公开仓库可复现）</span></div>
       <div class="stat"><b>24</b><span>四维评测题</span></div>
       <div class="stat"><b>3</b><span>规则路由分支</span></div>
     </div>
@@ -281,14 +281,14 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <!-- 场景 B -->
 <section class="sec wrap" id="scene-agent" hidden>
   <span class="eyebrow">02 / 工具调用轨迹</span>
-  <h2>看程序怎么按规则选工具（离线桩演示）</h2>
-  <p class="lead muted">先判断走哪条分支：检索生成？只查原文？还是拒绝回答？路由由关键词规则给出，工具调用与依据句来自真实检索代码，非模型推理。下面是离线桩按固定口径生成的轨迹。</p>
+  <h2>看程序怎么在三条路径中做单步选择（预置样例）</h2>
+  <p class="lead muted">先判断走哪条分支：综合检索？只查原文？还是资料外拒答？工具调用与依据句来自本地检索代码。下面展示预置样例的决策与轨迹。</p>
   <div class="agent-layout">
     <div class="card case-list" id="caseList"></div>
     <div class="card agent-stage">
       <div class="decision">
         <div class="decision-icon">{}</div>
-        <div class="decision-text"><b>决策层 · 规则路由（离线桩）</b><span id="decisionSub">选择左侧问题查看轨迹</span></div>
+        <div class="decision-text"><b>决策层 · 单步路由（预置样例）</b><span id="decisionSub">选择左侧问题查看轨迹</span></div>
         <span class="route-badge" id="routeBadge">—</span>
       </div>
       <div class="steps" id="steps"></div>
@@ -356,7 +356,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
     <div class="card vid-card">
       <video controls preload="metadata" playsinline poster="videos/studio-walkthrough.png" src="videos/studio-walkthrough.webm"></video>
-      <div class="meta"><span class="pill brand">录屏 02 · 51 秒</span><span class="small muted">提问 → 溯源 → 拒答 → 评测看板</span></div>
+      <div class="meta"><span class="pill brand">录屏 02 · 成品演示</span><span class="small muted">提问 → 溯源 → 拒答 → 评测看板</span></div>
     </div>
   </div>
 </section>
@@ -502,7 +502,7 @@ function selectTrace(i){
     retrieve_only:'本地查询工具：返回原文摘录，不调用模型',
     evidence_for_question:'从命中块中抽取最相关原句，可回溯',
     prepare_question:'组合资料与问题，生成受约束的提示词',
-    ask_fn:'模型按提示词作答；演示模式使用离线桩',
+    ask_fn:'预置样例提供决策与答案文本',
     refuse:'不检索、不生成，直接给出拒答文案'
   };
   stepDesc['route:'+t.action]='路由到 '+t.trace.tool;

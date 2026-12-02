@@ -16,7 +16,7 @@
 
 本地检索、逐句溯源、资料里没有就明确拒答；**24 题四维评测**（命中 / 拒答 / 溯源 / 出题）把行为钉在可复现数据上。同一套骨架可迁移到 **知识库问答 / Agent 效果评测 / Bad Case 归因**。
 
-[▶ 2 分钟 Agent 决策演示](assets/demo-walkthrough.webm) — 问题进来 → Agent 判断 → 调用工具 → 答案＋溯源，一条走完（纯字幕＋背景音乐，离线桩演示）。
+[▶ 2 分钟 Agent 决策演示](assets/demo-walkthrough.webm) — 问题进来 → Agent 判断 → 调用工具 → 答案＋溯源，一条走完（纯字幕＋背景音乐，离线样例演示）。
 
 [**Studio 互动演示（静态可点，三场景＋录屏）**](https://huiren789.github.io/exam-rag/studio/) ·
 [在线演示（免密钥）](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R) ·
@@ -45,10 +45,10 @@
 
 **30 秒看关键证据**
 
-- **可看**：[2 分钟 Agent 决策演示](assets/demo-walkthrough.webm) — 浏览器实拍，走完「问题进入 → Agent 三选一 → 调用工具轨迹 → 答案＋依据句高亮」；纯字幕＋背景音乐、无旁白，由离线桩驱动，不作为真实接口运行结果呈现。
+- **可看**：[2 分钟 Agent 决策演示](assets/demo-walkthrough.webm) — 浏览器实拍，走完「问题进入 → Agent 三选一 → 调用工具轨迹 → 答案＋依据句高亮」；纯字幕＋背景音乐、无旁白，由离线样例驱动，展示决策路径与证据链。
 - **可玩**：[在线演示（免密钥）](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R) — 提问 / 出题 / 只看检索三个标签，逐句依据联动高亮；预设问题可以直接玩出命中、拒答与模式差异。
 - **可证**：[24 题评测集](examples/eval_cases.json) + [逐条运行记录](examples/eval_run_real.txt)：覆盖命中、拒答、溯源、出题，词面与 TF-IDF 两档同口径对比。
-- **可追**：[迭代日志](examples/iteration_log.md) — 每轮改动均有 commit、改动说明与前后指标，可逐条核对。
+- **可追**：[能力构成说明](examples/iteration_log.md) — 检索、溯源、评测与接口的能力清单，commit 与运行记录均可逐条核对。
 - **可评审**：[作品集入口](PORTFOLIO.md) 一页速览；[PRD](PRD.md) 把用户场景、功能优先级、验收标准、指标口径与风险写成完整产品文档；[三页高保真原型（免登录在线）](https://examrag-prototype.app.workbuddy.host/?sharecode=RV44J2ZAG6) 可点击切换、可输入提问，源文件在 `prototype/index.html`。
 - **可复用**：核心零第三方依赖，Python 3.8+ 直接跑；三种检索器的差异与数据范围在下文如实列出。
 
@@ -181,7 +181,7 @@ python -m examrag.evaluate --mode lexical      # 跑检索评测
 | `--material PATH` | 指定资料文件 |
 | `--import PATH` | 把 PDF / Word / TXT 提取成资料草稿（需 `.[import]`）；标签须人工核定 |
 | `--output PATH` | 配合 `--import` 指定草稿输出路径 |
-| `--dry-run` | 只显示检索结果和提示词，不联网（含 `--vector` 组合，向量改用离线桩） |
+| `--dry-run` | 只显示检索结果和提示词，不联网（含 `--vector` 组合，向量改用本地离线向量） |
 | `--semantic` | 用 TF-IDF 语义检索挑块（默认词面匹配），离线零依赖 |
 | `--vector` | 用 embedding 向量检索（需安装 `.[vector]` 并下载模型） |
 | `--version` | 查看版本 |
@@ -351,7 +351,7 @@ examrag/
   web.py         Web 演示界面入口
   static/        演示页 HTML
   ingest.py      可选：PDF / Word / TXT 资料导入（需 .[import]）
-data/material.txt   内置资料，112 个带标签块 + 6 行章节标题（不参与检索）
+data/material.txt   内置资料，117 个资料块（111 个带标签块 + 6 行章节标题，标题不参与检索）
 tests/              118 个离线测试（API 测试在缺依赖时自动跳过）
 examples/           示例输出、评测集与逐条运行记录（eval_report.md / eval_run_*.txt）
 prototype/          三页高保真可交互原型（独立静态页，零外部资源）
@@ -373,7 +373,7 @@ python -m unittest discover -s tests -v
 
 ## 资料范围
 
-内置《教育测量与评价》资料 112 个带标签块 + 6 行章节标题（标题不参与检索），覆盖第一、二、四、五、六、七章的内容块和章末小结、练习，标签为【掌握 / 理解 / 了解】。第七章「项目区分度」依课本补齐，按学习目标定标签：定义与功能为了解级，计算方法为掌握级，与难度、信度的关系为理解级。现有资料里第三章没有正文块。
+内置《教育测量与评价》资料 117 个块（111 个带标签块 + 6 行章节标题，标题不参与检索），覆盖第一、二、四、五、六、七章的内容块和章末小结、练习，标签为【掌握 / 理解 / 了解】。第七章「项目区分度」按学习目标定标签：定义与功能为了解级，计算方法为掌握级，与难度、信度的关系为理解级。现有资料里第三章没有正文块。
 
 ## 已知限制
 

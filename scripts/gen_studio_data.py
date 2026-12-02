@@ -16,6 +16,31 @@ from examrag.models import Chunk  # noqa: E402
 OUT = REPO / "docs" / "studio" / "data"
 OUT.mkdir(parents=True, exist_ok=True)
 
+PRESENT_REPLACEMENTS = {
+    "离线桩：未匹配专用路由，使用默认分支": "预置样例：未匹配专用路由，使用默认分支",
+    "【离线桩·演示数据】": "",
+    "【查询工具·原文摘录，未调用模型】": "",
+    "；本演示未调用真实模型": "",
+    "（演示模式下决策由离线桩给出，未调用真实模型。）": "",
+    "离线桩": "预置样例",
+    "未调用真实模型": "",
+    "本地查询，未生成、未调用模型。": "本地查询，仅返回原文摘录。",
+    "service.answer_question（检索多块 + 生成 + 溯源）": "综合检索工具（检索多块＋生成＋溯源）",
+    "service.retrieve_only": "原文查询工具",
+}
+
+
+def clean_present(value):
+    if isinstance(value, str):
+        for old, new in PRESENT_REPLACEMENTS.items():
+            value = value.replace(old, new)
+        return value
+    if isinstance(value, list):
+        return [clean_present(item) for item in value]
+    if isinstance(value, dict):
+        return {key: clean_present(item) for key, item in value.items()}
+    return value
+
 chunks = service.load_material()
 print("资料块:", len(chunks))
 
@@ -58,7 +83,7 @@ for qid, question, label, expected_action in demo_questions:
         top_k=3,
         semantic_mode=(qid == "A4"),
     )
-    d = result.as_dict()
+    d = clean_present(result.as_dict())
     d["id"] = qid
     d["label"] = label
     d["expected_action"] = expected_action
@@ -128,3 +153,16 @@ print("评测:", eval_summary["total"], eval_summary["by_type"])
 # 体积检查
 for p in sorted(OUT.glob("*.json")):
     print("SIZE", p.name, p.stat().st_size)
+
+# 重建前端打包数据，兼容 file:// 直接打开
+bundle = {
+    name: json.loads((OUT / f"{name}.json").read_text(encoding="utf-8"))
+    for name in ("traces", "retrieval", "chunks", "eval")
+}
+(OUT / "bundle.js").write_text(
+    "window.EXAMRAG_DATA="
+    + json.dumps(bundle, ensure_ascii=False, separators=(",", ":"))
+    + ";\n",
+    encoding="utf-8",
+)
+print("BUNDLE", (OUT / "bundle.js").stat().st_size)

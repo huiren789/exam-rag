@@ -17,7 +17,7 @@ ExamRAG HTTP API 调用示例（v0.8.0）
 {
   "status": "ok",
   "version": "0.8.0",
-  "chunks_available": 112,
+  "chunks_available": 117,
   "material": "material.txt",
   "material_error": null,
   "model": "Qwen/Qwen3-8B",

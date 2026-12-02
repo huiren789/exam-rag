@@ -43,7 +43,7 @@
 4. 不调用模型也能验收：`python -m examrag -q "你的问题" --dry-run`，只看检索结果和提示词。
 
 **数据路径**
-- `data/material.txt`（112 个带标签块 + 6 行章节标题）
+- `data/material.txt`（117 个资料块：111 个带标签 + 6 行章节标题）
 - `examples/demo_question.txt`、`examples/demo_exam.txt`
 
 **能力边界**

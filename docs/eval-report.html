@@ -68,7 +68,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <blockquote>
 <p><strong>口径先行</strong>：所有指标都是自制小样本上的回归检查，<strong>不是成功率预测</strong>，不对外称“准确率 XX%”。不同样本集/口径不可跨版本相减或直接比较。标注时只看教材，不参考模型输出；不用同一个模型当裁判；原始输出逐条公开，失败用例不删。</p>
 </blockquote>
-<h2>1. 三套口径总览</h2>
+<h2>1. 评测口径总览</h2>
 <table>
 <thead>
 <tr>
@@ -80,22 +80,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 </thead>
 <tbody>
 <tr>
-<td>v2 四维离线确定性评测</td>
+<td>四维离线确定性评测</td>
 <td style="text-align: right;">24 题（命中 10 / 拒答 6 / 溯源 4 / 出题 4）</td>
 <td>主口径：评“检索 → 拒答判定 → 依据标注契约”链路</td>
 <td>确定性桩 <code>examrag/evalgen.py</code>，不调用模型、不评语言质量</td>
 </tr>
 <tr>
-<td>v2 四维真实抽检</td>
+<td>四维真实抽检</td>
 <td style="text-align: right;">6 题（命中 2 / 拒答 1 / 溯源 1 / 出题 2）</td>
 <td>定量抽检：验证真实模型回答是否遵守拒答与依据格式</td>
-<td>真实 API，<code>max_tokens=128</code>；接口调用记录见 <a href="real_run.txt"><code>real_run.txt</code></a></td>
-</tr>
-<tr>
-<td>v1 历史检索基线</td>
-<td style="text-align: right;">9 题</td>
-<td>复现 CHANGELOG 与 <code>eval_baseline.md</code> 的旧指标</td>
-<td>只评检索排序，不调用模型</td>
+<td>真实 API，<code>max_tokens=128</code>；接口调用记录见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/real_run.txt"><code>real_run.txt</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -160,40 +154,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 </tr>
 </tbody>
 </table>
-<p><strong>结果解读</strong>：离线 24 题作为链路回归基线；真实抽检 6 题覆盖生成层，其中拒答 1 题。两组数字互不换算。† 三项指标区分度不足，桩分支下近乎恒真，按契约一致性记录；逐项自检与对照实验见 <a href="calc_table.md"><code>examples/calc_table.md</code></a> 与 <a href="https://huiren789.github.io/exam-rag/agent-eval.html">评测体系页</a>。</p>
+<p><strong>结果解读</strong>：离线 24 题作为链路回归基线；真实抽检 6 题覆盖生成层，其中拒答 1 题。两组数字互不换算。† 三项指标在桩分支下区分度有限，按契约一致性记录；逐项自检与对照实验见 <a href="https://github.com/huiren789/exam-rag/blob/main/examples/calc_table.md"><code>examples/calc_table.md</code></a> 与 <a href="https://huiren789.github.io/exam-rag/agent-eval.html">评测体系页</a>。</p>
 <h2>3. 批量调用不稳定（如实记录）</h2>
 <ul>
 <li>24 题真实批量评测尝试两次，客户端超时参数分别为 90 秒与 180 秒，两次均因服务端 180 秒超时整批退出，<strong>未以部分结果替代完整评测</strong>。两次失败运行未留存逐条日志，仅作定性记录。</li>
 <li>因此正式报告不采用这两次失败运行；改用 6 题真实抽检提供生成层证据，24 题负责系统链路覆盖。</li>
 <li>该失败属于调用链超时，而非模型作答错误；按预设策略终止，未重复提交请求。</li>
 </ul>
-<h2>4. v1 历史检索基线（9 题，<code>eval_cases_legacy9.json</code>）</h2>
-<table>
-<thead>
-<tr>
-<th>模式</th>
-<th style="text-align: right;">hit@1</th>
-<th style="text-align: right;">hit@3</th>
-<th style="text-align: right;">MRR</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>词面（默认）</td>
-<td style="text-align: right;">0.889</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: right;">0.926</td>
-</tr>
-<tr>
-<td>TF-IDF（字符 bigram）</td>
-<td style="text-align: right;">0.556</td>
-<td style="text-align: right;">0.889</td>
-<td style="text-align: right;">0.685</td>
-</tr>
-</tbody>
-</table>
-<p>2026-11-29 补齐第七章区分度资料块后重算；更早口径为词面 0.778 / 0.889 / 0.815、TF-IDF 0.556 / 1.000 / 0.741，不可直接比较。详见 <code>eval_baseline.md</code> 与 <code>CHANGELOG.md</code>。</p>
-<h2>5. 防“自己命题自己打分”的四条约束</h2>
+<h2>4. 防“自己命题自己打分”的四条约束</h2>
 <ol>
 <li>标注先于生成，只看教材；评测集随报告公开（<code>eval_cases.json</code>、<code>eval_cases_real6.json</code>）。</li>
 <li>不做 LLM-as-judge；生成质量只用真实输出 + 小规模人工抽检，不用模型给模型打分。</li>
