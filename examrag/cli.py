@@ -3,7 +3,7 @@
 import argparse
 from typing import Callable, List, Sequence
 
-from . import config, ingest as ingest_mod, service, vector
+from . import agent as agent_mod, config, ingest as ingest_mod, service, vector
 from .llm import ExamRAGError, ask as default_ask
 from .models import Chunk
 from .retrieval import tags_of
@@ -28,6 +28,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="出题模式；可直接跟主题，例如 --exam 信度",
     )
     parser.add_argument("--topic", metavar="主题", help="查询某主题的知识点或重难点")
+    parser.add_argument(
+        "--agent", action="store_true",
+        help="Agent 决策演示：先决定调检索／查询／拒答，再输出轨迹与溯源；"
+             "配合 --dry-run 使用离线桩，无需 API Key",
+    )
     parser.add_argument("--top-k", type=int, default=3, metavar="N", help="检索资料块数量（默认 3）")
     parser.add_argument("--material", metavar="路径", help="自定义资料文件路径（覆盖环境变量）")
     parser.add_argument(
@@ -123,6 +128,36 @@ def _run_question(
         print("\nAI：", answer, "\n")
 
 
+def _run_agent_cli(
+    question: str,
+    chunks: Sequence[Chunk],
+    top_k: int,
+    ask_fn: AskFn,
+    dry_run: bool,
+    semantic_mode: bool = False,
+    vector_mode: bool = False,
+    embed_fn=None,
+) -> None:
+    """Agent 模式：打印决策卡、工具轨迹、答案与依据，便于命令行复现。"""
+    result = agent_mod.run_agent(
+        question, chunks, ask_fn=ask_fn, top_k=top_k,
+        semantic_mode=semantic_mode, vector_mode=vector_mode, embed_fn=embed_fn,
+    )
+    print("问题：" + question)
+    print("Agent 判断：" + result.action.value + "｜" + result.reason)
+    print("工具：" + result.trace.tool)
+    print("轨迹：" + " -> ".join(result.trace.steps))
+    print("原始决策：" + (result.trace.decision_raw or "（空）"))
+    print("\n答案：" + result.answer)
+    if result.note:
+        print("说明：" + result.note)
+    if result.evidence:
+        for item in result.evidence:
+            print("依据：%s：%s" % (item["tag"], item["sentence"]))
+    if dry_run:
+        print("（dry-run 模式：全部输出来自离线桩，未调用模型）")
+
+
 def _repl(chunks: List[Chunk], top_k: int, ask_fn: AskFn, dry_run: bool,
           semantic_mode: bool = False, vector_mode: bool = False,
           embed_fn=None) -> None:
@@ -168,7 +203,11 @@ def main(argv: List[str] = None) -> int:
               "确认后再并入资料库。草稿不会自动进入检索。")
         return 0
 
-    ask_fn: AskFn = _dry_run_ask if args.dry_run else default_ask
+    if args.dry_run:
+        # Agent 的 dry-run 用会返回决策 JSON 的桩；否则决策必然回退，演示价值很低。
+        ask_fn: AskFn = agent_mod.AgentStub() if args.agent else _dry_run_ask
+    else:
+        ask_fn = default_ask
     # dry-run 的铁律是绝不联网：向量模式也改用离线向量桩，
     # 避免 --dry-run --vector 在装有 sentence-transformers 的机器上真实加载/下载模型。
     embed_fn = None
@@ -178,7 +217,13 @@ def main(argv: List[str] = None) -> int:
     try:
         chunks = service.load_material(args.material)
 
-        if args.exam is not None:
+        if args.agent:
+            question = (args.question or args.topic or "").strip()
+            if not question:
+                raise ExamRAGError("Agent 模式请提供问题，例如：--agent -q '重测信度是什么'")
+            _run_agent_cli(question, chunks, args.top_k, ask_fn, args.dry_run,
+                           args.semantic, args.vector, embed_fn)
+        elif args.exam is not None:
             topic = (args.exam or args.topic or args.question or "").strip()
             if not topic:
                 raise ExamRAGError("请提供出题主题，例如：--exam 信度")

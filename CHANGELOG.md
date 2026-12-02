@@ -2,6 +2,35 @@
 
 所有显著变更都记录在这里。格式参考 Keep a Changelog，版本遵循语义化版本。
 
+## [Unreleased] - 2026-12-02（演示视频快切重制）
+
+用户反馈上一版 2 分钟视频节奏慢、画面平、BGM 糊。本轮只重做呈现层：42 镜头快切、纸感工程风格、CC0 无损 BGM 待补；功能代码与测试未改，不 push、不发布。
+
+- `assets/demo-walkthrough.webm` 与 `docs/assets/demo-walkthrough.webm` 同名替换：120.00s / 1280×720 / 25fps / VP9，四段实拍经 3 处 0.25s xfade 拼接，首帧即结果；裁掉首次加载约 1.8s 空白前导。
+- 新增 `examrag/static/agent-film.html`：纸感底 + 工程网格 + 三色决策竖轨 + 右侧案例数据面板 + 原始 JSON 打字机 + 证据链 SVG 连线 + 得分条；`window.__FILM__` 时间轴驱动，只读离线桩数据，`demo-agent.html` 未改。
+- 新增 `scripts/record_agent_film.py`：`record / assemble / mix / publish` 四模式；`mix` 模式预留给 CC0 无损 WAV，参数固定为不低通、`loudnorm=I=-15:TP=-1.5:LRA=11`、Opus 192 kbps。
+- BGM 当前未加入：已核实 Wikimedia Commons CC0 的 16-bit 无损 WAV 来源，但下载被本机安全策略拦截，待用户提供文件后执行 `--mode mix`；不做付费替代、不读取密钥。
+- 文档同步：README / PORTFOLIO 残留的 107 测试改为本机实测 118；重新生成 `docs/index.html`，清掉"60 秒"旧口径；历史条目（含 Mixkit 旧 BGM 记录）保留不改写。
+
+## [Unreleased] - 2026-12-02（Agent 单步决策层与 2 分钟演示）
+
+本轮补上「程序自己决定调检索／查询／拒答」的单步路由层，并替换旧的 60 秒演示视频；不改检索算法、不发新版本标签。118 个离线测试本机复跑全绿（原 107 + 新增 11）。全程离线桩驱动，不调用真实模型、不读密钥、不写通过率。
+
+### 新增
+- `examrag/agent.py`：`Action` 三枚举、`decide()` 结构化 JSON 决策（解析失败保守回退并留痕）、`run_agent()` 组装可核对轨迹；决策与回答共用注入的 `ask_fn`，用 `DECISION_MARKER` 区分。
+- `POST /agent` 接口、`create_web_app(chunks, ask_fn, embed_fn)` 注入参数、`--agent` 命令行入口。
+- `examrag/static/demo-agent.html` 独立演示页与 `demo-agent-data.js`（由 `scripts/build_agent_demo_data.py` 从真实 `run_agent` 输出生成）；暴露 `window.__DEMO__` 供录屏按 beat 控制。
+- `examples/agent_demo_material.txt`、`examples/agent_demo_cases.py`：5 个离线样例覆盖 retrieve / query / refuse；其中 JD 题用于演示「字节岗位原文明写不要求生产级系统经验」的资料内事实。
+- `tests/test_agent.py`、`tests/helpers.py::make_agent_stub`：覆盖三分支、兜底、证据句可回溯、query/refuse 零回答调用。
+- `docs/agent-demo.md`：设计思路与证据链四层说明。
+
+### 修改
+- `assets/demo-walkthrough.webm` 与 `docs/assets/demo-walkthrough.webm` 同名替换：60.24 秒 -> 2:00.01、1280×720、25fps、VP9+Opus，纯字幕＋BGM、无旁白；BGM 为 Mixkit「Curiosity」（Diego Nava，Chillout，Stock Music Free License，可商用无需署名），做了无接缝延长并压低音量。
+- `README.md` / `PORTFOLIO.md` / 重新生成的 `docs/index.html`：视频口径由 60 秒改为 2 分钟 Agent 决策演示；107 测试改为 118 测试；明确当前是单步路由、非多步 Agent。
+
+### 说明
+- 单步路由只证明代码路径跑通，不证明模型分类准确率；5 个样例不外推，成片固定标注「演示数据 · 离线桩 · 未调用真实模型」。
+
 ## [Unreleased] - 2026-12-01（真实用户证据链补齐 · 表述规范复核）
 
 本轮不改检索算法、不发新版本标签，只把 4 位真实用户的反馈从口述变成仓库里的证据链，并同步所有对外页面。代码未变，107 测试本机两次复跑全绿。
@@ -24,6 +53,16 @@
 - 因代码未改，本轮不发布新 Release；`[Unreleased]` 表示改动已合入 main 但未打版本标签。
 
 - 表述规范复核：删除 `PORTFOLIO.md` 与公开首页的「这是什么 / 给谁看」及「简历三行与 60 秒故事」；将 `examples/user_research.md`、`examples/competitor_analysis.md` 头部改为正式陈述；清理 `docs/design-tools.html` 的口语化自证句式；`scripts/build_site.py` 不再覆盖两份独立维护的专题页。
+
+### 文档重定位（2026-12-02，本轮，不发新标签）
+
+本轮不改任何代码、不升版本、不发 Release，只把项目表述从「教育题目问答工具」改写为「RAG＋评测体系的 AI 应用，可迁移到知识库问答 / Agent 效果评测 / Bad Case 归因」。代码未改，107 测试本机复跑全绿；口径仍为 **107 测试 / 24 题四维评测 / 6 题真实抽检 / v0.8.0**。
+
+- **新增**：`MIGRATION.md`（仓库根目录）——三个场景按「拿这块 / 怎么改 / 数据路径 / 边界」四段式写成可照做配方；全程用「现有能力 / 可迁移做法 / 后续规划」三层标注。
+- **修改**：`README.md` 首屏标题、口号与定位地图，三场景置于打开即见的第一屏；「给招聘方」补岗位适配入口；明确当前评测为检索层小样本，非 Agent 评测。
+- **修改**：`README_en.md` / `README_ja.md` / `README_ko.md` / `README_es.md` 同步新定位与现行口径（89→107 测试、9 题→24 题四维 + 6 题抽检、99→112 块、补第七章、导入 / 鉴权 / 真实 API 的过时描述修正）。
+- **修改**：个人资料库两份文档——现行修订版承载新定位与三场景，12-01 旧快照加「已作废」标记但保留历史；未新建第三份项目档。
+- **说明**：多步 Agent 轨迹 / 工具调用评测与 Bad Case 自动归因工具**尚未实现**，按「后续规划」标注，不写成已具备；9 题集只作历史基线，数字不跨口径混用。
 
 ## [0.8.0] - 2026-11-29（作品集呈现升级）
 

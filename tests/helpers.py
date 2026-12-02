@@ -4,6 +4,7 @@ test_api / test_evaluate / test_vector 三处原本各自定义近似重复的
 CHUNKS 与 embed 桩，统一收到这里，改口径只动一个文件。
 """
 
+from examrag.agent import AgentStub
 from examrag.models import as_chunks
 
 # 三块最小资料样本：掌握·难度 / 理解·信度 / 了解·效度。
@@ -17,6 +18,11 @@ SAMPLE_CHUNKS = as_chunks([
 def stub_ask(prompt: str) -> str:
     """ask 桩：返回固定文案，绝不联网。"""
     return "【测试桩】依据资料回答。"
+
+
+def make_agent_stub(routes=None, answers=None, **kwargs) -> AgentStub:
+    """Agent 桩工厂：决策走 JSON 路由，回答走固定文案；调用次数可断言。"""
+    return AgentStub(routes=routes, answers=answers, **kwargs)
 
 
 def fake_embed(texts):

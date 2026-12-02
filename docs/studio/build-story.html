@@ -49,7 +49,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#8aa4ff,#4fd1c0);-webk
   <div class="kicker" style="margin-top:36px">用 AI 把想法快速变成产品</div>
   <h1>从一句岗位要求，<br>到一个<em>可点开、可演示</em>的产品。</h1>
   <p class="sub">下面四幕是真实构建过程：需求拆解 → AI 生成 → 人工校准 → 公开交付。<br>每一步都有可核对的产物，不是"我用了 AI"这句话。</p>
-  <div class="footer"><span>Trae / AI 辅助开发 · 零付费工具链</span><div class="progress"><i class="on"></i><i></i><i></i><i></i></div></div>
+  <div class="footer"><span>WorkBuddy AI 会话辅助 · 人工校准 · 零付费工具链</span><div class="progress"><i class="on"></i><i></i><i></i><i></i></div></div>
 </div>
 
 <!-- 幕 1：需求 -->
@@ -75,7 +75,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#8aa4ff,#4fd1c0);-webk
   <div class="kicker">提示词 → 页面结构 + 设计系统 + 交互逻辑</div>
   <h1>把结构交给 AI，<em>把判断留给自己。</em></h1>
   <div class="panel">
-    <h2><span class="n">PROMPT</span> 实际使用的提示词（节选）</h2>
+    <h2><span class="n">PROMPT</span> 实际使用的提示词（节选，整理自 2026-12-02 本机 WorkBuddy 会话）</h2>
     <div class="code"><span class="c">// 输入给 AI 的需求描述</span>
 做一个 ExamRAG 作品集单页：<span class="g">三场景</span>（课程复习 / Agent 决策 / 评测看板）。
 课程复习要能提问、切词面与 TF-IDF 两档、点依据句高亮原文、资料没有就拒答。
@@ -84,7 +84,7 @@ Agent 决策要把 decide→route→tool→evidence 做成<span class="g">逐步
 数据用本地 JSON，<span class="p">file:// 直接打开也能跑</span>。</div>
   </div>
   <div class="chips" style="margin-top:18px">
-    <span class="chip on">✓ 结构生成</span><span class="chip on">✓ 设计系统</span><span class="chip on">✓ 三场景交互</span><span class="chip">✓ 无障碍降级</span>
+    <span class="chip on">✓ 结构生成</span><span class="chip on">✓ 设计系统</span><span class="chip on">✓ 三场景交互</span><span class="chip on">✓ 无障碍降级</span>
   </div>
   <div class="footer"><span>AI 出骨架与样式，人工负责口径与取舍</span><div class="progress"><i></i><i class="on"></i><i></i><i></i></div></div>
 </div>
@@ -97,8 +97,8 @@ Agent 决策要把 decide→route→tool→evidence 做成<span class="g">逐步
   <div class="panel">
     <h2><span class="n">CHECK</span> 四项必须人工确认的事</h2>
     <div class="rows">
-      <div class="row"><b>复跑测试</b><span>本机 <b style="color:var(--gold)">118 测试全绿</b>，历史 31 / 89 / 107 均为旧快照，不跨口径相减</span></div>
-      <div class="row"><b>数据口径</b><span>资料块实测 117（111 带标签 + 6 章节）；拒答判定用检索器真实分数 4.0 &lt; 阈值 5.0</span></div>
+      <div class="row"><b>复跑测试</b><span>公开仓库 <b style="color:var(--gold)">107 项测试全绿</b>；本机另测含 Agent 层共 118 项，两个口径分别标注、不相减。历史 31 / 89 为旧快照</span></div>
+      <div class="row"><b>数据口径</b><span>资料块实测 117 块（以 material.txt 为准）；拒答判定用检索器真实分数 4.0 &lt; 阈值 5.0</span></div>
       <div class="row"><b>不编造</b><span>不做游戏剧情知识库；游戏相关只做界面语言，避免引入无法溯源的设定</span></div>
       <div class="row"><b>静态边界</b><span>页面显式标注"演示模式：预生成真实轨迹，非在线推理"，不把静态页当线上服务</span></div>
     </div>

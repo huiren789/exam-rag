@@ -1,27 +1,31 @@
-# ExamRAG — 每句话都能翻回原文的备考搭档
+# ExamRAG — 一套 RAG ＋ 评测体系的 AI 应用，从课程问答长出来
 
 [![tests](https://github.com/huiren789/exam-rag/actions/workflows/tests.yml/badge.svg)](https://github.com/huiren789/exam-rag/actions/workflows/tests.yml)
 ![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue)
 ![MIT](https://img.shields.io/badge/license-MIT-green)
-[![在线演示](https://img.shields.io/badge/demo-live-green)](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R)
+[![Studio 演示](https://img.shields.io/badge/Studio-demo-blue)](https://huiren789.github.io/exam-rag/studio/) [![在线演示](https://img.shields.io/badge/demo-live-green)](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R)
 [![评测报告](https://img.shields.io/badge/评测报告-eval-blue)](examples/eval_report.md)
 [![PRD](https://img.shields.io/badge/PRD-产品文档-teal)](PRD.md)
-[![作品集入口](https://img.shields.io/badge/作品集-60秒速览-teal)](PORTFOLIO.md)
+[![作品集入口](https://img.shields.io/badge/作品集-2分钟Agent演示-teal)](PORTFOLIO.md)
 
 <div align="center">
 
 <img src="assets/demo.png" alt="ExamRAG 演示：提问、检索与逐句依据" width="880">
 
-**有据可依的课程复习搭档**
+**RAG ＋ 评测体系的 AI 应用 —— 一套可迁移的检索增强骨架**
 
-答案能翻回原文核对，检索只在本地跑，资料还能换成你自己的课。
+它从「课程复习搭档」长出来：本地检索、逐句溯源、资料里没有就明确拒答；再用 **24 题四维评测**（命中 / 拒答 / 溯源 / 出题）把行为钉在可复现数据上。
+同一套骨架可迁移到 **知识库问答 / Agent 效果评测 / Bad Case 归因** —— 下面按「现有能力 / 可迁移做法 / 后续规划」三层如实标注，不夸大。
 
-[▶ 60 秒 Demo 视频（真实操作录屏）](assets/demo-walkthrough.webm) — 提问 → 看依据 → 跳原文 → 拒答，一条走完
+[▶ 2 分钟 Agent 决策演示（42 镜头快切）](assets/demo-walkthrough.webm) — 问题进来 → Agent 判断 → 调用工具 → 答案＋溯源，一条走完（纯字幕、无旁白；BGM 待用户提供 CC0 无损 WAV 后补入）
 
+[**Studio 互动演示（静态可点，三场景＋录屏）**](https://huiren789.github.io/exam-rag/studio/) ·
 [在线演示（免密钥）](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R) ·
+[**迁移指南（三类岗位场景）**](MIGRATION.md) ·
 [解决什么问题](#解决什么问题) ·
 [30 秒换成你的课程](#30-秒换成你的课程) ·
 [作品集入口](PORTFOLIO.md) ·
+[Agent 决策设计说明](docs/agent-demo.md) ·
 [评测报告](examples/eval_report.md) ·
 [PRD](PRD.md) ·
 [界面原型（在线）](https://examrag-prototype.app.workbuddy.host/?sharecode=RV44J2ZAG6)
@@ -30,13 +34,21 @@
 
 **语言**：**中文** · [English](README_en.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md)
 
-> 一个从真实复习场景长出来的轻量 RAG 产品。检索与溯源在本地跑，答案逐句可核对；资料里没有就回答「资料中未提及」。把 `data/material.txt` 换成任何一门课的复习文本即可复用。
+> **定位与迁移地图（三层标注）** —— 「现有能力」均可在本仓库核对；「可迁移做法」是照 [迁移指南](MIGRATION.md) 改的方法，不是已交付产品；「后续规划」尚未实现，请勿据此推断已完成。
+
+| 迁移场景 | 现有能力（已实现，可核对） | 可迁移做法（照[迁移指南](MIGRATION.md)改，非现成产品） | 后续规划（未做，勿宣称已具备） |
+| --- | --- | --- | --- |
+| **知识库问答** | 词面 / TF-IDF / embedding 三检索器同一 `retrieve_fn` 契约；逐句依据；明确拒答；`data/material.txt` 可整体替换 | 换语料与标签体系，沿用 `service.prepare_question` 与证据链，三模式阈值见 `examrag/config.py` | 多轮上下文、权限 / 租户隔离、增量索引 |
+| **Agent 效果评测** | 24 题四维评测集 `examples/eval_cases.json`；`evalgen.run_extended` 的 `ask_fn` 注入点与确定性桩；逐条日志；新增**单步三分支路由**（`retrieve` / `query` / `refuse`）与 5 个离线样例，设计说明见 [docs/agent-demo.md](docs/agent-demo.md) | 把 `question → expected` 改写为「任务 → 期望行为」，注入你自己的 Agent callable，复用四维指标口径与逐条日志 | 多步 Agent 轨迹 / 工具调用评测 —— **目前没有**；现有路由是单步决策，桩只证明代码路径跑通，不证明模型分类准确率 |
+| **Bad Case 归因** | 逐条运行日志 `examples/eval_run_offline.txt` / `eval_run_real.txt` 记录命中排名、检索分、是否拒答、依据句，失败用例不删 | 按日志字段人工四层归因：`rank` / 检索分低 → 召回层；`refused` 与 `should_refuse` 不一致 → 判定层；依据句缺失 → 溯源层；答案差 → 生成层 | 自动归因器 / 看板 —— **目前没有专门工具**，靠人工读日志 |
+
+> **诚实事实**：核心零第三方依赖、Python 3.8+；**118 项离线测试全绿**（含 Agent 层 11 项；公开仓库可复现，历史 31 / 89 为旧快照）；**24 题四维评测 + 6 题真实抽检**；最新 release **v0.8.0**。当前评测是**检索层小样本**，指标带样本量与口径，不外推为真实成功率或模型准确率。
 
 **为什么值得看 30 秒**
 
-- **可看**：[60 秒 Demo 视频](assets/demo-walkthrough.webm) — 真实浏览器操作录屏（带字幕与背景音乐），走完「提问 → 看依据 → 点出处跳原文 → 无依据拒答」，无剪辑拼接、无编造画面。
+- **可看**：[2 分钟 Agent 决策演示](assets/demo-walkthrough.webm) — 真实浏览器操作录屏，经 42 镜头快切剪辑（3 处 0.25s 转场，无空转静帧），走完「问题进入 → Agent 三选一 → 调用工具轨迹 → 答案＋依据句高亮」；纯字幕、无旁白，BGM 待补。5 个样例由离线桩驱动，页面固定标注"演示数据"，未调用真实模型、不冒充生产接口。
 - **可玩**：[在线演示（免密钥）](https://examrag-demo.app.workbuddy.host/?sharecode=YTW7YFIS3R) — 提问 / 出题 / 只看检索三个标签，逐句依据联动高亮；预设问题可以直接玩出命中、拒答与模式差异。
-- **可证**：[24 题评测集](examples/eval_cases.json) + [逐条运行记录](examples/eval_run_real.txt)：覆盖命中、拒答、溯源、出题，词面与 TF-IDF 两档同口径对比；指标带样本量与口径，不外推为成功率。
+- **可证**：[24 题评测集](examples/eval_cases.json) + [逐条运行记录](examples/eval_run_real.txt)：覆盖命中、拒答、溯源、出题，词面与 TF-IDF 两档同口径对比；这是**检索层评测**，非 Agent 评测，指标带样本量与口径，不外推为成功率。
 - **可追**：[迭代日志](examples/iteration_log.md) — 4 轮改动都有 commit 与前后指标，反推的起因不冒充原始用户反馈。
 - **可评审**：[作品集入口](PORTFOLIO.md) 一页速览；[PRD](PRD.md) 把用户场景、功能优先级、验收标准、指标口径与风险写成完整产品文档；[三页高保真原型（免登录在线）](https://examrag-prototype.app.workbuddy.host/?sharecode=RV44J2ZAG6) 可点击切换、可输入提问，源文件在 `prototype/index.html`。
 - **可复用**：核心零第三方依赖，Python 3.8+ 直接跑；已知限制（TF-IDF 非语义、第三章缺正文等）如实写在 README 里。
@@ -51,7 +63,9 @@ ExamRAG 把找资料放在本地：检索离线跑，结果看得见，只把选
 
 ## 给招聘方：这是产品项目，不是算法 Demo
 
-> **版本口径**：GitHub 最新 release 为 **v0.8.0**（[查看发布说明](https://github.com/huiren789/exam-rag/releases/tag/v0.8.0)），与本仓库 README / PRD / 简历一致，均为 **v0.8.0 / 24 题四维评测 / 107 测试**；旧 9 题口径只作历史基线保留。
+> **版本口径**：GitHub 最新 release 为 **v0.8.0**（[查看发布说明](https://github.com/huiren789/exam-rag/releases/tag/v0.8.0)），与本仓库 README 一致，均为 **v0.8.0 / 24 题四维评测 / 118 测试**（本机 2026-12-02 复跑；旧 107 / 89 / 31 均为历史快照，不与本轮相减）；旧 9 题口径只作历史基线保留。
+>
+> **岗位适配**：同一套检索 / 溯源 / 拒答骨架与评测方法可迁移到 **知识库问答 / Agent 效果评测 / Bad Case 归因**；三层标注（现有能力 / 可迁移做法 / 后续规划）与逐场景改法见 [MIGRATION.md](MIGRATION.md)。
 
 - **用户与场景**：作者是教育技术专业学生，内置语料来自一页页拍摄整理的《教育测量与评价》教材，第一手痛点驱动功能取舍。已收集 4 位同学的真实试用反馈（**4 人访谈 / 2 人深度使用**，转述、定性、不写百分比）：使用最久的一位（17 天）在复习中发现本工具与生成式 AI 对同一知识点答案冲突，点溯源翻书核实后确认是 AI 有错漏，此后自发形成抽题核对习惯；另一位无指导地走出「找题 → 想考点 → 查证 → 结合题目作答」工作流，并自发用于列全知识点清单。据此把定位收敛为「不确定知识点的查证工具」；也有用户指出原文"不够精简"，明确不在当前版本范围。明细见 [`examples/user_feedback.md`](examples/user_feedback.md)。
 - **产品决策**：选择「本地检索 + 逐句依据 + 明确拒答」而不是「接个大模型就完事」，因为备考用户要的是能核对，不是更流畅的措辞。
@@ -99,7 +113,7 @@ python -m examrag --import 教材.docx --output my_draft.txt
 - 离线演示：`--dry-run` 不调用模型，只打印检索结果和提示词，不需要密钥。
 - Web 界面：一个单页演示界面，提问 / 出题 / 只看检索三个标签，展示带出处的回答；未配密钥时「只看检索」仍可用。
 - 可选 HTTP API：FastAPI 提供 `/ask`、`/exam`、`/retrieve`、`/prompt`、`/health` 五个接口，带自动生成的 Swagger 文档；对外暴露时可开启令牌鉴权与每 IP 限流。
-- 零第三方依赖：核心与语义检索都用 Python 标准库；Web/API、向量检索与资料导入按需安装。107 个离线测试，CI 覆盖 Python 3.8 / 3.11 / 3.13，并含 ruff 静态检查。
+- 零第三方依赖：核心与语义检索都用 Python 标准库；Web/API、向量检索与资料导入按需安装。118 个离线测试，CI 覆盖 Python 3.8 / 3.11 / 3.13，并含 ruff 静态检查。
 
 ## 安装方法
 
@@ -354,10 +368,10 @@ examrag/
   static/        演示页 HTML
   ingest.py      可选：PDF / Word / TXT 资料导入（需 .[import]）
 data/material.txt   内置资料，112 个带标签块 + 6 行章节标题（不参与检索）
-tests/              107 个离线测试（API 测试在缺依赖时自动跳过）
+tests/              118 个离线测试（API 测试在缺依赖时自动跳过）
 examples/           示例输出、评测集与逐条运行记录（eval_report.md / eval_run_*.txt）
 prototype/          三页高保真可交互原型（独立静态页，零外部资源）
-PORTFOLIO.md        作品集入口：60 秒速览、证据索引与已知限制
+PORTFOLIO.md        作品集入口：2 分钟 Agent 决策演示、证据索引与已知限制
 PRD.md              产品需求文档（v1.0，对应产品 v0.8.0）
 docs/adr/           架构决策记录
 tool.py             旧入口
@@ -369,7 +383,7 @@ tool.py             旧入口
 python -m unittest discover -s tests -v
 ```
 
-107 个测试，不需要密钥，也不需要联网。75 个核心测试在任何环境都跑（向量测试用注入桩，不下载模型）；6 个导入测试用 TXT 走通、不需要 pypdf / python-docx；26 个 API / Web 测试在装了 `fastapi`/`httpx` 时才运行，缺依赖会自动跳过（其中 8 个覆盖令牌鉴权与 IP 限流）。GitHub Actions 在 push（main 分支）和 pull request 时分三组运行：核心测试覆盖 Python 3.8 / 3.11 / 3.13，API 测试覆盖 3.11 / 3.13，另有 ruff 静态检查。
+118 个测试（含本轮新增 11 个 Agent 路由测试），不需要密钥，也不需要联网。旧快照中的 75 核心 / 6 导入 / 26 API 分层数字为历史基线，不与本轮相减；API / Web 测试在装了 `fastapi`/`httpx` 时才运行，缺依赖会自动跳过（其中 8 个覆盖令牌鉴权与 IP 限流）。GitHub Actions 在 push（main 分支）和 pull request 时分三组运行：核心测试覆盖 Python 3.8 / 3.11 / 3.13，API 测试覆盖 3.11 / 3.13，另有 ruff 静态检查。
 
 资料块在 `models.py` 里解析成 `Chunk` 对象，标签和掌握等级全链路只读字段，不再重复正则。词面、TF-IDF 与 embedding 三种检索器遵守同一个函数契约，策略层通过 `retrieve_fn` 注入检索器，所以查询改写、重难点汇总和并列概念拆分对三种模式都生效。三种检索器的分数口径不同，命中阈值分别设定，避免误触发查询改写。
 

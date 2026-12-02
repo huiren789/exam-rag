@@ -6,21 +6,30 @@
 """
 
 import os
-from typing import Any
+from typing import Any, Callable, List, Optional
 
 from . import api as api_module
 from . import config
+from .models import Chunk
+from .vector import EmbedFn
 
 
 STATIC_DIR = config.ROOT / "examrag" / "static"
 
 
-def create_web_app() -> Any:
-    """构造带静态页面的应用：根路径是演示页，其余是 /health、/ask 等 API。"""
+def create_web_app(
+    chunks: Optional[List[Chunk]] = None,
+    ask_fn: Optional[Callable[[str], str]] = None,
+    embed_fn: Optional[EmbedFn] = None,
+) -> Any:
+    """构造带静态页面的应用：根路径是演示页，其余是 /health、/ask 等 API。
+
+    可选注入参数供离线演示与测试使用；默认不传时行为与旧版完全一致。
+    """
     from fastapi.responses import FileResponse
     from fastapi.staticfiles import StaticFiles
 
-    app = api_module.create_app()
+    app = api_module.create_app(chunks=chunks, ask_fn=ask_fn, embed_fn=embed_fn)
 
     index = STATIC_DIR / "index.html"
 

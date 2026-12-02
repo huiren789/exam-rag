@@ -85,10 +85,9 @@ p.lead{font-size:16px;color:var(--ink-2);max-width:660px;margin:0 0 24px}
 .stat{min-width:96px}
 .stat b{display:block;font-size:25px;letter-spacing:-.03em;font-weight:800}
 .stat span{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
-.demo-banner{display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:12.5px;color:var(--muted);box-shadow:var(--shadow)}
-.demo-banner b{color:var(--ink)}
-.live-dot{width:7px;height:7px;border-radius:50%;background:var(--brand-2);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand-2) 18%,transparent);animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px transparent}}
+.demo-banner{display:flex;align-items:flex-start;gap:11px;margin-top:26px;padding:12px 16px;border:1px solid var(--brand);border-left:4px solid var(--brand);border-radius:12px;background:var(--surface);font-size:13.5px;line-height:1.6;color:var(--ink);box-shadow:var(--shadow)}
+.demo-banner b{color:var(--brand)}
+.static-dot{flex:0 0 auto;width:9px;height:9px;margin-top:6px;border-radius:2px;background:var(--brand)}
 
 /* ---------- 场景 A：问答 ---------- */
 .ask-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:20px;align-items:start}
@@ -232,15 +231,15 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="hero">
   <div class="wrap">
     <span class="eyebrow"><span class="dot"></span>AI 产品作品集 · 2026</span>
-    <h1>让每一个答案，<br><span>都有据可查。</span></h1>
-    <p class="lead">ExamRAG 把课程资料变成可追问的知识库：先检索、再作答、逐句标注出处；资料里没有的，就明确说不知道。这一版把真实的 Agent 决策链路做成了可视化界面。</p>
+    <h1>让每一条依据，<br><span>都能翻回原文。</span></h1>
+    <p class="lead">ExamRAG 把课程资料变成可追问的知识库：先检索、再给出依据句、逐句标注出处；资料里没有的，就明确说不知道。这一版把真实的检索链路与工具调用轨迹做成了可视化界面。</p>
     <div class="hero-stats">
       <div class="stat"><b id="sChunks">117</b><span>资料块</span></div>
-      <div class="stat"><b>118</b><span>测试全绿</span></div>
+      <div class="stat"><b>118</b><span>测试全绿（含 Agent 层 11 项，公开仓库可复现）</span></div>
       <div class="stat"><b>24</b><span>四维评测题</span></div>
-      <div class="stat"><b>3</b><span>Agent 分支</span></div>
+      <div class="stat"><b>3</b><span>规则路由分支</span></div>
     </div>
-    <div class="demo-banner"><span class="live-dot"></span><span><b>演示模式</b> · 静态页展示本机真实生成的检索与 Agent 轨迹，非在线模型调用</span></div>
+    <div class="demo-banner"><span class="static-dot"></span><span><b>静态演示（非在线服务）</b> · 只展示本机预生成的真实检索与工具轨迹数据，不接实时提问、不调用在线模型。请点下方示例问题体验。</span></div>
   </div>
 </section>
 
@@ -278,15 +277,15 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <!-- 场景 B -->
 <section class="sec wrap" id="scene-agent" hidden>
-  <span class="eyebrow">02 / Agent 决策</span>
-  <h2>看 AI 怎么决定「调哪个工具」</h2>
-  <p class="lead muted">不是直接回答，而是先判断：检索生成？只查原文？还是拒绝回答？下面是本机真实运行的决策轨迹。</p>
+  <span class="eyebrow">02 / 工具调用轨迹</span>
+  <h2>看程序怎么按规则选工具（离线桩演示）</h2>
+  <p class="lead muted">先判断走哪条分支：检索生成？只查原文？还是拒绝回答？路由由关键词规则给出，工具调用与依据句来自真实检索代码，非模型推理。下面是本机离线桩真实运行的轨迹。</p>
   <div class="agent-layout">
     <div class="card case-list" id="caseList"></div>
     <div class="card agent-stage">
       <div class="decision">
-        <div class="decision-icon">AI</div>
-        <div class="decision-text"><b>决策层 · 三选一路由</b><span id="decisionSub">选择左侧问题查看轨迹</span></div>
+        <div class="decision-icon">{}</div>
+        <div class="decision-text"><b>决策层 · 规则路由（离线桩）</b><span id="decisionSub">选择左侧问题查看轨迹</span></div>
         <span class="route-badge" id="routeBadge">—</span>
       </div>
       <div class="steps" id="steps"></div>
@@ -312,7 +311,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="card card-in">
       <h3>四维题型分布</h3>
       <div id="typeBars" style="margin-top:14px"></div>
-      <div class="note" style="margin-top:16px">24 题是自制小样本，且标注先于生成、只看教材；不用同一个模型当裁判，原始输出逐条公开。</div>
+      <div class="note" style="margin-top:16px">24 题是自制小样本，且标注先于生成、只看教材；不用同一个模型当裁判。原始输出：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/eval_run_offline.txt" target="_blank" rel="noopener">离线 24 题 ↗</a> · <a href="https://github.com/huiren789/exam-rag/blob/main/examples/eval_run_real.txt" target="_blank" rel="noopener">真实抽检 6 题 ↗</a></div>
     </div>
     <div class="card card-in">
       <h3>三档口径对照</h3>
@@ -331,37 +330,51 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <h3>24 题明细</h3>
     <div style="overflow:auto;margin-top:10px"><table class="case-table" id="caseTable"></table></div>
   </div>
+  <div class="card card-in" style="margin-top:18px">
+    <h3>真实用户怎么用（定性，非统计）</h3>
+    <p class="small muted" style="margin:8px 0 0">4 人访谈、2 人形成深度使用；均为口述转述，无截图、无对照实验，不写百分比。定位收敛为「不确定知识点的查证工具」。</p>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+      <div class="note">小A 用了 17 天：发现 AI 生成的答案与课本冲突，点溯源翻书核对后，养成「做完题抽几道查知识点」的习惯。</div>
+      <div class="note">小C 自发形成工作流：先想「这题考什么」→ 记不全时查工具 → 看课本原文 → 结合自己作答；并自发用来列全知识点清单。</div>
+    </div>
+    <p class="small muted" style="margin:12px 0 0">原始记录（原话不修饰）：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/user_feedback.md" target="_blank" rel="noopener">examples/user_feedback.md ↗</a></p>
+  </div>
 </section>
 
 <!-- 构建时间线 -->
 <section class="build wrap">
   <span class="eyebrow">04 / 构建过程</span>
   <h2>想法 → AI 生成 → 人工调整 → 成品</h2>
-  <p class="lead muted">这个页面本身就是把想法交给 AI 工具快速落地的产物：从一句需求描述，到可点击、可溯源、可演示的产品界面。</p>
+  <p class="lead muted">这个页面本身是用 WorkBuddy AI 会话辅助、人工校准口径快速落地的产物：从一句需求描述，到可点击、可溯源、可演示的产品界面。构建过程见下方录屏与回放。</p>
   <div class="timeline">
     <div class="tl"><span class="n">STEP 01</span><b>提出问题</b><p>把岗位要求翻译成产品需求：要界面、要能点、要有 AI 实操证据。</p></div>
-    <div class="tl"><span class="n">STEP 02</span><b>AI 生成骨架</b><p>用提示词让 AI 生成页面结构、设计系统与交互逻辑，多轮迭代。</p></div>
+    <div class="tl"><span class="n">STEP 02</span><b>AI 生成骨架</b><p>在 WorkBuddy 会话里用提示词生成页面结构、设计系统与交互逻辑，多轮迭代（提示词节选见回放录屏 01）。</p></div>
     <div class="tl"><span class="n">STEP 03</span><b>人工校准口径</b><p>复跑测试、核对数字、把"演示模式"边界写进页面，不夸大。</p></div>
     <div class="tl"><span class="n">STEP 04</span><b>公开交付</b><p>发布为无需登录的公开链接，配操作录屏，归档进个人成果库。</p></div>
   </div>
-  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:18px">
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:18px">
     <a class="card card-in" href="videos/ai-build.webm" target="_blank" rel="noopener" style="display:block;color:inherit">
-      <span class="pill brand">录屏 01 · 20 秒</span>
-      <h3 style="margin-top:10px">AI 构建过程回放 ↗</h3>
-      <p class="small muted" style="margin:6px 0 0">需求拆解 → AI 生成 → 人工校准 → 公开交付，四幕真实构建证据。</p>
+      <span class="pill brand">回放 01 · 20 秒</span>
+      <h3 style="margin-top:10px">构建过程四幕回放 ↗</h3>
+      <p class="small muted" style="margin:6px 0 0">需求拆解 → AI 生成 → 人工校准 → 公开交付。说明：这是把真实提示词与产物做成四幕回放，非 IDE 屏幕录制。</p>
     </a>
     <a class="card card-in" href="videos/studio-walkthrough.webm" target="_blank" rel="noopener" style="display:block;color:inherit">
       <span class="pill brand">录屏 02 · 51 秒</span>
       <h3 style="margin-top:10px">成品操作演示 ↗</h3>
-      <p class="small muted" style="margin:6px 0 0">提问 → 溯源 → 拒答 → Agent 轨迹 → 评测看板，字幕内嵌。</p>
+      <p class="small muted" style="margin:6px 0 0">真实浏览器操作：提问 → 溯源 → 拒答 → 工具轨迹 → 评测看板，字幕内嵌。</p>
     </a>
+    <div class="card card-in" id="ideVideoCard">
+      <span class="pill warn">录屏 03 · 待补</span>
+      <h3 style="margin-top:10px">真实 IDE 辅助开发录屏</h3>
+      <p class="small muted" style="margin:6px 0 0">展示 WorkBuddy 会话生成骨架、PyCharm 核对源码、本机跑测试的全过程。录制需本人操作，完成后接入本卡片。</p>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap row">
-    <span>ExamRAG Studio · 数据来自本机真实运行 · 演示模式非在线推理</span>
+    <span><a href="../index.html">← 返回作品集首页</a> · ExamRAG Studio · 数据来自本机真实运行 · 静态演示非在线推理</span>
     <span><a href="https://github.com/huiren789/exam-rag" target="_blank" rel="noopener">GitHub 源码与原始数据 ↗</a></span>
   </div>
 </footer>
@@ -422,15 +435,20 @@ $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')ask();});
 function findRetrieval(q){
   const exact=DATA.retrieval.find(x=>x.question===q);
   if(exact) return {question:q,data:exact.modes[mode]};
-  // 兜底：把任意提问用真实检索器结果近似展示，并标注为预生成样例
-  const fallback=DATA.retrieval[0];
-  return {question:q,data:fallback.modes[mode],approx:true};
+  // 静态演示：未收录的问题不套用其他题的结果，明确提示
+  return {question:q,data:null,approx:false,unknown:true};
 }
 function ask(){
   const q=$('#q').value.trim();
   if(!q){$('#q').focus();return;}
   const res=findRetrieval(q),d=res.data;
   const box=$('#result');
+  if(res.unknown){
+    box.innerHTML='<div class="answer refuse">这是静态演示，未收录该问题，因此不展示任何检索结果（避免把别的题的依据误当成这道题的答案）。请点上方示例问题；要体验真实问答，请运行 <span class="mono">python -m examrag.web</span> 打开本机服务。</div>';
+    $('#sources').innerHTML='<div class="muted small">未检索，无资料块。</div>';
+    $('#scoreLabel').textContent='未检索';$('#scoreNum').textContent='—';$('#scoreBar').style.width='0%';
+    return;
+  }
   box.innerHTML='<div class="skel" style="width:82%"></div><div class="skel" style="width:64%"></div>';
   $('#sources').innerHTML='<div class="muted small">正在检索…</div>';
   setTimeout(()=>{
@@ -453,7 +471,7 @@ function ask(){
       </div>
       <div class="answer ${refused?'refuse':''}">${refused
         ?'资料中未提及。这个问题超出本资料库范围，我不编造答案。'
-        :'依据资料检索到 '+d.chunks.length+' 个相关块。模型将只依据这些资料作答并逐句标注出处；本静态演示展示检索与依据，不调用在线模型。'}</div>
+        :'从资料中检索到 '+d.chunks.length+' 个相关块，下面是逐句依据。本静态演示只展示检索命中的原文依据句，不生成答案、不调用在线模型。'}</div>
       <div class="evidence-title">逐句依据 · 点击定位原文</div>
       ${refused?'<div class="muted small">无依据句：按拒答策略不输出。</div>':
         d.evidence.map((e,i)=>`<div class="ev-item" data-i="${i}"><span class="ev-score">重合 ${Number(e.score).toFixed(2)}</span><div class="ev-tag">${esc(e.tag)}</div><div class="ev-text">${esc(e.sentence)}</div></div>`).join('')}`;

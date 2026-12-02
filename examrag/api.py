@@ -16,6 +16,7 @@ import os
 import threading
 import time
 
+from . import agent as agent_mod
 from . import config, service
 from .llm import ExamRAGError, ask as default_ask
 from .models import Chunk, tags_of
@@ -69,6 +70,13 @@ def create_app(
         semantic: bool = False
         vector: bool = False
 
+    class AgentBody(BaseModel):
+        question: str
+        top_k: int = 3
+        material: Optional[str] = None
+        semantic: bool = False
+        vector: bool = False
+
     class PromptBody(BaseModel):
         question: Optional[str] = None
         topic: Optional[str] = None
@@ -90,7 +98,7 @@ def create_app(
     rate_limit = config.get_rate_limit()
     _hits: Dict[str, List[float]] = {}
     _hits_lock = threading.Lock()
-    PROTECTED_PATHS = ("/ask", "/exam", "/retrieve", "/prompt")
+    PROTECTED_PATHS = ("/ask", "/exam", "/retrieve", "/prompt", "/agent")
 
     @app.middleware("http")
     async def _guard(request: Any, call_next: Callable[..., Any]) -> Any:
@@ -266,6 +274,26 @@ def create_app(
             )
         except (ExamRAGError, FileNotFoundError) as exc:
             _endpoint_error(exc)
+
+    @app.post("/agent")
+    def agent_endpoint(body: AgentBody) -> Dict[str, Any]:
+        """单步 Agent：先决定调 retrieve / query / refuse，再返回可核对的轨迹。
+
+        决策与回答都走注入的 ask_fn；演示服务注入离线桩，绝不联网。
+        """
+        _check_top_k(body.top_k)
+        try:
+            result = agent_mod.run_agent(
+                body.question, _chunks(body.material),
+                ask_fn=_call_model,
+                top_k=body.top_k,
+                semantic_mode=body.semantic,
+                vector_mode=body.vector,
+                embed_fn=embed_fn,
+            )
+        except (ExamRAGError, FileNotFoundError) as exc:
+            _endpoint_error(exc)
+        return result.as_dict()
 
     @app.post("/exam")
     def exam_endpoint(body: ExamBody) -> Dict[str, Any]:

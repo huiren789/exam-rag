@@ -21,6 +21,7 @@ PAGES: list[tuple[str, str, str]] = [
     ("PORTFOLIO.md", "index.html", "作品集首页"),
     ("PRD.md", "prd.html", "PRD"),
     ("examples/eval_report.md", "eval-report.html", "评测报告"),
+    ("docs/agent-demo.md", "agent-demo.html", "Agent 决策演示"),
 ]
 # user-research.html 与 competitor-analysis.html 为独立维护的专题页：
 # 其内容已按真实用户证据扩展，重跑本脚本不应将其覆盖回 Markdown 旧版。
@@ -38,6 +39,7 @@ LINK_MAP: list[tuple[str, str]] = [
     ),
     ("prototype/index.html", "prototype/index.html"),
     ("examples/eval_report.md", "eval-report.html"),
+    ("docs/agent-demo.md", "agent-demo.html"),
     ("examples/user_research.md", "user-research.html"),
     ("examples/competitor_analysis.md", "competitor-analysis.html"),
     ("examples/user_feedback.md", REPO_BLOB + "examples/user_feedback.md"),
@@ -94,6 +96,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 
 NAV_ITEMS = [
     ("index.html", "首页"),
+    ("studio/index.html", "Studio 演示"),
     ("prd.html", "PRD"),
     ("eval-report.html", "评测报告"),
     ("agent-eval.html", "评测体系"),
