@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ExamRAG 作品集：Agent 决策演示。检索溯源 + 无依据拒答的 AI 应用产品，公开 PRD、评测与失败记录。">
+<meta name="description" content="ExamRAG：RAG ＋ 评测体系的 AI 应用，可迁移到知识库问答、Agent 效果评测与 Bad Case 归因。公开设计、评测与原始证据。">
 <title>Agent 决策演示 · ExamRAG 作品集</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='36' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EE%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ExamRAG 作品集">
 <meta property="og:title" content="Agent 决策演示 · ExamRAG 作品集">
-<meta property="og:description" content="ExamRAG 作品集：Agent 决策演示。检索溯源 + 无依据拒答的 AI 应用产品，公开 PRD、评测与失败记录。">
+<meta property="og:description" content="ExamRAG：RAG ＋ 评测体系的 AI 应用，可迁移到知识库问答、Agent 效果评测与 Bad Case 归因。公开设计、评测与原始证据。">
 <meta property="og:image" content="https://huiren789.github.io/exam-rag/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -65,7 +65,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 </div></header>
 <main><article class="paper"><h1>ExamRAG Agent 决策演示：设计思路与证据链</h1>
 <blockquote>
-<p>一句话结论：在原有「检索 → 回答」之上加一层<strong>单步路由</strong>，让程序自己决定调「检索工具 / 查询工具 / 拒答」中的哪一个；5 个离线样例跑通三条分支，2 分钟快切剪辑（42 镜头）展示完整链路。这不是多步自主 Agent，也不是生产级系统。</p>
+<p>一句话结论：在原有「检索 → 回答」之上加一层<strong>单步路由</strong>，让程序自己决定调「检索工具 / 查询工具 / 拒答」中的哪一个；5 个离线样例跑通三条分支，2 分钟快切剪辑（42 镜头）展示完整链路。范围为单步路由的三条代码路径。</p>
 </blockquote>
 <h2>1. 三分支定义与判定口径</h2>
 <table>
@@ -101,9 +101,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <p>判定提示词在 <code>examrag/agent.py</code> 的 <code>DECISION_PROMPT</code>，只给资料标签目录，不塞全文；输出固定 JSON：</p>
 <pre><code class="language-json">{&quot;action&quot;: &quot;retrieve|query|refuse&quot;, &quot;reason&quot;: &quot;一句中文理由&quot;}
 </code></pre>
-<p><strong>为什么「查询工具」映射到 <code>retrieve_only()</code> 而不是 <code>/prompt</code></strong>：<code>/prompt</code> 只是把提示词组装好交给外部模型，本身不产出答案，而且仍然依赖检索，与 <code>retrieve</code> 职责重叠，在演示里讲不清两者差别。<code>retrieve_only()</code> 是现成的本地确定性查询，直接返回可当场核对的原文句和标签，零调用、零花费，天然满足「证据链」要求。</p>
+<p><strong>为什么「查询工具」映射到 <code>retrieve_only()</code> 而不是 <code>/prompt</code></strong>：<code>/prompt</code> 只是把提示词组装好交给外部模型，本身不产出答案，且检索职责与 <code>retrieve</code> 重叠。<code>retrieve_only()</code> 返回可直接核对的原文句与标签，不调用模型。</p>
 <h2>2. 失败兜底</h2>
-<p>决策输出解析失败、字段缺失、枚举非法或 <code>ask_fn</code> 抛异常时，统一<strong>保守回退到 <code>retrieve</code></strong>，并在 <code>trace.reason</code> 写明异常类型、<code>trace.decision_raw</code> 保留原始输出。绝不静默吞掉错误——这是面试讲解时最容易被追问的一点。</p>
+<p>决策输出解析失败、字段缺失、枚举非法或 <code>ask_fn</code> 抛异常时，统一<strong>保守回退到 <code>retrieve</code></strong>，并在 <code>trace.reason</code> 写明异常类型、<code>trace.decision_raw</code> 保留原始输出，便于逐条核对。</p>
 <h2>3. 证据链四层</h2>
 <ol>
 <li><strong>问题</strong>：原始问题文本与样例编号，页面固定显示「演示数据 · 离线桩 · 未调用真实模型」角标。</li>
@@ -155,24 +155,22 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 </tr>
 </tbody>
 </table>
-<p>演示资料 <code>examples/agent_demo_material.txt</code> 中，岗位要求块明确标注为求职清单转述，另外 4 块逐字摘自 <code>data/material.txt</code>，不冒充课程原文。</p>
+<p>演示资料 <code>examples/agent_demo_material.txt</code> 中，岗位要求块明确标注为求职清单转述，另外 4 块逐字摘自 <code>data/material.txt</code>。</p>
 <h2>5. 离线复现（零花费）</h2>
-<pre><code class="language-bash">cd C:\Users\hrh678\WorkBuddy\2026-11-29-15-32-10\exam-rag
+<pre><code class="language-bash">git clone https://github.com/huiren789/exam-rag.git &amp;&amp; cd exam-rag
 python -m unittest discover -s tests -v
 python scripts/build_agent_demo_data.py
 python -m examrag --agent --dry-run -q &quot;重测信度是什么&quot;
 </code></pre>
 <p>浏览器演示页：<code>examrag/static/demo-agent.html</code> 可直接用 <code>file://</code> 打开（走预生成数据）；也可 <code>python -m examrag.web</code> 后访问 <code>/static/demo-agent.html</code>（走真实 <code>/agent</code> 接口）。两种方式都不读取 <code>.env</code> 密钥。</p>
-<p>重录命令见 <code>scripts/record_agent_film.py</code>：新增独立页面 <code>examrag/static/agent-film.html</code>（<code>window.__FILM__</code> 时间轴驱动，只读离线桩数据），Playwright + Edge headless 录四段无声 webm，ffmpeg 做 3 处 0.25s xfade 拼接；成片同名覆盖 <code>assets/</code> 与 <code>docs/assets/</code> 两份。旧脚本 <code>scripts/record_agent_demo.py</code> 与 <code>demo-agent.html</code> 未改，保留用于历史版本复现。</p>
-<h2>6. 视频视觉与音频设计</h2>
-<p>42 个镜头、平均约 2.9 秒/镜头；四段实拍 + 3 处 0.25s 转场，首帧直接给结果。画面用微暖纸感底 + 32px 工程网格，左侧三色决策竖轨，右侧案例面板显示编号 / 动作 / 工具 / 证据数；原始 <code>decision_raw</code> 打字机呈现，证据句 → 原文块 SVG 连线，<code>evidence.score</code> 画成小方块。这些元素都取自数据自带字段。</p>
-<p>音频不低通（<code>lowpass=f=6000</code> 会砍掉 6–22kHz），改用响度标准化、Opus 192 kbps，音源只编码一次；成片 mean −16.4dB、8kHz 以上高频保留。录制与混音分离：<code>record</code> 产出无声成片，<code>mix</code> 独立执行，便于核验参数而不必重录画面。</p>
-<h2>7. 诚实边界</h2>
+<p>重录命令见 <code>scripts/record_agent_film.py</code>：新增独立页面 <code>examrag/static/agent-film.html</code>（<code>window.__FILM__</code> 时间轴驱动，只读离线桩数据），Playwright + Edge headless 录四段无声 webm，ffmpeg 做 3 处 0.25s xfade 拼接；成片同名覆盖 <code>assets/</code> 与 <code>docs/assets/</code> 两份。</p>
+<h2>6. 视频规格</h2>
+<p>成片 120 秒，1280×720 / 25fps / VP9 视频流 + Opus 192 kbps 音轨，纯字幕与角标，无旁白。</p>
+<h2>7. 范围与口径</h2>
 <ul>
-<li>这是<strong>单步路由</strong>：一次提问只做一次决策、只调一个工具；<code>smart.py</code> 里的关键词分支是检索策略，不是 Agent，不要混为一谈。</li>
-<li>桩决策只证明<strong>路由代码路径跑通</strong>，不证明模型分类准确率；不写「通过率 XX%」。</li>
-<li>5 个样例是小样本，不外推；视频全程演示数据、无中文旁白、未调用真实模型。</li>
-<li>视频为纯字幕＋背景音乐，无旁白；画面、字幕与角标均在录制时叠加。</li>
+<li>这是<strong>单步路由</strong>：一次提问只做一次决策、只调一个工具；<code>smart.py</code> 里的关键词分支属于检索策略，不计入 Agent 分支。</li>
+<li>桩决策只证明<strong>路由代码路径跑通</strong>，不证明模型分类准确率；不提供分类准确率指标。</li>
+<li>5 个样例用于演示代码路径，不作为效果估计；视频使用离线桩数据，未调用真实模型。</li>
 </ul></article></main>
 <footer>独立公开网页 · 源码与原始证据见 <a href="https://github.com/huiren789/exam-rag">GitHub 仓库</a> · 页面由仓库 Markdown 生成</footer>
 </body>

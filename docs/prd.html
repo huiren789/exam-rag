@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ExamRAG 作品集：PRD。检索溯源 + 无依据拒答的 AI 应用产品，公开 PRD、评测与失败记录。">
+<meta name="description" content="ExamRAG：RAG ＋ 评测体系的 AI 应用，可迁移到知识库问答、Agent 效果评测与 Bad Case 归因。公开设计、评测与原始证据。">
 <title>PRD · ExamRAG 作品集</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='36' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EE%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ExamRAG 作品集">
 <meta property="og:title" content="PRD · ExamRAG 作品集">
-<meta property="og:description" content="ExamRAG 作品集：PRD。检索溯源 + 无依据拒答的 AI 应用产品，公开 PRD、评测与失败记录。">
+<meta property="og:description" content="ExamRAG：RAG ＋ 评测体系的 AI 应用，可迁移到知识库问答、Agent 效果评测与 Bad Case 归因。公开设计、评测与原始证据。">
 <meta property="og:image" content="https://huiren789.github.io/exam-rag/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -67,7 +67,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <p><strong>文档版本</strong> v1.0 · <strong>日期</strong> 2026-11-29 · <strong>对应产品版本</strong> v0.8.0 · <strong>状态</strong> MVP 已交付
 <strong>配套原型</strong> <a href="prototype/index.html">免登录在线预览</a>（源文件 <a href="prototype/index.html"><code>prototype/index.html</code></a>，三页高保真界面，可点击切换、可输入提问）</p>
 <blockquote>
-<p><strong>版本口径</strong>：GitHub 最新 release 为 <strong>v0.8.0</strong>（<a href="https://github.com/huiren789/exam-rag/releases/tag/v0.8.0">发布说明</a>），与简历、README 及本文档一致，均为 <strong>v0.8.0 / 24 题四维评测 / 118 测试</strong>；旧 9 题口径只作历史基线。</p>
+<p><strong>版本口径</strong>：GitHub 最新 release 为 <strong>v0.8.0</strong>（<a href="https://github.com/huiren789/exam-rag/releases/tag/v0.8.0">发布说明</a>），与简历、README 及本文档一致，均为 <strong>v0.8.0 / 24 题四维评测 / 118 测试</strong>。</p>
 <p>本文所有数字来自 <a href="eval-report.html"><code>examples/eval_report.md</code></a> 与 <a href="index.html"><code>PORTFOLIO.md</code></a>。所有指标都是自制小样本上的回归检查，<strong>不是成功率预测</strong>，不写「准确率 XX%」。不同样本集与口径不可相减或直接比较。</p>
 </blockquote>
 <hr>
@@ -284,7 +284,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
   → 前端渲染答案 + 依据标签 + 依据句
   → 点击依据句 → 高亮对应原文（双向）
 </code></pre>
-<p><strong>设计取舍</strong>：检索与判定逻辑留在本地，模型只负责表达。这样即使换模型，溯源和拒答的链路仍可离线测试——107 个测试正是靠依赖注入的桩函数跑通的，不需要密钥。</p>
+<p><strong>设计取舍</strong>：检索与判定逻辑留在本地，模型只负责表达。这样即使换模型，溯源和拒答的链路仍可离线测试——118 个离线测试通过依赖注入的桩函数复现，不需要密钥。</p>
 <hr>
 <h2>5. 界面设计</h2>
 <p>原型为三页高保真界面，统一设计语言：<strong>暖白底、近黑字、单一青绿强调色、极淡点阵背景</strong>；答案只显示两行 + 「查看完整答案」，避免文字墙。原型已进一步做成<strong>可交互版本</strong>：输入框可编辑、回车或箭头触发提问，提问后走「加载中 → 结果 / 拒答」三段状态；答案卡上方有词面 / TF-IDF / 向量 / 对比四档切换，对比模式并排显示两列命中句与命中数；资料外问题触发灰底拒答卡。本机 <code>localhost:8000</code> 服务可用时优先取真实接口，否则用预置数据并在卡片上标「演示数据」。以上交互均为原型演示，不作为真实运行结果呈现。</p>
@@ -339,7 +339,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <tr>
 <td>可测试</td>
 <td>全链路可离线验证</td>
-<td>107 个离线测试 + 依赖注入桩函数</td>
+<td>118 个离线测试 + 依赖注入桩函数</td>
 </tr>
 <tr>
 <td>可用性</td>
@@ -434,13 +434,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 </tr>
 </tbody>
 </table>
-<p><strong>读法</strong>：离线 24 题覆盖全、口径稳定，作为链路回归基线；真实抽检 6 题只说明模型在抽样问题上遵守规则，<strong>拒答只测了 1 题，不能据此宣称能力可靠</strong>。† 三项契约类指标区分度不足，自检结论见 <a href="examples/calc_table.md"><code>examples/calc_table.md</code></a>。</p>
+<p><strong>读法</strong>：离线 24 题作为链路回归基线；真实抽检 6 题覆盖生成层，其中拒答 1 题。† 三项契约类指标区分度不足，自检结论见 <a href="examples/calc_table.md"><code>examples/calc_table.md</code></a>。</p>
 <h3>7.3 设计约束（离线分支未逐项验证）</h3>
 <ol>
 <li>标注先于生成，只看教材；评测集随报告公开。</li>
 <li>不用模型给模型打分，生成质量只用真实输出 + 小规模人工抽检。</li>
 <li>原始输出逐条留存，失败用例不删。</li>
-<li>所有数字带样本量，不外推到真实考试场景。</li>
+<li>数字均标注样本量与判定条件，适用于本评测集的同口径回归。</li>
 </ol>
 <h3>7.4 已知失败与处理</h3>
 <p>24 题真实批量调用尝试两次，客户端超时参数 90 秒与 180 秒，两次均因服务端 180 秒超时整批退出，<strong>未以部分结果替代完整评测</strong>；失败运行未留存逐条日志，仅作定性记录。最终改用 6 题真实抽检提供生成层证据，24 题负责系统链路覆盖。详见 <code>examples/eval_report.md</code> 第 3 节。</p>
@@ -507,12 +507,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <tr>
 <td>生成质量证据有限</td>
 <td>真实抽检仅 6 题，拒答仅 1 题</td>
-<td>报告显式标注样本量，不宣称能力可靠</td>
+<td>报告标注样本量，指标用于同口径回归</td>
 </tr>
 <tr>
 <td>检索能力边界</td>
-<td>TF-IDF 是字符 bigram，非同义词级语义；向量模式需额外依赖</td>
-<td>默认词面并如实说明，不包装成「语义检索」</td>
+<td>TF-IDF 为字符 bigram，非同义词级语义；向量模式需额外依赖</td>
+<td>默认词面检索，向量模式按需启用</td>
 </tr>
 <tr>
 <td>语料完整性</td>
@@ -527,7 +527,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <tr>
 <td>外部用户验证规模有限</td>
 <td>已收集 4 位同学的真实试用反馈（2026-12-01，转述、无截图、无对照实验），其中 2 位深度使用、1 位打开不到 5 次</td>
-<td>按真实行为收敛定位为「不确定知识点的查证工具」；用户指出原文"不够精简"，明确不在当前版本范围。定性访谈不写百分比、不宣称验证通过，明细见 <code>examples/user_feedback.md</code></td>
+<td>按真实行为收敛定位为「不确定知识点的查证工具」；用户指出原文"不够精简"，明确不在当前版本范围。定性访谈提供定性证据，明细见 <code>examples/user_feedback.md</code></td>
 </tr>
 </tbody>
 </table>
@@ -575,7 +575,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 </tr>
 <tr>
 <td>测试</td>
-<td><code>tests/</code>（107 个离线测试）</td>
+<td><code>tests/</code>（118 个离线测试）</td>
 </tr>
 </tbody>
 </table></article></main>

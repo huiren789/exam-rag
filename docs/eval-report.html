@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ExamRAG 作品集：评测报告。检索溯源 + 无依据拒答的 AI 应用产品，公开 PRD、评测与失败记录。">
+<meta name="description" content="ExamRAG：RAG ＋ 评测体系的 AI 应用，可迁移到知识库问答、Agent 效果评测与 Bad Case 归因。公开设计、评测与原始证据。">
 <title>评测报告 · ExamRAG 作品集</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='36' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EE%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ExamRAG 作品集">
 <meta property="og:title" content="评测报告 · ExamRAG 作品集">
-<meta property="og:description" content="ExamRAG 作品集：评测报告。检索溯源 + 无依据拒答的 AI 应用产品，公开 PRD、评测与失败记录。">
+<meta property="og:description" content="ExamRAG：RAG ＋ 评测体系的 AI 应用，可迁移到知识库问答、Agent 效果评测与 Bad Case 归因。公开设计、评测与原始证据。">
 <meta property="og:image" content="https://huiren789.github.io/exam-rag/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -160,7 +160,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 </tr>
 </tbody>
 </table>
-<p><strong>结果解读</strong>：离线 24 题覆盖全、口径稳定，可作为链路回归基线；真实抽检 6 题只能说明模型在抽样问题上遵守了规则，<strong>拒答只测了 1 题，不能据此宣称拒答能力可靠</strong>。两组数字不可相减。† 三项指标区分度不足，桩分支下近乎恒真，改作契约一致性记录，不作能力证据；逐项自检与对照实验见 <a href="calc_table.md"><code>examples/calc_table.md</code></a> 与 <a href="https://huiren789.github.io/exam-rag/agent-eval.html">评测体系页</a>。</p>
+<p><strong>结果解读</strong>：离线 24 题作为链路回归基线；真实抽检 6 题覆盖生成层，其中拒答 1 题。两组数字互不换算。† 三项指标区分度不足，桩分支下近乎恒真，按契约一致性记录；逐项自检与对照实验见 <a href="calc_table.md"><code>examples/calc_table.md</code></a> 与 <a href="https://huiren789.github.io/exam-rag/agent-eval.html">评测体系页</a>。</p>
 <h2>3. 批量调用不稳定（如实记录）</h2>
 <ul>
 <li>24 题真实批量评测尝试两次，客户端超时参数分别为 90 秒与 180 秒，两次均因服务端 180 秒超时整批退出，<strong>未以部分结果替代完整评测</strong>。两次失败运行未留存逐条日志，仅作定性记录。</li>
@@ -198,7 +198,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <li>标注先于生成，只看教材；评测集随报告公开（<code>eval_cases.json</code>、<code>eval_cases_real6.json</code>）。</li>
 <li>不做 LLM-as-judge；生成质量只用真实输出 + 小规模人工抽检，不用模型给模型打分。</li>
 <li>原始输出逐条留存：<code>eval_run_offline.txt</code>（24 题）、<code>eval_run_real.txt</code>（6 题），失败用例不删。</li>
-<li>所有数字带样本量；不写“准确率 95%”，不外推到真实考试场景。</li>
+<li>数字均标注样本量与判定条件，适用于本评测集的同口径回归。</li>
 </ol>
 <h2>6. 复现命令</h2>
 <pre><code class="language-bash"># 24 题离线确定性评测

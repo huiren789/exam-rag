@@ -305,7 +305,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="sec wrap" id="scene-eval" hidden>
   <span class="eyebrow">03 / 评测看板</span>
   <h2>评的是链路，不是"准确率"</h2>
-  <p class="lead muted">24 题自制小样本，分命中 / 拒答 / 溯源 / 出题四维。指标只用于同口径回归，不外推为成功率。</p>
+  <p class="lead muted">24 题自制小样本，分命中 / 拒答 / 溯源 / 出题四维，指标用于同口径回归。</p>
   <div class="eval-grid" id="evalMetrics"></div>
   <div class="grid" style="grid-template-columns:1fr 1fr">
     <div class="card card-in">
@@ -323,7 +323,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <tr><td>v1 历史基线</td><td>9 题</td><td>只评检索排序</td></tr>
         </tbody>
       </table>
-      <div class="note" style="margin-top:16px">三组口径不可相减或直接比较。真实抽检中拒答只测 1 题，不能据此宣称拒答能力可靠。</div>
+      <div class="note" style="margin-top:16px">两组口径互不换算；真实抽检 6 题，其中拒答 1 题。</div>
     </div>
   </div>
   <div class="card card-in" style="margin-top:18px">
@@ -341,34 +341,22 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<!-- 构建时间线 -->
+<!-- 演示录屏 -->
 <section class="build wrap">
-  <span class="eyebrow">04 / 构建过程</span>
-  <h2>想法 → AI 生成 → 人工调整 → 成品</h2>
-  <p class="lead muted">这个页面本身是用 WorkBuddy AI 会话辅助、人工校准口径快速落地的产物：从一句需求描述，到可点击、可溯源、可演示的产品界面。构建过程见下方录屏与回放。</p>
-  <p class="small muted" style="margin-top:-6px">工具说明：本人使用过 Claude Code；本 Studio 主体由 WorkBuddy 内置 AI 会话辅助完成，人工校准口径。本页并非由 Claude Code 生成。</p>
-  <div class="timeline">
-    <div class="tl"><span class="n">STEP 01</span><b>提出问题</b><p>把岗位要求翻译成产品需求：要界面、要能点、要有 AI 实操证据。</p></div>
-    <div class="tl"><span class="n">STEP 02</span><b>AI 生成骨架</b><p>在 WorkBuddy 会话里用提示词生成页面结构、设计系统与交互逻辑，多轮迭代（提示词节选见回放录屏 01）。</p></div>
-    <div class="tl"><span class="n">STEP 03</span><b>人工校准口径</b><p>复跑测试、核对数字、把"演示模式"边界写进页面，不夸大。</p></div>
-    <div class="tl"><span class="n">STEP 04</span><b>公开交付</b><p>发布为无需登录的公开链接，配操作录屏，归档进个人成果库。</p></div>
-  </div>
+  <span class="eyebrow">04 / 演示录屏</span>
+  <h2>界面与操作演示</h2>
+  <p class="lead muted">两段录屏分别展示界面与证据链概览，以及成品的提问、溯源、拒答和评测看板操作。</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:18px">
     <a class="card card-in" href="videos/ai-build.webm" target="_blank" rel="noopener" style="display:block;color:inherit">
       <span class="pill brand">回放 01 · 20 秒</span>
-      <h3 style="margin-top:10px">构建过程四幕回放 ↗</h3>
-      <p class="small muted" style="margin:6px 0 0">需求拆解 → AI 生成 → 人工校准 → 公开交付。说明：这是把真实提示词与产物做成四幕回放，非 IDE 屏幕录制。</p>
+      <h3 style="margin-top:10px">界面与证据链概览 ↗</h3>
+      <p class="small muted" style="margin:6px 0 0">从提问入口到答案溯源与拒答提示的界面走查。</p>
     </a>
     <a class="card card-in" href="videos/studio-walkthrough.webm" target="_blank" rel="noopener" style="display:block;color:inherit">
       <span class="pill brand">录屏 02 · 51 秒</span>
       <h3 style="margin-top:10px">成品操作演示 ↗</h3>
-      <p class="small muted" style="margin:6px 0 0">真实浏览器操作：提问 → 溯源 → 拒答 → 工具轨迹 → 评测看板，字幕内嵌。</p>
+      <p class="small muted" style="margin:6px 0 0">浏览器操作：提问 → 溯源 → 拒答 → 工具轨迹 → 评测看板，字幕内嵌。</p>
     </a>
-    <div class="card card-in" id="ideVideoCard">
-      <span class="pill warn">录屏 03 · 待补</span>
-      <h3 style="margin-top:10px">真实 IDE 辅助开发录屏</h3>
-      <p class="small muted" style="margin:6px 0 0">展示 WorkBuddy 会话生成骨架、PyCharm 核对源码、本机跑测试的全过程。录制需本人操作，完成后接入本卡片。</p>
-    </div>
   </div>
 </section>
 </main>

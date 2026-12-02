@@ -16,7 +16,6 @@ ExamRAG 是一套 **RAG ＋ 评测体系的 AI 应用**：本地检索、逐句�
 | **用户调研证据** | 家教经历里提炼的诊断方法，及如何迁移成产品判断 | [打开用户调研](https://huiren789.github.io/exam-rag/user-research.html) |
 | **竞品分析** | 五维框架对照同类产品，核心差异点与可迁移性 | [打开竞品分析](https://huiren789.github.io/exam-rag/competitor-analysis.html) |
 | **工具能力证据** | Figma 三页高保真交互演示与 Xmind 三层功能脑图，含可下载源文件与逐条核验清单 | [打开证据页](https://huiren789.github.io/exam-rag/design-tools.html) |
-| **AI 工具使用说明** | 本人使用过 Claude Code；Studio 主体由 WorkBuddy 内置 AI 会话辅助完成、人工校准口径，并非由 Claude Code 生成；会话记录面试可提供 | 见下方「核心信息」与 Studio 页构建过程 |
 | **可交互原型** | 三页高保真原型，能提问、看依据、看拒答 | [打开原型](https://huiren789.github.io/exam-rag/prototype/) |
 | **2 分钟 Agent 决策演示** | 问题 → Agent 判断 → 调用工具 → 答案＋溯源，纯字幕＋背景音乐 | [打开视频](https://huiren789.github.io/exam-rag/assets/demo-walkthrough.webm) |
 
@@ -78,7 +77,7 @@ ExamRAG 是一套 **RAG ＋ 评测体系的 AI 应用**：本地检索、逐句�
 | 5 | [`PRD.md`](PRD.md) | **推进能力**：把问题、非目标、功能优先级、验收标准、风险边界写成可评审的完整文档 |
 | 6 | [`docs/agent-eval.html`](agent-eval.html) · [在线打开](https://huiren789.github.io/exam-rag/agent-eval.html) · [报告 PDF](https://huiren789.github.io/exam-rag/assets/agent-eval-report.pdf) | **方法可迁移**：把评测口径做成可交互解读，公开复算过程与失败记录 |
 
-**支撑事实**：GitHub 最新 release 为 **v0.8.0**（[发布说明](https://github.com/huiren789/exam-rag/releases/tag/v0.8.0)）；112 个带标签资料块 + 6 行章节标题；118 个离线测试全绿（[`tests/`](tests/) · [CI](.github/workflows/tests.yml)，`python -m unittest discover -s tests -q`）；4 轮迭代日志见 [`examples/iteration_log.md`](examples/iteration_log.md)。
+**支撑事实**：GitHub 最新 release 为 **v0.8.0**（[发布说明](https://github.com/huiren789/exam-rag/releases/tag/v0.8.0)）；112 个带标签资料块 + 6 行章节标题；118 个离线测试全绿（[`tests/`](tests/) · [CI](.github/workflows/tests.yml)，`python -m unittest discover -s tests -q`）；迭代日志见 [`examples/iteration_log.md`](examples/iteration_log.md)。
 
 ---
 
@@ -97,11 +96,11 @@ ExamRAG 是一套 **RAG ＋ 评测体系的 AI 应用**：本地检索、逐句�
 
 ## 已知边界
 
-1. **原型未接真实接口，默认演示数据**：原型优先探测本机 `http://localhost:8000` 的真实接口，服务不可用时用预置数据并明确标「演示数据」；跨域部署形态下接口不可达，卡片上不会冒充真实运行结果。本地同源启动才能走真实接口。
-2. **样本量与口径**：24 题离线确定性评测与 6 题真实抽检是两套口径，不可相减；9 题历史基线更早，不可比。指标均带样本量与口径，见评测报告。
+1. **原型未接真实接口，默认演示数据**：原型优先探测本机 `http://localhost:8000` 的真实接口，服务不可用时用预置数据并明确标「演示数据」；跨域部署形态下接口不可达，卡片标注演示数据。本地同源启动才能走真实接口。
+2. **样本量与口径**：24 题离线确定性评测与 6 题真实抽检是两套口径，不可相减。指标均带样本量与口径，见评测报告。
 3. **检索不是真语义**：默认词面匹配；TF-IDF 是字符 bigram，不是同义词级语义；向量模式需额外依赖与模型下载。
 4. **拒答是流程约束，不是独立分类器**：靠提示词限定 + 评测集中的拒答统计；不支持多轮上下文，PDF 导入只生成待人工核定的草稿，教材第三章缺正文。
-5. **无商业用户、外部反馈为 4 人小规模定性访谈**：内置语料来自作者逐页拍摄整理的《教育测量与评价》，只保留结构化文本、不含原书扫描图。已收集 4 位同学的真实试用反馈（转述、无截图、无对照实验），其中 2 位形成深度使用：一位用 17 天，曾在复习中发现本工具与生成式 AI 对同一知识点答案冲突、点溯源翻书核实后确认 AI 有错漏，此后自发形成抽题核对习惯；另一位无人指导地走出「找题 → 想考点 → 回想知识点 → 不全时查证 → 结合题目作答」工作流，并自发用于列全知识点清单。另有 1 位使用 6 天、打开不到 5 次（未形成持续使用），1 位指出原文输出"不够精简"。这是定性访谈而非统计验证，不写百分比；详见 [`examples/user_feedback.md`](examples/user_feedback.md)。
+5. **无商业用户、外部反馈为 4 人小规模定性访谈**：内置语料来自作者逐页拍摄整理的《教育测量与评价》，只保留结构化文本、不含原书扫描图。已收集 4 位同学的真实试用反馈（转述、无截图、无对照实验），其中 2 位形成深度使用：一位用 17 天，曾在复习中发现本工具与生成式 AI 对同一知识点答案冲突、点溯源翻书核实后确认 AI 有错漏，此后自发形成抽题核对习惯；另一位无人指导地走出「找题 → 想考点 → 回想知识点 → 不全时查证 → 结合题目作答」工作流，并自发用于列全知识点清单。另有 1 位使用 6 天、打开不到 5 次（未形成持续使用），1 位指出原文输出"不够精简"。这是定性访谈，不提供百分比指标；详见 [`examples/user_feedback.md`](examples/user_feedback.md)。
 6. **用户调研材料为定性访谈**：4 人到访为口述转述，无当时留档或对照实验；原始记录见 [`examples/user_feedback.md`](examples/user_feedback.md)。
 7. **Demo 视频**：浏览器操作录屏，纯字幕＋背景音乐、无旁白，1280×720 / 25fps / VP9 视频流 + Opus 192 kbps 音轨。决策与回答均由离线桩产生，页面角标固定标注「演示数据 · 离线桩 · 未调用真实模型」，不作为真实接口运行结果呈现。
-8. **Agent 是单步路由，不是多步自主 Agent**：只决定一次 `retrieve` / `query` / `refuse` 并调用一个工具；5 个样例覆盖三分支，桩只证明路由代码路径跑通，不证明模型分类准确率，也不外推为成功率。设计思路、工具映射与证据链四层见 [docs/agent-demo.md](docs/agent-demo.md)。
+8. **Agent 为单步路由**：一次提问只决定 `retrieve` / `query` / `refuse` 并调用一个工具；5 个样例覆盖三分支，验证路由代码路径。设计思路、工具映射与证据链四层见 [Agent 决策设计说明](docs/agent-demo.html)。

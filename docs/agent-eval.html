@@ -108,7 +108,7 @@ color:var(--accent);padding:6px 14px;border-radius:8px;margin-top:8px}
 <div class="card"><h3>③ 溯源</h3><div class="metric">1.000 <span class="n">(4)</span></div><p><span class="tag gray">契约一致性</span> 关键词为标注时预置，不纳入能力结论。</p></div>
 <div class="card"><h3>④ 取材</h3><div class="metric">0.750 <span class="n">首位掌握级 (4)</span></div><p>质量信号；「top3 含掌握级」为 1.000(4)，属契约一致性记录。</p></div>
 </div>
-<p><strong>设计约束</strong>：标注仅依据教材且先于生成 · 不引入模型评分 · 原始输出逐条留存 · 所有数字带样本量。<strong>三套口径</strong>：离线 24 题（桩，只评链路）／真实抽检 6 题（真实 API）／历史基线 9 题，不可相减、不可外推。</p>
+<p><strong>设计约束</strong>：标注仅依据教材且先于生成 · 不引入模型评分 · 原始输出逐条留存 · 所有数字带样本量。<strong>两套口径</strong>：离线 24 题（桩，只评链路）／真实抽检 6 题（真实 API）；两者互不换算。</p>
 </section>
 <section id="view-extra" role="tabpanel" aria-labelledby="tab-extra" tabindex="0" hidden>
 <div class="cards">
@@ -168,7 +168,7 @@ color:var(--accent);padding:6px 14px;border-radius:8px;margin-top:8px}
 <div class="case" data-kind="timeout"><h3>两次批量超时 <span class="tag gray">定性留档</span></h3><p>24 题真实批量两次因服务端 180 秒超时整批退出，客户端超时参数分别为 90 秒与 180 秒，未以部分结果替代完整评测。失败运行未留存逐条日志，仅作定性记录。</p></div>
 <div class="case" data-kind="feedback"><h3>用户定性反馈 <span class="tag gray">未量化</span></h3><p>4 人试用访谈：小A 经翻书核实工具与通用大模型的答案冲突；小C 自发形成「找题—回想—查证—自答」工作流；小B 以具体理由否决按出现频次标重点；小V 指出输出不够精简。教材第三章缺正文，反馈为定性记录，不作量化表述。</p></div>
 </div>
-<p class="note">边界：真实抽检 6 题中拒答 1 题、命中 2 题，点数估计无统计意义；取材等级由日志标签前缀还原，与汇总行属同源校验；历史 9 题基线不可比。95% 区间见报告 PDF。</p>
+<p class="note">边界：真实抽检 6 题中拒答 1 题、命中 2 题，点数估计无统计意义；取材等级由日志标签前缀还原，与汇总行属同源校验。95% 区间见报告 PDF。</p>
 
 <h2>六、复现命令</h2>
 <pre><code id="cmds">python -m examrag.evaluate --mode lexical --extended --ask offline --log examples/eval_run_offline.txt

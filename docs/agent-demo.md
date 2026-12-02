@@ -1,6 +1,6 @@
 # ExamRAG Agent 决策演示：设计思路与证据链
 
-> 一句话结论：在原有「检索 → 回答」之上加一层**单步路由**，让程序自己决定调「检索工具 / 查询工具 / 拒答」中的哪一个；5 个离线样例跑通三条分支，2 分钟快切剪辑（42 镜头）展示完整链路。这不是多步自主 Agent，也不是生产级系统。
+> 一句话结论：在原有「检索 → 回答」之上加一层**单步路由**，让程序自己决定调「检索工具 / 查询工具 / 拒答」中的哪一个；5 个离线样例跑通三条分支，2 分钟快切剪辑（42 镜头）展示完整链路。范围为单步路由的三条代码路径。
 
 ## 1. 三分支定义与判定口径
 
@@ -16,11 +16,11 @@
 {"action": "retrieve|query|refuse", "reason": "一句中文理由"}
 ```
 
-**为什么「查询工具」映射到 `retrieve_only()` 而不是 `/prompt`**：`/prompt` 只是把提示词组装好交给外部模型，本身不产出答案，而且仍然依赖检索，与 `retrieve` 职责重叠，在演示里讲不清两者差别。`retrieve_only()` 是现成的本地确定性查询，直接返回可当场核对的原文句和标签，零调用、零花费，天然满足「证据链」要求。
+**为什么「查询工具」映射到 `retrieve_only()` 而不是 `/prompt`**：`/prompt` 只是把提示词组装好交给外部模型，本身不产出答案，且检索职责与 `retrieve` 重叠。`retrieve_only()` 返回可直接核对的原文句与标签，不调用模型。
 
 ## 2. 失败兜底
 
-决策输出解析失败、字段缺失、枚举非法或 `ask_fn` 抛异常时，统一**保守回退到 `retrieve`**，并在 `trace.reason` 写明异常类型、`trace.decision_raw` 保留原始输出。绝不静默吞掉错误——这是面试讲解时最容易被追问的一点。
+决策输出解析失败、字段缺失、枚举非法或 `ask_fn` 抛异常时，统一**保守回退到 `retrieve`**，并在 `trace.reason` 写明异常类型、`trace.decision_raw` 保留原始输出，便于逐条核对。
 
 ## 3. 证据链四层
 
@@ -41,12 +41,12 @@
 | c4 | 信度和效度有什么关系？ | `retrieve` | 第二条检索证据 |
 | c5 | 教材里难度通常用哪个符号表示？ | `query` | 第二条本地查询证据 |
 
-演示资料 `examples/agent_demo_material.txt` 中，岗位要求块明确标注为求职清单转述，另外 4 块逐字摘自 `data/material.txt`，不冒充课程原文。
+演示资料 `examples/agent_demo_material.txt` 中，岗位要求块明确标注为求职清单转述，另外 4 块逐字摘自 `data/material.txt`。
 
 ## 5. 离线复现（零花费）
 
 ```bash
-cd C:\Users\hrh678\WorkBuddy\2026-11-29-15-32-10\exam-rag
+git clone https://github.com/huiren789/exam-rag.git && cd exam-rag
 python -m unittest discover -s tests -v
 python scripts/build_agent_demo_data.py
 python -m examrag --agent --dry-run -q "重测信度是什么"
@@ -54,17 +54,14 @@ python -m examrag --agent --dry-run -q "重测信度是什么"
 
 浏览器演示页：`examrag/static/demo-agent.html` 可直接用 `file://` 打开（走预生成数据）；也可 `python -m examrag.web` 后访问 `/static/demo-agent.html`（走真实 `/agent` 接口）。两种方式都不读取 `.env` 密钥。
 
-重录命令见 `scripts/record_agent_film.py`：新增独立页面 `examrag/static/agent-film.html`（`window.__FILM__` 时间轴驱动，只读离线桩数据），Playwright + Edge headless 录四段无声 webm，ffmpeg 做 3 处 0.25s xfade 拼接；成片同名覆盖 `assets/` 与 `docs/assets/` 两份。旧脚本 `scripts/record_agent_demo.py` 与 `demo-agent.html` 未改，保留用于历史版本复现。
+重录命令见 `scripts/record_agent_film.py`：新增独立页面 `examrag/static/agent-film.html`（`window.__FILM__` 时间轴驱动，只读离线桩数据），Playwright + Edge headless 录四段无声 webm，ffmpeg 做 3 处 0.25s xfade 拼接；成片同名覆盖 `assets/` 与 `docs/assets/` 两份。
 
-## 6. 视频视觉与音频设计
+## 6. 视频规格
 
-42 个镜头、平均约 2.9 秒/镜头；四段实拍 + 3 处 0.25s 转场，首帧直接给结果。画面用微暖纸感底 + 32px 工程网格，左侧三色决策竖轨，右侧案例面板显示编号 / 动作 / 工具 / 证据数；原始 `decision_raw` 打字机呈现，证据句 → 原文块 SVG 连线，`evidence.score` 画成小方块。这些元素都取自数据自带字段。
+成片 120 秒，1280×720 / 25fps / VP9 视频流 + Opus 192 kbps 音轨，纯字幕与角标，无旁白。
 
-音频不低通（`lowpass=f=6000` 会砍掉 6–22kHz），改用响度标准化、Opus 192 kbps，音源只编码一次；成片 mean −16.4dB、8kHz 以上高频保留。录制与混音分离：`record` 产出无声成片，`mix` 独立执行，便于核验参数而不必重录画面。
+## 7. 范围与口径
 
-## 7. 诚实边界
-
-- 这是**单步路由**：一次提问只做一次决策、只调一个工具；`smart.py` 里的关键词分支是检索策略，不是 Agent，不要混为一谈。
-- 桩决策只证明**路由代码路径跑通**，不证明模型分类准确率；不写「通过率 XX%」。
-- 5 个样例是小样本，不外推；视频全程演示数据、无中文旁白、未调用真实模型。
-- 视频为纯字幕＋背景音乐，无旁白；画面、字幕与角标均在录制时叠加。
+- 这是**单步路由**：一次提问只做一次决策、只调一个工具；`smart.py` 里的关键词分支属于检索策略，不计入 Agent 分支。
+- 桩决策只证明**路由代码路径跑通**，不证明模型分类准确率；不提供分类准确率指标。
+- 5 个样例用于演示代码路径，不作为效果估计；视频使用离线桩数据，未调用真实模型。

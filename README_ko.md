@@ -32,7 +32,7 @@
 | **Agent 평가** | 24개 문항·4차원 평가집 `examples/eval_cases.json`; `evalgen.run_extended`의 `ask_fn` 주입 지점과 결정론적 스텁; 항목별 로그; 단일 단계三分分支 라우팅(`retrieve` / `query` / `refuse`) | `question → expected`를 「작업 → 기대 동작」으로 바꾸고 자기 Agent callable을 주입해 4차원과 로그 형식 재사용 |
 | **배드케이스 분석** | `examples/eval_run_offline.txt` / `eval_run_real.txt`에 순위·검색 점수·거부 판정·근거 문장 기록. 실패 사례는 삭제하지 않음 | 로그에서 4단계 분류: 순위 / 낮은 점수→검색 계층, `refused`와 `should_refuse` 불일치→판정 계층, 근거 누락→출처 계층, 답변 품질→생성 계층 |
 
-> **확인 가능한 사실**：검색 핵심은 Python 표준 라이브러리뿐(3.8+); **118개 오프라인 테스트 전부 통과**; **24개 문항·4차원 평가 + 6개 실제 키 점검**; 최신 release는 **v0.8.0**. 평가집·항목별 로그·실행 기록은 모두 저장소 안에 있으며, 지표에는 표본 수와口径을 함께 적었습니다.
+> **확인 가능한 사실**：검색 핵심은 Python 표준 라이브러리뿐(3.8+); **118개 오프라인 테스트 전부 통과**; **24개 문항·4차원 평가 + 6개 실제 키 점검**; 최신 release는 **v0.8.0**. 평가집·항목별 로그·실행 기록은 모두 저장소 안에 있으며, 지표에는 표본 수와 산출 기준을 함께 적었습니다.
 
 **30초에 보는 핵심 증거**
 
@@ -52,11 +52,11 @@ ExamRAG는 「자료 찾기」를 내 컴퓨터에서 합니다. 검색은 오�
 
 ## 프로젝트 위치
 
-> **버전**：최신 GitHub release는 **v0.8.0**（[릴리스 노트](https://github.com/huiren789/exam-rag/releases/tag/v0.8.0)）。README와 PRD도 같은口径입니다：**118 테스트 / 24문항·4차원 평가 / v0.8.0**.
+> **버전**：최신 GitHub release는 **v0.8.0**（[릴리스 노트](https://github.com/huiren789/exam-rag/releases/tag/v0.8.0)）。README와 PRD도 같은 기준입니다：**118 테스트 / 24문항·4차원 평가 / v0.8.0**.
 >
 > **직무 적합성**：검색 / 출처 / 거부 골격과 평가 방법을 **지식베이스 QA / Agent 평가 / 배드케이스 분석**에 이식할 수 있습니다. 각 절차는 [MIGRATION.md](MIGRATION.md) 참조.
 
-- **사용자와 장면**：작성자는 교육기술학 전공 학생이며, 포함된 자료는 교재를 한 페이지씩 촬영해 만들었습니다. 네 명에게서 실제 사용 피드백을 받았습니다. 가장 오래 사용한 사용자(17일)는 본 도구와 생성형 AI의 답이 같은 지식점에서 달라지자 출처를 따라 교재를 확인해 AI 쪽 오류를 확인했고, 이후 발췌 검증 습관을 만들었습니다. 다른 사용자는 안내 없이 「문제 찾기 →考点 생각하기 → 확인 → 문제에 맞춰 답하기」 흐름을 만들고 지식점 목록도 작성했습니다. 위치는 「불확실한 지식점을 확인하는 도구」로 수렴했습니다. 자세한 내용은 [`examples/user_feedback.md`](examples/user_feedback.md)。
+- **사용자와 장면**：작성자는 교육기술학 전공 학생이며, 포함된 자료는 교재를 한 페이지씩 촬영해 만들었습니다. 네 명에게서 실제 사용 피드백을 받았습니다. 가장 오래 사용한 사용자(17일)는 본 도구와 생성형 AI의 답이 같은 지식점에서 달라지자 출처를 따라 교재를 확인해 AI 쪽 오류를 확인했고, 이후 발췌 검증 습관을 만들었습니다. 다른 사용자는 안내 없이 「문제 찾기 → 출제 포인트 생각하기 → 확인 → 문제에 맞춰 답하기」 흐름을 만들고 지식점 목록도 작성했습니다. 위치는 「불확실한 지식점을 확인하는 도구」로 수렴했습니다. 자세한 내용은 [`examples/user_feedback.md`](examples/user_feedback.md)。
 - **제품 판단**：「모델만 연결하면 끝」이 아니라 「로컬 검색 + 문장 단위 근거 + 명확한 거부」를 택했습니다. 사용자가 필요한 것은 매끄러운 문장이 아니라 확인 가능한 근거이기 때문입니다.
 - **데이터 습관**：주관적 조정 대신 재현 가능한 평가 세트를 씁니다. 데이터 범위와 모델 의존성은 명시합니다.
 
@@ -133,7 +133,7 @@ python -m examrag.api    # http://127.0.0.1:8000/docs
 
 ## 검색 평가
 
-**4차원 평가**(현재口径): `examples/eval_cases.json`은 24개 문항(적중 10 / 거부 6 / 출처 추적 4 / 출제 4)이며 교재만을 근거로标注했습니다.
+**4차원 평가**(현재 기준): `examples/eval_cases.json`은 24개 문항(적중 10 / 거부 6 / 출처 추적 4 / 출제 4)이며 교재만을 근거로 주석을 달았습니다.
 
 ```bash
 python -m examrag.evaluate --mode lexical --extended --ask offline --log examples/eval_run_offline.txt
@@ -141,7 +141,7 @@ python -m examrag.evaluate --cases examples/eval_cases_real6.json --mode lexical
   --ask real --max-tokens 128 --log examples/eval_run_real.txt
 ```
 
-`--ask offline`은 결정론적 스텁으로 「검색 → 거부 판정 → 근거 부여」 계약을 모델 없이 평가합니다. `--ask real`은 문항마다 모델을 호출합니다. 생성층 증거는 4차원을 모두 다루는 6개 실제 키 점검입니다. 지표·표본 수·口径·항목별 출력은 [평가 보고서](examples/eval_report.md)、[오프라인 기록](examples/eval_run_offline.txt)、[실제 키 기록](examples/eval_run_real.txt) 참조.
+`--ask offline`은 결정론적 스텁으로 「검색 → 거부 판정 → 근거 부여」 계약을 모델 없이 평가합니다. `--ask real`은 문항마다 모델을 호출합니다. 생성층 증거는 4차원을 모두 다루는 6개 실제 키 점검입니다. 지표·표본 수·산출 기준·항목별 출력은 [평가 보고서](examples/eval_report.md)、[오프라인 기록](examples/eval_run_offline.txt)、[실제 키 기록](examples/eval_run_real.txt) 참조.
 
 ## 자료 형식
 
