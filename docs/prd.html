@@ -418,24 +418,24 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <td>0.000（5）</td>
 </tr>
 <tr>
-<td>依据块正确率</td>
+<td>依据块正确率†</td>
 <td>1.000（4）</td>
 <td>1.000（1）</td>
 </tr>
 <tr>
-<td>依据句可回溯率</td>
+<td>依据句关键词命中†</td>
 <td>1.000（4）</td>
 <td>1.000（1）</td>
 </tr>
 <tr>
-<td>出题等级达标率</td>
+<td>取材 top3 含掌握级†</td>
 <td>1.000（4）</td>
 <td>1.000（2）</td>
 </tr>
 </tbody>
 </table>
-<p><strong>读法</strong>：离线 24 题覆盖全、口径稳定，作为回归基线；真实抽检 6 题只说明模型在抽样问题上遵守规则，<strong>拒答只测了 1 题，不能据此宣称能力可靠</strong>。</p>
-<h3>7.3 防「自己命题自己打分」的四条约束</h3>
+<p><strong>读法</strong>：离线 24 题覆盖全、口径稳定，作为链路回归基线；真实抽检 6 题只说明模型在抽样问题上遵守规则，<strong>拒答只测了 1 题，不能据此宣称能力可靠</strong>。† 三项契约类指标区分度不足，自检结论见 <a href="examples/calc_table.md"><code>examples/calc_table.md</code></a>。</p>
+<h3>7.3 设计约束（离线分支未逐项验证）</h3>
 <ol>
 <li>标注先于生成，只看教材；评测集随报告公开。</li>
 <li>不用模型给模型打分，生成质量只用真实输出 + 小规模人工抽检。</li>
@@ -443,7 +443,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <li>所有数字带样本量，不外推到真实考试场景。</li>
 </ol>
 <h3>7.4 已知失败与处理</h3>
-<p>24 题真实批量调用尝试两次（512 / 256 token，90 / 180 秒超时），两次都在中途遇到服务商 180 秒超时，脚本整批失败退出，<strong>未以部分结果替代完整评测</strong>。最终改用 6 题真实抽检提供生成层证据，24 题负责系统链路覆盖。详见 <code>examples/eval_report.md</code> 第 3 节。</p>
+<p>24 题真实批量调用尝试两次，客户端超时参数 90 秒与 180 秒，两次均因服务端 180 秒超时整批退出，<strong>未以部分结果替代完整评测</strong>；失败运行未留存逐条日志，仅作定性记录。最终改用 6 题真实抽检提供生成层证据，24 题负责系统链路覆盖。详见 <code>examples/eval_report.md</code> 第 3 节。</p>
 <hr>
 <h2>8. 迭代规划</h2>
 <table>
@@ -500,7 +500,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 <td>不上传原始照片，只保留结构化文本；对外提供移除声明</td>
 </tr>
 <tr>
-<td>模型额度</td>
+<td>第三方接口可用性</td>
 <td>真实抽检依赖第三方 API 服务</td>
 <td>连通性验证通过后再执行；失败即切离线分支，不重复提交请求</td>
 </tr>

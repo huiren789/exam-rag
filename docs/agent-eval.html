@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Agent 评测体系设计与实践：24 题四维评测 + 三项复算，数字带样本量，失败留档。ExamRAG 作品集。">
+<meta name="description" content="Agent 评测体系设计与实践：24 题四维评测、指标有效性自检、对照实验与失败留档，数字带样本量与区间。ExamRAG 作品集。">
 <title>评测体系 · ExamRAG 作品集</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='36' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EE%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ExamRAG 作品集">
 <meta property="og:title" content="评测体系 · ExamRAG 作品集">
-<meta property="og:description" content="Agent 评测体系设计与实践：24 题四维评测 + 三项复算，数字带样本量，失败留档。">
+<meta property="og:description" content="Agent 评测体系设计与实践：24 题四维评测、指标有效性自检、对照实验与失败留档。">
 <meta property="og:url" content="https://huiren789.github.io/exam-rag/agent-eval.html">
 <style>
 :root{--accent:#2563eb;--accent-dark:#1d4ed8;--ink:#1e293b;--muted:#64748b;
@@ -39,7 +39,8 @@ a:hover{text-decoration:underline}
 blockquote{margin:16px 0;padding:12px 20px;background:#f1f5f9;border-left:4px solid #94a3b8;
 border-radius:0 8px 8px 0;color:#475569}
 blockquote p{margin:6px 0}
-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;display:block;overflow-x:auto}
+.table-scroll{overflow-x:auto;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 th{background:#f8fafc;font-weight:600}
 tr:nth-child(even) td{background:#fcfdfe}
@@ -57,6 +58,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 background:#fff;color:var(--muted);padding:8px 16px;border-radius:999px}
 .tabs button[aria-selected="true"],.filters button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .tabs button:hover,.filters button:hover{border-color:var(--accent);color:var(--accent)}
+.tabs button:focus-visible,.filters button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
 .card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
 .card h3{margin:0 0 8px;font-size:16px}
@@ -78,6 +80,9 @@ padding:14px 18px;margin:12px 0;background:#fff}
 color:var(--accent);padding:6px 14px;border-radius:8px;margin-top:8px}
 .copy-btn:hover{background:#eff6ff}
 .note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 18px;font-size:14px;color:#92400e}
+.quote{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:12px 16px;font-size:13.5px;color:#334155;margin:10px 0}
+.good{color:#15803d;font-weight:600}
+.bad{color:#b91c1c;font-weight:600}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -88,100 +93,132 @@ color:var(--accent);padding:6px 14px;border-radius:8px;margin-top:8px}
 </div></header>
 <main><article class="paper">
 <h1>Agent 评测体系 · 可交互解读</h1>
-<p>以 ExamRAG 24 题四维评测为例：把「AI 答案可信」拆成四类可验收任务，用人工标注先于生成的 24 题小样本逐条验证，公开复算过程与失败记录。所有数字带样本量，三套口径不混算。<a href="assets/agent-eval-report.pdf">下载报告 PDF</a></p>
-<blockquote><p>方法可迁移：维度化验收 → 逐条复算 → 失败留档，可迁移到客服问答、企业知识库等需要答案可核查的场景。</p></blockquote>
+<p>以 ExamRAG 单步检索链路为例：把答案可信拆成命中、拒答、溯源、取材四类可验收任务，在确定性桩上完成 24 题链路回归，真实模型另做 6 题抽检。本文附指标有效性自检与对照实验，区分质量信号与契约检查。<a href="assets/agent-eval-report.pdf">下载报告 PDF</a></p>
+<blockquote><p>范围边界：本文评的是检索链路，不含多步规划与工具编排。设计思路可供同类场景参考，尚未完成跨场景验证。</p></blockquote>
 
-<h2>一、评测体系：维度与防自评机制</h2>
-<div class="tabs" role="tablist">
-<button type="button" id="tab-four" role="tab" aria-selected="true" aria-controls="view-four">四维评测（主口径）</button>
-<button type="button" id="tab-extra" role="tab" aria-selected="false" aria-controls="view-extra">三项复算（新增）</button>
+<h2>一、评测体系：维度与约束</h2>
+<div class="tabs" role="tablist" aria-label="评测结果分类">
+<button type="button" id="tab-four" role="tab" aria-selected="true" aria-controls="view-four" tabindex="0">四维评测（主口径）</button>
+<button type="button" id="tab-extra" role="tab" aria-selected="false" aria-controls="view-extra" tabindex="-1">复算与自检</button>
 </div>
-<section id="view-four" role="tabpanel" aria-labelledby="tab-four">
+<section id="view-four" role="tabpanel" aria-labelledby="tab-four" tabindex="0">
 <div class="cards">
-<div class="card"><h3>① 命中</h3><div class="metric">0.900 <span class="n">hit@1 (10)</span></div><p>验收：期望资料块出现在前三块。标注只看教材，先看标注再看输出。</p></div>
-<div class="card"><h3>② 拒答</h3><div class="metric">1.000 <span class="n">(6)</span></div><p>验收：资料外问题输出「资料中未提及」；同时看 18 题误拒率 0.000。</p></div>
-<div class="card"><h3>③ 溯源</h3><div class="metric">1.000 <span class="n">(4)</span></div><p>验收：依据句可指回原文，含标注关键词；不做 LLM-as-judge。</p></div>
-<div class="card"><h3>④ 出题</h3><div class="metric">1.000 <span class="n">(4)</span></div><p>验收：出题优先掌握级块。4 题逐条等级由检索标签还原，与汇总一致。</p></div>
+<div class="card"><h3>① 命中</h3><div class="metric">0.900 <span class="n">hit@1 (10)</span></div><p>有区分度：E09 首位偏离，hit@3 为 1.000(10)。95% 区间 [0.596, 0.982]。</p></div>
+<div class="card"><h3>② 拒答</h3><div class="metric">1.000 <span class="n">(6)</span></div><p>误拒率 0.000(18)。E11 拒答后仍引用依据，属待修格式问题。</p></div>
+<div class="card"><h3>③ 溯源</h3><div class="metric">1.000 <span class="n">(4)</span></div><p><span class="bad">区分度不足</span> 关键词为标注时预置，属同源校验。不引入模型评分。</p></div>
+<div class="card"><h3>④ 取材</h3><div class="metric">0.750 <span class="n">首位掌握级 (4)</span></div><p>严格口径；原汇总「top3 含掌握级」为 1.000(4)，验收过松。</p></div>
 </div>
-<p><strong>防自评四约束</strong>：标注先于生成 · 不做 LLM-as-judge · 原始输出逐条留存（失败用例不删） · 所有数字带样本量。</p>
-<p><strong>三套口径</strong>：24 题离线（主）／6 题真实抽检／9 题历史基线。不可相减、不可外推。</p>
+<p><strong>设计约束</strong>：标注仅依据教材且先于生成 · 不引入模型评分 · 原始输出逐条留存（失败用例不删） · 所有数字带样本量。<strong>三套口径</strong>：离线 24 题（桩，只评链路）／真实抽检 6 题／历史基线 9 题，不可相减、不可外推。</p>
 </section>
-<section id="view-extra" role="tabpanel" aria-labelledby="tab-extra" hidden>
+<section id="view-extra" role="tabpanel" aria-labelledby="tab-extra" tabindex="0" hidden>
 <div class="cards">
-<div class="card"><h3>任务完成率</h3><div class="metric">24/24 <span class="n">1.000 (24)</span></div><p>24/24 全部逐条复算通过（含出题 4 题）。<span class="tag gray">口径边界</span></p></div>
-<div class="card"><h3>拒答归因</h3><div class="metric">6/6 <span class="n">1.000 (6)</span></div><p>资料中不存在 4 · 外部事实 1 · 完全无关 1；误拒 0.000(18)。归因为标注分类，不是统计分布。</p></div>
-<div class="card"><h3>Bad Case 复盘</h3><div class="metric">2 <span class="n">可复算样本</span></div><p>E09、E24：前三块达标但首位偏离；另有系统超时与用户反馈定性留档。</p></div>
+<div class="card"><h3>验收条件达成率</h3><div class="metric">24/24 <span class="n">1.000 (24)</span></div><p>含 hit@3 等宽松判定，100% 不等于答案质量。质量信号看 hit@1 与取材首位。</p></div>
+<div class="card"><h3>拒答归因</h3><div class="metric">6/6 <span class="n">1.000 (6)</span></div><p>资料中不存在 4 · 外部事实 1 · 完全无关 1；误拒 0.000(18)。归因为标注分类。</p></div>
+<div class="card"><h3>Bad Case 复盘</h3><div class="metric">4 <span class="n">条</span></div><p>检索退化、取材假阳性、拒答格式、生成截断各 1 条，另含超时与用户反馈定性留档。</p></div>
 </div>
-<table>
+<div class="table-scroll"><table>
 <thead><tr><th>归因桶（6 题拒答）</th><th>题数</th><th>题号</th></tr></thead>
 <tbody>
 <tr><td>资料中不存在的信息</td><td>4</td><td>E11、E12、E13、E16</td></tr>
 <tr><td>资料之外的外部事实</td><td>1</td><td>E14</td></tr>
 <tr><td>与课程资料完全无关</td><td>1</td><td>E15</td></tr>
 </tbody>
-</table>
-<p class="note">任务完成率仅说明验收条件达成，不反映 hit@1 0.900(10) 与 MRR 0.933(10) 呈现的排名退化；退化样本单列为 Bad Case，不纳入完成率计算。</p>
+</table></div>
+<p class="note">验收条件达成率只说明用例满足自身判定条件，不反映 hit@1 0.900(10) 与取材首位 0.750(4) 呈现的退化；退化样本单列为 Bad Case。</p>
 </section>
 
-<h2>二、核心指标（点击展开口径）</h2>
-<div class="cards">
-<details><summary>hit@1 · 0.900（10）</summary><p>10 题命中任务中首位命中 9 题。原始定义：rank == 1。</p></details>
-<details><summary>hit@3 · 1.000（10）</summary><p>10 题命中任务中前三块命中 10 题。原始定义：0 &lt; rank &lt;= 3。</p></details>
-<details><summary>MRR · 0.933（10）</summary><p>命中排名倒数的均值，按 10 题计算并保留三位小数。</p></details>
-<details><summary>拒答准确率 · 1.000（6）</summary><p>6 题应拒答中实拒＝应拒 6 题。误拒率另看 18 题非拒答，0.000(18)。</p></details>
-<details><summary>误拒率 · 0.000（18）</summary><p>分母为 24 − 6 = 18 题非拒答用例，0 题被错误拒答。</p></details>
-<details><summary>依据块正确率 · 1.000（4）</summary><p>4 题溯源任务中依据标签正确 4 题。</p></details>
-<details><summary>依据句可回溯率 · 1.000（4）</summary><p>4 题溯源任务中依据句含标注关键词 4 题。</p></details>
-<details><summary>出题等级达标率 · 1.000（4）</summary><p>4 题出题任务逐条达标；等级由「实际检索」标签前缀还原，与汇总行 1.000 一致。</p></details>
-</div>
+<h2>二、指标有效性自检</h2>
+<p>对每个指标问同一个问题：系统变差时，这个数字会不会掉？不会掉的不承载质量信息。</p>
+<div class="table-scroll"><table>
+<thead><tr><th>指标</th><th>会不会掉</th><th>依据</th></tr></thead>
+<tbody>
+<tr><td>hit@1 / MRR</td><td class="good">会</td><td>E09 首位偏离直接拉低两项</td></tr>
+<tr><td>拒答准确率 / 误拒率</td><td class="good">会</td><td>判定为实拒与应拒是否一致</td></tr>
+<tr><td>取材首位掌握级</td><td class="good">会</td><td>E24 未达首位，关掉加权降至 0.250</td></tr>
+<tr><td>依据块正确率</td><td class="bad">不会</td><td>桩输出标签取自检索首位，必然命中；换错误块后判定仍为真</td></tr>
+<tr><td>依据句关键词命中</td><td class="bad">几乎不会</td><td>关键词标注时即取自教材原句，同源校验</td></tr>
+<tr><td>取材 top3 含掌握级</td><td class="bad">弱</td><td>E24 前两块为理解级仍判达标</td></tr>
+</tbody>
+</table></div>
+<p>具备区分度的是 hit@1、MRR、拒答组与取材首位掌握级。后三项改作契约一致性记录，不作能力结论。</p>
 
-<h2>三、Bad Case 复盘</h2>
+<h2>三、对照实验：掌握度加权的贡献</h2>
+<p>对四个种子词关掉掌握度权重重跑检索：首位掌握级由 <strong>0.750（3/4）</strong> 降至 <strong>0.250（1/4）</strong>，四组 top3 全部变化。说明加权确实推高取材等级，但未解决项目区分度问题。</p>
+<div class="table-scroll"><table>
+<thead><tr><th>种子词</th><th>加权首位</th><th>不加权首位</th></tr></thead>
+<tbody>
+<tr><td>信度</td><td>掌握·重测信度</td><td>理解·信度的定义</td></tr>
+<tr><td>效度</td><td>掌握·内容效度</td><td>理解·效度的定义</td></tr>
+<tr><td>难度</td><td>掌握·难度的定义</td><td>掌握·难度的定义</td></tr>
+<tr><td>项目区分度</td><td>理解·项目区分度与难度的关系</td><td>了解·项目区分度的定义</td></tr>
+</tbody>
+</table></div>
+
+<h2>四、真实输出原文</h2>
+<div class="quote"><strong>E01｜命中通过</strong><br>「难度是指测验试题或测量项目的难易程度，用符号 P 表示，通常指得分率…… 依据【掌握·难度的定义】。」答案与依据块一致。</div>
+<div class="quote"><strong>E11｜拒答通过但格式待修</strong><br>「资料中未提及。课程资料仅说明了期末考试属于终结性测验的一种，但未涉及具体报名截止日期。依据【了解·按实施时机分类】和【了解·学业成就测验】。」拒答后仍引用无关依据块。</div>
+<div class="quote"><strong>E21 / E23｜取材达标但生成截断</strong><br>E21 止于「等值性系数是同一时间连续实施两个平行测验的相关系数，仅反映内容取」；E23 止于「复习题2：」。要求三题，实际得到一题完整与一题半截，受 <code>max_tokens=128</code> 限制。</div>
+
+<h2>五、Bad Case 与边界</h2>
 <div class="filters" role="group" aria-label="筛选 Bad Case">
 <button type="button" class="active" data-filter="all">全部</button>
 <button type="button" data-filter="retrieval">检索退化</button>
-<button type="button" data-filter="timeout">超时留档</button>
+<button type="button" data-filter="timeout">超时与生成</button>
 <button type="button" data-filter="feedback">用户反馈</button>
 </div>
 <div id="case-list">
-<div class="case" data-kind="retrieval"><h3>E09 · 测验的难度会影响什么 <span class="tag">可复算</span></h3><p>期望块：掌握·难度值的科学校正、掌握·难度值范围及分布。实际首位：了解·提高测验信度的方法。命中排名 3，前三块达标但答案落相邻块。</p><p>归因：词面检索把「难度会影响什么」切到信度块；这是 hit@3 达标、hit@1 未达标的典型退化。</p></div>
-<div class="case" data-kind="retrieval"><h3>E24 · 项目区分度 <span class="tag">可复算</span></h3><p>期望块：掌握·区分度计算方法的选择、掌握·分组计算法、掌握·积差相关法。实际首位：理解·项目区分度与难度的关系。命中排名 3。</p><p>归因：出题等级达标与命中块正确是两件事，单看等级达标会漏掉这类边界样本。</p></div>
-<div class="case" data-kind="timeout"><h3>两次 180 秒超时 <span class="tag gray">定性留档</span></h3><p>24 题真实批量两次超时：max_tokens=512/256、90/180 秒；脚本整批失败退出，未以部分结果替代完整评测。</p><p>来源：公开评测报告与用户访谈记录，定性留档，未量化，不参与统计。</p></div>
-<div class="case" data-kind="feedback"><h3>用户定性反馈 <span class="tag gray">未量化</span></h3><p>4 人试用访谈：小A 经翻书核实工具与通用大模型的答案冲突；小C 自发形成「找题—回想—查证—自答」工作流；小B 以具体理由否决按出现频次标重点；小V 指出输出不够精简。教材第三章缺正文。</p><p>原话为转述、无对照实验，定性记录，不写百分比、不下统计结论。</p></div>
+<div class="case" data-kind="retrieval"><h3>E09 · 测验的难度会影响什么 <span class="tag">可复算</span></h3><p>首位为「了解·提高测验信度的方法」，期望块排第 3。词面检索切到相邻块，是 hit@1 0.900 与 MRR 0.933 的唯一失分来源。</p></div>
+<div class="case" data-kind="retrieval"><h3>E24 · 项目区分度 <span class="tag">取材假阳性</span></h3><p>top3 为理解、理解、掌握，首位未达掌握级，但「top3 含掌握级」仍判达标。单列为取材假阳性，不计入 hit@1/MRR。</p></div>
+<div class="case" data-kind="timeout"><h3>两次批量超时 <span class="tag gray">定性留档</span></h3><p>24 题真实批量尝试两次，客户端超时参数 90 秒与 180 秒，两次均因服务端 180 秒超时整批退出，未以部分结果替代完整评测。失败运行未留存逐条日志，不参与统计。</p></div>
+<div class="case" data-kind="timeout"><h3>生成截断 <span class="tag gray">定性留档</span></h3><p>真实抽检 E21 / E23 出题输出受 128 token 上限截断，三题要求只完成一题半。属生成层失败，不折算为取材失败。</p></div>
+<div class="case" data-kind="feedback"><h3>用户定性反馈 <span class="tag gray">未量化</span></h3><p>4 人试用访谈：小A 经翻书核实工具与通用大模型的答案冲突；小C 自发形成「找题—回想—查证—自答」工作流；小B 以具体理由否决按出现频次标重点；小V 指出输出不够精简。教材第三章缺正文，原话为转述、无对照实验，不写百分比。</p></div>
 </div>
+<p class="note">边界：真实抽检 6 题中拒答 1 题、命中 2 题，点数估计无统计意义；取材等级由日志标签前缀还原，与汇总行属同源校验；历史 9 题基线不可比。95% 区间见报告 PDF。</p>
 
-<h2>四、复现命令</h2>
+<h2>六、复现命令</h2>
 <pre><code id="cmds">python -m examrag.evaluate --mode lexical --extended --ask offline --log examples/eval_run_offline.txt
 python -m examrag.evaluate --cases examples/eval_cases_real6.json --mode lexical --extended --ask real --max-tokens 128 --log examples/eval_run_real.txt
 python -m examrag.evaluate --cases examples/eval_cases_legacy9.json --mode lexical</code></pre>
 <button type="button" class="copy-btn" id="copy-cmds">复制命令</button>
 
-<h2>五、证据与边界</h2>
+<h2>七、证据与边界</h2>
 <ul>
-<li>逐条原始日志：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/eval_run_offline.txt">examples/eval_run_offline.txt</a>；用例定义：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/eval_cases.json">examples/eval_cases.json</a></li>
-<li>逐条复算表：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/calc_table.md">examples/calc_table.md</a>；原始四维报告：<a href="eval-report.html">eval-report.html</a>；报告 PDF：<a href="assets/agent-eval-report.pdf">agent-eval-report.pdf</a></li>
+<li>逐条日志：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/eval_run_offline.txt">eval_run_offline.txt</a>（24 题）、<a href="https://github.com/huiren789/exam-rag/blob/main/examples/eval_run_real.txt">eval_run_real.txt</a>（6 题，含输出原文）；用例定义：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/eval_cases.json">eval_cases.json</a></li>
+<li>逐条复算表：<a href="https://github.com/huiren789/exam-rag/blob/main/examples/calc_table.md">calc_table.md</a>；原始评测报告：<a href="eval-report.html">eval-report.html</a>；报告 PDF：<a href="assets/agent-eval-report.pdf">agent-eval-report.pdf</a></li>
 <li>语料 SHA256：<code>7020628720e6a34a87fcbd50c7bae9c0d7fa8266f83d962817907b48c51123b0</code></li>
-<li>口径边界：6 题抽检中拒答仅 1 题，不能据此宣称能力可靠；9 题历史基线不可比；历史版本数据不与本次评测混算。</li>
-<li>本页为方法解读，不替代原始报告；逐条判定与指标定义以上述原始日志和复算表为准。</li>
+<li>本页为方法解读，不替代原始报告；逐条判定与指标定义以上述日志和复算表为准。</li>
 </ul>
 </article></main>
-<footer>ExamRAG 作品集 · 数字带样本量 · 失败留档 · 不依赖第三方平台</footer>
+<footer>ExamRAG 作品集 · 数字带样本量 · 失败留档 · 页面本身无需安装或登录</footer>
 <script>
 (function(){
-  var tabFour=document.getElementById('tab-four'),tabExtra=document.getElementById('tab-extra');
-  var viewFour=document.getElementById('view-four'),viewExtra=document.getElementById('view-extra');
-  function select(which){
-    var extra=(which==='extra');
-    tabFour.setAttribute('aria-selected',String(!extra));
-    tabExtra.setAttribute('aria-selected',String(extra));
-    viewFour.hidden=extra;viewExtra.hidden=!extra;
+  var tabs=[document.getElementById('tab-four'),document.getElementById('tab-extra')];
+  var views=[document.getElementById('view-four'),document.getElementById('view-extra')];
+  function select(index,focus){
+    tabs.forEach(function(tab,i){
+      var on=(i===index);
+      tab.setAttribute('aria-selected',String(on));
+      tab.setAttribute('tabindex',on?'0':'-1');
+      views[i].hidden=!on;
+    });
+    if(focus)tabs[index].focus();
   }
-  tabFour.addEventListener('click',function(){select('four');});
-  tabExtra.addEventListener('click',function(){select('extra');});
+  tabs.forEach(function(tab,i){
+    tab.addEventListener('click',function(){select(i,false)});
+    tab.addEventListener('keydown',function(e){
+      var next=null;
+      if(e.key==='ArrowRight')next=(i+1)%tabs.length;
+      if(e.key==='ArrowLeft')next=(i-1+tabs.length)%tabs.length;
+      if(e.key==='Home')next=0;
+      if(e.key==='End')next=tabs.length-1;
+      if(next!==null){e.preventDefault();select(next,true)}
+    });
+  });
   var filters=document.querySelectorAll('.filters button');
   var cases=document.querySelectorAll('#case-list .case');
   filters.forEach(function(btn){
     btn.addEventListener('click',function(){
-      filters.forEach(function(b){b.classList.remove('active');});
+      filters.forEach(function(b){b.classList.remove('active')});
       btn.classList.add('active');
       var kind=btn.getAttribute('data-filter');
       cases.forEach(function(card){
