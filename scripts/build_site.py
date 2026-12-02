@@ -21,9 +21,10 @@ PAGES: list[tuple[str, str, str]] = [
     ("PORTFOLIO.md", "index.html", "作品集首页"),
     ("PRD.md", "prd.html", "PRD"),
     ("examples/eval_report.md", "eval-report.html", "评测报告"),
-    ("examples/user_research.md", "user-research.html", "用户调研"),
-    ("examples/competitor_analysis.md", "competitor-analysis.html", "竞品分析"),
 ]
+# user-research.html 与 competitor-analysis.html 为独立维护的专题页：
+# 其内容已按真实用户证据扩展，重跑本脚本不应将其覆盖回 Markdown 旧版。
+
 
 # Longest keys first so that e.g. prototype/index.html wins over prototype/.
 LINK_MAP: list[tuple[str, str]] = [
@@ -97,6 +98,7 @@ NAV_ITEMS = [
     ("eval-report.html", "评测报告"),
     ("user-research.html", "用户调研"),
     ("competitor-analysis.html", "竞品分析"),
+    ("design-tools.html", "工具能力"),
     ("prototype/index.html", "可交互原型"),
 ]
 

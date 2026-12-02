@@ -101,21 +101,20 @@ background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:c
 </div></header>
 <main><article class="paper">
 
-<h1>工具能力证据 · Figma 交互演示 + Xmind 功能脑图</h1>
+<h1>工具能力证据 · Figma 交互演示与 Xmind 功能脑图</h1>
 <blockquote>
-<p><strong>这一页证明什么</strong>：我用 Figma 和 Xmind 把 ExamRAG 这个真实项目"表达"出来——不是画几张好看的图，而是把项目里真实存在的检索、溯源、拒答能力，做成可点击的设计稿和三层功能结构脑图。</p>
-<p><strong>为什么叫"熟练之上"</strong>：下面每一条能力都不是口头声明——有画布实测数据、有可核验源文件、有设计决策说明。你可以按<a href="#verify">核验清单</a>逐条验。</p>
+<p>本页记录使用 Figma 与 Xmind 对 ExamRAG 已有能力的表达：将项目中实际存在的检索、溯源、拒答流程做成可点击的设计稿，并以三层结构脑图拆解功能。所列能力均附画布实测数据、可下载源文件与设计取舍说明，可按<a href="#verify">核验清单</a>逐项核对。</p>
 </blockquote>
 
-<h2 id="overview">〇、能力速览：7 条标准，逐条有证据</h2>
+<h2 id="overview">〇、能力速览：七项能力与对应证据</h2>
 <div class="skills">
-<div class="skill"><span class="tick">✓</span><span class="txt"><b>三页高保真</b><small>390×844 手机端，中文渲染正常 → 见下方三页真图</small></span></div>
-<div class="skill"><span class="tick">✓</span><span class="txt"><b>Auto Layout</b><small>列表/卡片/按钮内部自适应 → 见能力表</small></span></div>
-<div class="skill"><span class="tick">✓</span><span class="txt"><b>6 条原型跳转</b><small>资料内/外 OR 分支闭环 → 见跳转表</small></span></div>
-<div class="skill"><span class="tick">✓</span><span class="txt"><b>真组件 + 全同步</b><small>改母版一次两页一起变 → 见实测证据图</small></span></div>
-<div class="skill"><span class="tick">✓</span><span class="txt"><b>变体集</b><small>检索方式三选一，属性名明确 → 见组件结构</small></span></div>
-<div class="skill"><span class="tick">✓</span><span class="txt"><b>Xmind 三层结构</b><small>24 节点含中心，源文件可下载核验 → 见第二节</small></span></div>
-<div class="skill"><span class="tick">✓</span><span class="txt"><b>设计决策可讲清</b><small>4 条决策逐条能答 → 见"设计判断"</small></span></div>
+<div class="skill"><span class="tick">✓</span><span class="txt"><b>三页高保真</b><small>390×844 手机端，中文渲染正常（见三页导出图）</small></span></div>
+<div class="skill"><span class="tick">✓</span><span class="txt"><b>Auto Layout</b><small>列表、卡片与按钮内部自适应（见能力表）</small></span></div>
+<div class="skill"><span class="tick">✓</span><span class="txt"><b>6 条原型跳转</b><small>资料内 / 资料外二选一分支（见跳转表）</small></span></div>
+<div class="skill"><span class="tick">✓</span><span class="txt"><b>组件同步</b><small>母版修改在两页同步生效（见实测证据图）</small></span></div>
+<div class="skill"><span class="tick">✓</span><span class="txt"><b>变体集</b><small>检索方式三选一，属性名明确（见组件结构）</small></span></div>
+<div class="skill"><span class="tick">✓</span><span class="txt"><b>Xmind 三层结构</b><small>24 个节点（含中心），源文件可下载（见第二节）</small></span></div>
+<div class="skill"><span class="tick">✓</span><span class="txt"><b>设计取舍有据</b><small>四项取舍均附理由（见设计取舍）</small></span></div>
 </div>
 
 <h2>一、Figma：三页高保真可交互演示</h2>
@@ -134,20 +133,20 @@ background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:c
 </div>
 
 <div class="dl" style="border-color:#c7d2fe;background:#f5f7ff">
-<h3>▶ 想亲手点一遍？</h3>
-<p style="font-size:14px;margin:4px 0 8px"><a href="figma-demo.html"><strong>打开「点一遍 Figma 原型」交互演示 →</strong></a>：不用装 Figma，在浏览器里点问题卡就能看到资料内走溯源、资料外走拒答、两个结果页都能返回。每一步跳转都对应画布里真实的那 6 条连线，点击时右侧会记下跳到哪一页。</p>
-<div class="hint">演示器是 Figma 原型的网页复现，不是真应用；真能输入提问的版本见 <a href="prototype/index.html">可交互原型</a>。</div>
+<h3>浏览器交互演示</h3>
+<p style="font-size:14px;margin:4px 0 8px"><a href="figma-demo.html"><strong>打开 Figma 原型交互演示 →</strong></a>：无需安装 Figma，在浏览器中点击问题卡即可查看资料内走溯源、资料外走拒答及结果页返回。跳转与画布中的六条连线一致，交互记录显示于右侧。</p>
+<div class="hint">该演示器复现 Figma 原型，不调用模型；支持实际输入的版本见 <a href="prototype/index.html">可交互原型</a>。</div>
 </div>
 
-<h3>设计判断：4 个关键取舍</h3>
+<h3>设计取舍：四项判断</h3>
 <div class="decisions">
-<div class="dec"><div class="q">为什么做三页，不做一页长图</div><div class="a">因为这是三个<b>不同的用户状态</b>——想问（输入态）、拿到答案（结果态）、系统答不了（兜底态）。一页长图讲不清状态切换，三页能演示完整流程。</div></div>
-<div class="dec"><div class="q">为什么这样配色</div><div class="a">颜色<b>按语义分工</b>：蓝色=品牌与主按钮，绿色=可信答案，琥珀=注意但未阻断，红色=明确停止。同一种颜色在整套稿子里永远是同一个意思。</div></div>
-<div class="dec"><div class="q">为什么用 Auto Layout</div><div class="a">问题列表、建议条数将来一定会增减。绝对定位改一条就要手动挪全部；Auto Layout 让容器自己撑开，<b>内容增减不挤压、不留空白</b>。</div></div>
-<div class="dec"><div class="q">为什么跳转是 OR 不是 AND</div><div class="a">真实产品里，资料有答案就溯源、没有就拒答，这是<b>二选一</b>。把"看完答案再看拒答"串成一条线是错的——所以第 1 页三个问题卡就是岔路口。</div></div>
+<div class="dec"><div class="q">三页结构</div><div class="a">三页对应三种<b>用户状态</b>：提问（输入态）、获得答案（结果态）、无法作答（兜底态）。单页长图无法呈现状态切换，三页可演示完整流程。</div></div>
+<div class="dec"><div class="q">配色规则</div><div class="a">颜色<b>按语义分工</b>：蓝色用于品牌与主按钮，绿色用于可信答案，琥珀色表示注意但未阻断，红色表示明确停止。同一颜色在整套稿中语义一致。</div></div>
+<div class="dec"><div class="q">Auto Layout</div><div class="a">问题列表与建议条数会增减。绝对定位需要逐条手动调整；Auto Layout 使容器自适应，<b>内容增减不挤压、不留空白</b>。</div></div>
+<div class="dec"><div class="q">二选一分支</div><div class="a">资料有答案走溯源、无答案走拒答，属于<b>两种互斥结果</b>。将二者串成线性流程与实际逻辑不符，因此第 1 页三个问题卡为分支入口。</div></div>
 </div>
 
-<h3>交互结构：OR 分支，不是串联流程</h3>
+<h3>交互结构：二选一分支</h3>
 <table>
 <thead><tr><th>点哪里</th><th>跳到哪一页</th><th>为什么</th></tr></thead>
 <tbody>
@@ -159,10 +158,10 @@ background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:c
 <tr><td>03 页"重新提问"按钮</td><td>01 提问页</td><td>返回重试</td></tr>
 </tbody>
 </table>
-<p>共 <strong>6 条 On Click / Navigate to 跳转</strong>，全部从 Figma 画布读回验证过，试玩可走通整个闭环。</p>
+<p>共 <strong>6 条 On Click / Navigate to 跳转</strong>，均从 Figma 画布读回核对，可完整走通。</p>
 
-<h3>组件实证：改母版一次，两页一起变</h3>
-<p>这是"真组件"和"统一样式"的分水岭。我把主按钮母版填充色改成红色，重新导出第 2、3 页并采样按钮中心像素；两页数值完全一致。改回品牌蓝后再次复测，同样同步还原。</p>
+<h3>组件同步实测</h3>
+<p>将主按钮母版填充色改为红色后重新导出第 2、3 页，采样按钮中心像素，两页数值一致；恢复品牌蓝后复测，同步还原。该结果用于核对组件复用是否生效。</p>
 <div class="proof"><img src="assets/figma-component-sync-proof.png" alt="组件同步实测：母版改红两页同步变红，改回蓝同步还原"></div>
 <p><strong>组件结构</strong>：主按钮 <code>Button/Primary</code>（母版 1 个 + 实例 2 个）、开始提问按钮 <code>Button/Nav1</code>（组件）；检索标签是<strong>变体集</strong>，属性名 <code>检索方式</code>，三个变体为"词面检索 / TF-IDF / 向量检索"。画布内共 <strong>5 个组件</strong>，其中 3 个标签组件组成 1 个 Component Set。</p>
 
@@ -201,7 +200,7 @@ background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:c
 <li><a href="assets/ExamRAG-功能结构脑图.xmind" download>下载 .xmind 源文件</a>（约 2.9 KB，Xmind 客户端可直接打开、编辑、导出）</li>
 <li><a href="assets/ExamRAG-功能结构脑图-大纲.md" download>下载文字大纲</a>（无 Xmind 也能看全部层级）</li>
 </ul>
-<div class="hint">这两份文件就是"会用 Xmind"的硬证据：不是一张图，而是能被工具打开的源文件。</div>
+<div class="hint">两份文件为可核验的源文件，可在 Xmind 中打开并编辑。</div>
 </div>
 
 <p><strong>5 个一级分支：</strong></p>
@@ -226,14 +225,14 @@ background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:c
 
 <hr>
 
-<h2 id="verify">三、核验清单：3 分钟逐条验</h2>
+<h2 id="verify">三、核验清单</h2>
 <ol class="steps">
-<li>看上表"能力速览"7 条打勾，每条都指向本页一处证据，不是空口声明。</li>
-<li>拖到 Figma 三页图：三页都是画布真实导出，中文无乱码；第三个问题卡是"学校食堂几点关门？"。</li>
-<li>看组件同步实测图：母版改红 → 两页采样值一致；改回蓝 → 同步还原。这是"真组件"的硬证据。</li>
-<li>打开<a href="figma-demo.html">交互演示器</a>，点"自动演示一遍"：资料内问题走溯源、资料外问题走拒答、都能返回——亲眼看一遍 6 条跳转的闭环。</li>
-<li>点<a href="assets/ExamRAG-功能结构脑图.xmind" download>源文件下载</a>，用 Xmind 打开，数一数：中心 1 + 一级 5 + 二级 18 = 24 个节点。</li>
-<li>打开<a href="https://github.com/huiren789/exam-rag">GitHub 仓库</a>，对照脑图里的功能名和 <code>README</code> / <code>tests/</code>，确认内容不是编的。</li>
+<li>对照上表七项能力，每项均指向本页一处证据。</li>
+<li>查看 Figma 三页图：三页均为画布导出，中文渲染正常；第三个问题卡为"学校食堂几点关门？"。</li>
+<li>查看组件同步实测图：母版改红后两页采样值一致，改回蓝后同步还原。</li>
+<li>打开<a href="figma-demo.html">交互演示器</a>，选择"自动演示一遍"，查看资料内走溯源、资料外走拒答以及两页返回，核对六条跳转。</li>
+<li>下载<a href="assets/ExamRAG-功能结构脑图.xmind" download>脑图源文件</a>，用 Xmind 打开，核对节点数：中心 1 + 一级 5 + 二级 18 = 24。</li>
+<li>打开<a href="https://github.com/huiren789/exam-rag">GitHub 仓库</a>，对照脑图中的功能名与 <code>README</code> / <code>tests/</code>，核对内容一致性。</li>
 </ol>
 
 <p>回到 <a href="index.html">作品集首页</a> · 查看 <a href="https://github.com/huiren789/exam-rag">GitHub 仓库源码与原始证据</a></p>
